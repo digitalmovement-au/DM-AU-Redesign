@@ -1693,12 +1693,20 @@ body{padding-bottom:0!important}
 /* Book → rows transition: book sits over the rows area, then gives way to the scrolling rows */
 @media (min-width:1000px){
   .gr-pin .greviews{height:auto!important;display:block!important;overflow:visible!important;padding:clamp(70px,10vh,100px) 0 clamp(60px,9vh,100px)!important}
-  .gr-pin{height:calc(var(--gh,1200px) + 260vh + 100vh)!important}
+  .gr-pin{height:calc(var(--gh,1200px) + 150vh + 100vh)!important}
   .gr-stage{position:relative}
   .greviews .book{display:block!important}
   .gr-stage .fb-wrap{position:absolute;left:0;right:0;top:0;z-index:6;pointer-events:none}
   .gr-stage .book{opacity:var(--ro,0)}
   .gr-stage .book.hide-rows{pointer-events:none}
+}
+
+/* Book v4: no heading at first; the book's first page is the section title, then straight into the rows */
+@media (min-width:1000px){
+  .gr-stage{position:static!important}
+  .gr-pin .greviews .fb-wrap{position:absolute;top:calc((100vh - min(54vh,520px)) / 2);left:0;right:0}
+  .pg-intro h4{font-size:clamp(40px,3.6vw,56px)!important;line-height:1.02!important;max-width:380px}
+  .pg-intro .gr-sum{display:inline-flex;margin-top:6px;transform:scale(.9)}
 }
 </style>
 </head>
@@ -1834,11 +1842,10 @@ body{padding-bottom:0!important}
           <p class="cv-author">Digital Movement</p>
         </div>
       </div></div><div class="face back"><div class="pg pg-l"><div class="pg-in pg-intro">
-            <small>Digital Movement presents</small>
-            <h4>Real <i>Results</i></h4>
-            <p>True stories from the businesses we’ve helped grow, in their own words.</p>
-            <span class="pg-orn">✦</span>
-            <p class="pg-src">Every review in this book is from our Google Business Profile.</p>
+            <small>Google Reviews</small>
+            <h4>Don’t Just Take Our Word For <i>It</i></h4>
+            <p>Hear it straight from the business owners we’ve helped grow.</p>
+            <div class="gr-sum"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span class="gr-stars" aria-hidden="true">★★★★★</span><span class="gr-based">Based on 100 Google reviews</span></div>
           </div></div></div></div><div class="leaf3" style="--i:1"><div class="face front"><div class="pg pg-r"><div class="pg-in">
             <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
             <blockquote class="pg-q">“Digital Movement have been amazing to work with. Dean and the team built me a great website and set up SEO and Google Ads and I started getting real leads not long after. The team is easy to talk to, quick to respond and they explain everything in plain English. I finally feel confident that my marketing is being looked after. Definitely recommend their services!”</blockquote>
@@ -2604,19 +2611,19 @@ const leaves=$$('.leaf3',sec),L=$('.fb-L',sec),Rr=$('.fb-R',sec),rows=$$('.rv-ro
 const cl=v=>Math.min(Math.max(v,0),1),ease=t=>t*t*(3-2*t);
 const clear=()=>{sec.style.top='';old.style.removeProperty('--ro');old.classList.remove('hide-rows');rows.forEach(r=>{r.style.transform='';r.style.opacity=''});[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''})};
 const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
- const vh=innerHeight,gh=sec.offsetHeight,P1=vh*2.6,sc=-pin.getBoundingClientRect().top,p=cl(sc/P1);
+ const vh=innerHeight,gh=sec.offsetHeight,P1=vh*1.5,sc=-pin.getBoundingClientRect().top,p=cl(sc/P1);
  sec.style.top=(sc<=P1||gh<=vh?0:Math.max(vh-gh,-(sc-P1)))+'px';
- const o=ease(cl((p-.08)/.14)),k=1-o;
- leaves.forEach((lf,i)=>{let t;if(i===0)t=o;else{const s0=.26+(i-1)*.135;t=ease(cl((p-s0)/.11))}lf.style.transform=`rotateY(${-180*t}deg) translateZ(${t>.5?-(1+i):(8-i)}px)`});
- const m=ease(cl((p-.84)/.14));// morph into rows
+ const o=ease(cl((p-.08)/.3)),k=1-o;
+ leaves.forEach((lf,i)=>{const t=i===0?o:0;lf.style.transform=`rotateY(${-180*t}deg) translateZ(${t>.5?-(1+i):(8-i)}px)`});
+ const m=ease(cl((p-.55)/.4));
  fb.style.setProperty('--lo',o>.02?1:0);
  fb.style.transform=`translateX(${-k*25}%) rotateX(${k*18}deg) rotateY(${k*-14}deg) rotateZ(${k*2}deg) scale(${(.9+.1*o)*(1-m*.15)})`;
- L.style.transform=m?`translateX(${-m*45}%) rotate(${-m*8}deg)`:'';Rr.style.transform=m?`translateX(${m*45}%) rotate(${m*8}deg)`:'';fw.style.opacity=String(Math.max(0,1-m*1.8));
+ L.style.transform=m?`translateX(${-m*45}%) rotate(${-m*8}deg)`:'';Rr.style.transform=m?`translateX(${m*45}%) rotate(${m*8}deg)`:'';fw.style.opacity=String(Math.max(0,1-m*1.8));fw.style.visibility=m>=.999?'hidden':'';
  old.style.setProperty('--ro',m.toFixed(3));old.classList.toggle('hide-rows',m<.95);
  const nx=$('.branches');const e=ease(nx?cl((vh-nx.getBoundingClientRect().top)/vh):0);
  rows.forEach((r,i)=>{const d=i%2?1:-1;const tx=(-d*(1-m)*30)+(d*e*28);r.style.transform=`translateX(${tx}%) rotate(${d*e*3}deg)`});
- head.style.transform=e?`translateY(${-e*70}px) scale(${1-e*.08})`:'';head.style.opacity=e?String(Math.max(0,1-e*1.2)):'';
- cta.style.transform=e?`translateY(${e*40}px)`:'';cta.style.opacity=e?String(Math.max(0,1-e*1.4)):String(.25+.75*m);if(sh)sh.style.opacity=String(e*.35)};
+ head.style.transform=`translateY(${(1-m)*40-e*70}px) scale(${1-e*.08})`;head.style.opacity=String(Math.max(0,Math.min(m,1-e*1.2)));
+ cta.style.transform=`translateY(${(1-m)*30+e*40}px)`;cta.style.opacity=String(Math.max(0,Math.min(m,1-e*1.4)));if(sh)sh.style.opacity=String(e*.35)};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
@@ -2652,8 +2659,8 @@ function draw(p,spin){cur=p;let lo0,la0;if(spin!=null){lo0=spin;la0=-12}else{[lo
   if(on){ctx.font=`800 ${15*dpr}px "Plus Jakarta Sans",system-ui,sans-serif`;const tw=ctx.measureText(c.n).width;const bx=X+14*dpr,by=Y-30*dpr;ctx.fillStyle='#1a0e2e';const ph2=8*dpr;ctx.beginPath();ctx.roundRect(bx,by,tw+ph2*2,26*dpr,13*dpr);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(c.n,bx+ph2,by+18*dpr)}});
  cards.forEach((c,i)=>c.classList.toggle('on',i===ai));bars.forEach((b,i)=>b.classList.toggle('on',i===ai))}
 let vis=false;new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(cv);
-let off=0;function loop(){if(vis){const spin=rm?144.96:(140+((performance.now()-t0)/1000)*14+off)%360;draw(0,spin)}requestAnimationFrame(loop)}
-bars.forEach((b,i)=>{b.style.cursor='pointer';b.addEventListener('click',()=>{const now=(140+((performance.now()-t0)/1000)*14+off)%360;off+=((C[i].lo-now)%360+360)%360})});
+let off=0;function loop(){if(vis){const spin=rm?144.96:(140+((performance.now()-t0)/1000)*36+off)%360;draw(0,spin)}requestAnimationFrame(loop)}
+bars.forEach((b,i)=>{b.style.cursor='pointer';b.addEventListener('click',()=>{const now=(140+((performance.now()-t0)/1000)*36+off)%360;off+=((C[i].lo-now)%360+360)%360})});
 draw(0,144.96);requestAnimationFrame(loop)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
