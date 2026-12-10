@@ -676,6 +676,50 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 .sd-alt{margin-top:auto;font-size:14px;color:var(--muted)}.sd-alt a{color:var(--ink);font-weight:700}
 .sd-panel .hp{position:absolute;left:-9999px}
 body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none!important}
+
+/* TEMP (banner review): hide everything below the banners */
+.hero-c ~ section,.hero-c ~ footer,.mbar,.quote-tab,.g-widget{display:none!important}
+body{padding-bottom:0!important}
+/* Proposal C: Digital Movement brand colours (plum + pink→magenta) */
+.hero-c{--b-plum:#221334;--b-plum-2:#2e1648;--b-pink:#f13c64;--b-rose:#e6359b;--b-mag:#dc2ec9;--b-grad:linear-gradient(90deg,#f13c64 0%,#e6359b 50%,#dc2ec9 100%);
+  background:
+    radial-gradient(60% 55% at 85% 12%,rgba(220,46,201,.42),transparent 70%),
+    radial-gradient(55% 60% at 8% 92%,rgba(241,60,100,.38),transparent 70%),
+    radial-gradient(40% 40% at 50% 55%,rgba(230,53,155,.16),transparent 70%),
+    linear-gradient(180deg,#160b24 0%,var(--b-plum) 45%,var(--b-plum-2) 100%)!important}
+.hero-c::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 45%,#000,transparent)}
+.hero-c::after{content:"";position:absolute;width:min(70vw,900px);aspect-ratio:1;left:50%;top:46%;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:0;
+  background:conic-gradient(from 0deg,rgba(241,60,100,.0),rgba(241,60,100,.22),rgba(220,46,201,.0),rgba(230,53,155,.2),rgba(241,60,100,.0));filter:blur(60px);animation:bspin 18s linear infinite}
+@keyframes bspin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.hero-c::after{animation:none}}
+.hero-c>.wrap,.hero-c .nav-c{position:relative;z-index:2}
+.hero-c .nav-c{position:absolute}
+.hero-c .clouds{display:none}
+.hero-c .btn-coral{background:var(--b-grad);color:#fff;box-shadow:0 16px 34px -12px rgba(230,53,155,.85)}
+.hero-c .btn-coral .ar{background:#fff;color:var(--b-rose)}
+.hero-c .h1-hl,.hero-c h1 .it{background:var(--b-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hero-c h1 .l2{color:#fff}
+.hero-c .lede{color:#e7dcf3}
+.hero-c .lede .hl{background:linear-gradient(transparent 62%,rgba(230,53,155,.6) 62%)}
+.hero-c .fo-label,.hero-c .step-hint{color:#cdb9e3}
+.hero-c .trust{border-top-color:rgba(255,255,255,.14)}
+.hero-c .aw-cap small{color:#cdb9e3}
+.hero-c .aw-cap{text-shadow:none}
+.hero-c .step-tab .st-num{background:var(--b-grad);color:#fff;box-shadow:0 0 0 6px rgba(230,53,155,.18)}
+.hero-c .step-tab .st-txt small{color:var(--b-rose)}
+.hero-c .step-tab .st-dots i.on{background:var(--b-grad)}
+.hero-c .step-tab .st-arrow{background:var(--b-plum)}
+/* Drawer to match */
+.sd-kicker{color:#e6359b}
+.sd-steps li.on i{background:linear-gradient(90deg,#f13c64,#dc2ec9);border-color:transparent;color:#fff}
+.sd-steps li.done i{background:#221334;border-color:#221334}
+.sd-bar span{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9)}
+.sd-panel .btn-coral{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9);color:#fff;box-shadow:0 14px 30px -12px rgba(230,53,155,.8)}
+.sd-panel .btn-coral .ar{background:#fff;color:#e6359b}
+.sd-back{background:rgba(22,11,36,.6)}
+@media (max-width:640px){body.in-c .mbar{display:none!important}}
 </style>
 </head>
 <body>
