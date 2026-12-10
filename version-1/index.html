@@ -1253,8 +1253,6 @@ body{padding-bottom:0!important}
 .br-ids{justify-items:center;width:100%}
 .br-ids div{justify-content:center}
 
-/* Main footer: link columns pushed to the right edge */
-@media (min-width:641px){.ft-ci + .ft-grid{grid-template-columns:minmax(0,1fr) auto auto!important;column-gap:clamp(48px,7vw,140px)!important}}
 
 /* Titles match "Our Branches" */
 .ci-h,.ft-form h3{font-size:clamp(26px,2.4vw,36px)!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1.15!important}
@@ -1263,6 +1261,9 @@ body{padding-bottom:0!important}
 .ft .ci{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.12)!important}
 .ci-p,.ci-rate small,.ci-follow small,.ci-t small{color:#d6c9e6!important}
 .ci-meta{border-top-color:rgba(255,255,255,.14)!important}
+
+/* Main footer: three balanced columns */
+@media (min-width:641px){.ft-ci + .ft-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:clamp(32px,4vw,64px)!important}}
 </style>
 </head>
 <body>
