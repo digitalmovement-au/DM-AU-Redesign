@@ -1348,6 +1348,28 @@ body{padding-bottom:0!important}
 .ci-t b{font-size:clamp(17px,1.35vw,20px)!important;font-weight:400!important;color:#fff}
 .ci-go{font-size:18px;opacity:.75!important;color:#fff}
 .ci:hover .ci-go{transform:translate(2px,-2px)!important;opacity:1!important}
+
+/* Footer form: more polished */
+.ft-form{position:relative;border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f13c64,#e6359b 50%,#dc2ec9) border-box!important;border-radius:30px!important;padding:clamp(28px,4vh,40px) clamp(24px,2.8vw,40px)!important;gap:16px!important}
+.ft-form h3 small{display:inline-flex!important;align-items:center;gap:8px;background:#fdeef6;color:#c0267f!important;border-radius:999px;padding:6px 12px;margin-bottom:14px!important;font-size:10.5px!important}
+.ft-form h3 small::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#f13c64,#dc2ec9)}
+.ft-form h3{margin-bottom:8px!important}
+.ft-form .fl{position:relative}
+.ft-form .ff-grid .fl::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;translate:0 -50%;background-repeat:no-repeat;background-size:contain;pointer-events:none;z-index:1;opacity:.9}
+.ft-form .ff-grid .fl:last-child::before{top:26px;translate:0 0}
+.ft-form .fl input,.ft-form .fl select,.ft-form .fl textarea{padding-left:46px!important;background-color:#f7f4fa!important;border:1.5px solid #f7f4fa!important;border-radius:16px!important;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.ft-form .fl span{left:46px!important;color:#7a7089!important;font-weight:700}
+.ft-form .fl input:hover,.ft-form .fl select:hover,.ft-form .fl textarea:hover{border-color:#ecdff0!important}
+.ft-form .fl input:focus,.ft-form .fl select:focus,.ft-form .fl textarea:focus{background-color:#fff!important;border-color:#e6359b!important;box-shadow:0 0 0 4px rgba(230,53,155,.14)!important}
+.ft-form .btn-coral{min-height:58px!important;margin-top:4px}
+.ft-form .ff-grid .fl:nth-child(1)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e6359b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M4%2021c0-4%203.6-6.5%208-6.5s8%202.5%208%206.5%27/%3E%3C/svg%3E")}
+.ft-form .ff-grid .fl:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e6359b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%277%27%20width%3D%2718%27%20height%3D%2713%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M8%207V5a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2%27/%3E%3Cpath%20d%3D%27M3%2013h18%27/%3E%3C/svg%3E")}
+.ft-form .ff-grid .fl:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e6359b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M3%207l9%206%209-6%27/%3E%3C/svg%3E")}
+.ft-form .ff-grid .fl:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e6359b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M22%2016.9v3a2%202%200%200%201-2.2%202%2019.8%2019.8%200%200%201-8.6-3.1%2019.5%2019.5%200%200%201-6-6A19.8%2019.8%200%200%201%202.1%204.2%202%202%200%200%201%204.1%202h3a2%202%200%200%201%202%201.7c.1.9.4%201.8.7%202.7a2%202%200%200%201-.5%202.1L8%209.8a16%2016%200%200%200%206%206l1.3-1.3a2%202%200%200%201%202.1-.4c.9.3%201.8.6%202.7.7a2%202%200%200%201%201.7%202z%27/%3E%3C/svg%3E")}
+.ft-form .ff-grid .fl:nth-child(5)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e6359b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%273%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%273%27%20y%3D%2714%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3C/svg%3E")}
+.ft-form .ff-grid .fl:nth-child(6)::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23e6359b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%2012a8%208%200%200%201-11.6%207.1L4%2021l1.9-5.4A8%208%200%201%201%2021%2012z%27/%3E%3C/svg%3E")}
+
+.ft-form h3 small{display:flex!important;width:max-content}
 </style>
 </head>
 <body>
