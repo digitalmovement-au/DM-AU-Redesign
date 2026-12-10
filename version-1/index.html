@@ -1264,6 +1264,10 @@ body{padding-bottom:0!important}
 
 /* Main footer: three balanced columns */
 @media (min-width:641px){.ft-ci + .ft-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:clamp(32px,4vw,64px)!important}}
+
+/* Main footer: four balanced columns */
+@media (min-width:1000px){.ft-ci + .ft-grid{grid-template-columns:1.4fr 1fr 1fr 1fr!important}}
+@media (min-width:641px) and (max-width:999px){.ft-ci + .ft-grid{grid-template-columns:1fr 1fr!important}.ft-ci + .ft-grid .ft-brand{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1712,6 +1716,10 @@ body{padding-bottom:0!important}
         <li><a href="https://www.digitalmovement.com.au/seo/">SEO</a></li>
         <li><a href="https://www.digitalmovement.com.au/social-media-marketing/">Social Media Marketing</a></li>
         <li><a href="https://www.digitalmovement.com.au/website-development/">Website Development</a></li></ul></nav>
+      <nav class="ft-col" aria-label="Branches"><h5>Branches</h5><ul>
+        <li><a href="https://www.digitalmovement.com.au/">Melbourne, Australia</a></li>
+        <li><a href="https://www.digitalmovement.co.nz/" target="_blank" rel="noopener">Auckland, New Zealand</a></li>
+        <li><a href="https://digitalmovement.uk/" target="_blank" rel="noopener">London, United Kingdom</a></li></ul></nav>
       
     </div>
     <div class="ft-bot">
