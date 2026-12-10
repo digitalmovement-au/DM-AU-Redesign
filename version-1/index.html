@@ -1252,6 +1252,9 @@ body{padding-bottom:0!important}
 .br-em{align-self:center!important}
 .br-ids{justify-items:center;width:100%}
 .br-ids div{justify-content:center}
+
+/* Main footer: link columns pushed to the right edge */
+@media (min-width:641px){.ft-ci + .ft-grid{grid-template-columns:minmax(0,1fr) auto auto!important;column-gap:clamp(48px,7vw,140px)!important}}
 </style>
 </head>
 <body>
