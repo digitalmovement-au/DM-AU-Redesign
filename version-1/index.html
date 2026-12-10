@@ -920,6 +920,18 @@ body{padding-bottom:0!important}
   .hero-b h1{font-size:clamp(34px,min(8.6cqi,9.4vh),104px)!important}
   .hero-b .lede{max-width:640px}
 }
+
+/* Video banner background (from digitalmovement.com.au) */
+.hero-b.has-video{background:#04112e!important}
+.hv{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-tint{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(3,12,40,.88) 0%,rgba(3,16,56,.72) 38%,rgba(3,16,56,.35) 70%,rgba(3,16,56,.25) 100%),
+  linear-gradient(180deg,rgba(3,12,40,.55) 0%,transparent 30%,transparent 70%,rgba(3,12,40,.6) 100%)}
+.hero-b.has-video .clouds{display:none}
+.hero-b.has-video .hz-shade{z-index:6}
+@media (max-width:999px){.hv-tint{background:rgba(3,12,40,.72)}}
+@media (prefers-reduced-motion:reduce){.hv-vid{display:none}}
 </style>
 </head>
 <body>
@@ -962,7 +974,8 @@ body{padding-bottom:0!important}
 
 <main>
 
-<section class="hero hero-b">
+<section class="hero hero-b has-video">
+  <div class="hv" aria-hidden="true"><video class="hv-vid" autoplay muted loop playsinline preload="auto" disablepictureinpicture><source src="https://www.digitalmovement.com.au/wp-content/uploads/2025/12/DM_Final_banner.mp4" type="video/mp4"></video><span class="hv-tint"></span></div>
   <div class="hz-shade" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-l">
@@ -1380,6 +1393,9 @@ const upd=()=>{tick=false;if(hc2){const r=hc2.getBoundingClientRect();hdr.classL
 w.style.transform=`translateY(${-e*40}px) scale(${1-e*.18})`;w.style.opacity=String(1-e*1.05);w.style.filter=e>.01?`blur(${e*6}px)`:'none';
 sh.style.opacity=String(e*.55);if(cl)cl.style.transform=`translateY(${e*60}px)`};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+
+// Video banner: keep paused when not visible / reduced motion
+(()=>{const v=$('.hv-vid');if(!v)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.pause();return}v.play&&v.play().catch(()=>{});if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(v)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
