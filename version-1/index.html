@@ -677,9 +677,7 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 .sd-panel .hp{position:absolute;left:-9999px}
 body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none!important}
 
-/* TEMP (banner review): hide everything below the banners */
-.hero-b ~ section,.mbar,.quote-tab,.g-widget{display:none!important}
-body{padding-bottom:0!important}
+
 /* Proposal C: Digital Movement brand colours (plum + pink→magenta) */
 .hero-c{--b-plum:#221334;--b-plum-2:#2e1648;--b-pink:#f13c64;--b-rose:#e6359b;--b-mag:#dc2ec9;--b-grad:linear-gradient(90deg,#f13c64 0%,#e6359b 50%,#dc2ec9 100%);
   background:
@@ -1049,6 +1047,21 @@ body{padding-bottom:0!important}
 .ft-word{position:relative;text-align:center;width:100%;overflow:hidden;font-weight:800;letter-spacing:-.04em;line-height:.8;white-space:nowrap;font-size:clamp(48px,11.6vw,220px);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);padding:0 0 .04em;margin-top:clamp(4px,1vh,12px);user-select:none}
 @media (max-width:999px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
 @media (max-width:640px){.ft-grid{grid-template-columns:1fr}.ft-cta{align-items:flex-start}.ft-btns{width:100%}.ft-btns .btn{flex:1 1 100%}.ft-bot{flex-direction:column;align-items:flex-start}}
+
+/* Footer tweaks: square top, no CTA band, animated back-to-top arrow */
+.ft{border-radius:0!important}
+.ft-grid{padding-top:clamp(56px,9vh,96px)!important}
+.ft-up{display:flex;margin:0 auto clamp(18px,3vh,30px);background:none;border:0;color:#fff;cursor:pointer;opacity:.85;transition:opacity .2s}
+.ft-up:hover{opacity:1}
+.ft-up svg{animation:ftu 1.6s ease-in-out infinite;filter:drop-shadow(0 4px 10px rgba(2,8,30,.5))}
+@keyframes ftu{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-8px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ft-up svg{animation:none}}
+.ft-bot{justify-content:center;text-align:center}
+/* Social icons: filled gradient by default */
+.ft-social a{background:linear-gradient(90deg,#f13c64,#dc2ec9)!important;border-color:transparent!important}
+.ft-social a:hover{filter:brightness(1.1)}
+/* Sections sit above the sticky banner when scrolling */
+:where(.hero-b ~ section){position:relative;z-index:2;background-color:#fff}
 </style>
 </head>
 <body>
@@ -1412,16 +1425,6 @@ body{padding-bottom:0!important}
 
 <footer class="ft">
   <div class="ft-in">
-    <div class="ft-cta">
-      <div>
-        <small class="ft-kick">Free proposal</small>
-        <h2 class="ft-h">Ready To Rapidly Grow Your Business?</h2>
-      </div>
-      <div class="ft-btns">
-        <a href="#hero-form" class="btn btn-coral" data-focus-form>Get a free Proposal <span class="ar ar-plain">→</span></a>
-        <a href="tel:1300988161" class="btn btn-line ft-call">Call 1300 988 161</a>
-      </div>
-    </div>
     <div class="ft-grid">
       <div class="ft-brand">
         <a href="https://www.digitalmovement.com.au/" class="ft-logo"><img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/10/new-logo-1.png" alt="Digital Movement"></a>
@@ -1442,15 +1445,16 @@ body{padding-bottom:0!important}
         <li><a href="https://www.digitalmovement.com.au/website-development/">Website Development</a></li></ul></nav>
       <div class="ft-col"><h5>Get In Touch</h5><ul class="ft-contact">
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Level+3%2C+480+Collins+Street+Melbourne+VIC+3000" target="_blank" rel="noopener">Level 3, 480 Collins Street<br>Melbourne VIC 3000</a></li>
-        <li><a href="tel:1300988161" class="ft-big">1300 988 161</a></li>
+        <li><a href="tel:1300988161">1300 988 161</a></li>
         <li><a href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a></li></ul></div>
     </div>
+    <button type="button" class="ft-up" data-top aria-label="Back to top"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg></button>
     <div class="ft-bot">
       <span>Copyright © 2026 Digital Movement. All Rights Reserved.</span>
-      <button type="button" class="ft-top" data-top>Back to top <span aria-hidden="true">↑</span></button>
+      
     </div>
   </div>
-  <div class="ft-word" aria-hidden="true"><span>DIGITAL MOVEMENT</span></div>
+  
 </footer>
 
 <div class="mbar" aria-label="Quick actions"><a href="tel:1300988161" class="btn btn-line">Call now</a><button class="btn btn-coral" data-open-modal>Get proposal</button></div>
