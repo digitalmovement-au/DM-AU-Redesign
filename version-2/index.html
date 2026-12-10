@@ -208,8 +208,9 @@ footer ul a:hover{color:var(--blue)}
 .f-word{font-family:Sora;font-weight:800;letter-spacing:-.06em;font-size:clamp(60px,13vw,200px);line-height:.85;margin-top:60px;background:linear-gradient(180deg,var(--ink),rgba(10,15,31,.08));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 
 /* Floating */
-.g-widget{position:fixed;left:18px;bottom:18px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px -14px rgba(10,15,31,.3);font-size:12px}
+.g-widget{position:fixed;left:18px;bottom:18px;z-index:40;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px -14px rgba(10,15,31,.3);font-size:12px}
 .g-widget b{font-size:15px}
+.g-widget.show{opacity:1;transform:none;pointer-events:auto}
 .audit{position:fixed;right:18px;bottom:18px;z-index:40;border-radius:999px;padding:14px 20px;font-size:14px}
 
 /* Modal */
@@ -275,7 +276,7 @@ form[hidden]{display:none}
   .mform{padding:28px 22px}
   .g2{grid-template-columns:1fr}
   .f-grid{grid-template-columns:1fr}
-  .g-widget{transform:scale(.88);transform-origin:left bottom;left:10px;bottom:10px}
+  .g-widget{left:10px;bottom:10px}
   .audit{right:10px;bottom:10px;padding:12px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.chart .path{stroke-dashoffset:0}}
@@ -596,7 +597,7 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
 // Header shadow
-addEventListener('scroll',()=>$('#hdr').classList.toggle('scrolled',scrollY>10),{passive:true});
+addEventListener('scroll',()=>{$('#hdr').classList.toggle('scrolled',scrollY>10);$('.g-widget').classList.toggle('show',scrollY>innerHeight*.6)},{passive:true});
 // Service tabs
 $$('.svc-btn').forEach(b=>{const act=()=>{$$('.svc-btn').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.svc-panel').forEach(p=>p.classList.toggle('on',p.id===b.getAttribute('aria-controls')))};b.addEventListener('click',act);b.addEventListener('mouseenter',()=>matchMedia('(hover:hover)').matches&&act())});
 // Modal
