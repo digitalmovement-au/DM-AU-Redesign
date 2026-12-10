@@ -1494,6 +1494,9 @@ body{padding-bottom:0!important}
 .rv-more:hover{text-decoration:underline}
 .rv-card.open p{-webkit-line-clamp:unset!important;display:block}
 .rv-row.paused .rv-track{animation-play-state:paused}
+
+.rv-rows{-webkit-mask-image:none!important;mask-image:none!important}
+.rv-card{opacity:1!important;filter:none!important}
 </style>
 </head>
 <body>
@@ -2172,7 +2175,7 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 
 // Reviews: scale cards by distance from the centre of the screen
 (()=>{const sec=$('.greviews');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cards=$$('.rv-card',sec);let on=false;
-const tick=()=>{if(!on)return;const cx=innerWidth/2,R=Math.max(innerWidth*.32,260);for(const c of cards){const r=c.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)continue;const d=Math.abs(r.left+r.width/2-cx);const t=Math.max(0,1-d/R);const e=t*t*(3-2*t);c.style.setProperty('--s',(0.9+0.16*e).toFixed(3));c.style.opacity=(0.55+0.45*e).toFixed(3);c.classList.toggle('is-center',e>.85)}requestAnimationFrame(tick)};
+const tick=()=>{if(!on)return;const cx=innerWidth/2,R=Math.max(innerWidth*.32,260);for(const c of cards){const r=c.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)continue;const d=Math.abs(r.left+r.width/2-cx);const t=Math.max(0,1-d/R);const e=t*t*(3-2*t);c.style.setProperty('--s',(0.9+0.16*e).toFixed(3));c.classList.toggle('is-center',e>.85)}requestAnimationFrame(tick)};
 new IntersectionObserver(([en])=>{on=en.isIntersecting;if(on)requestAnimationFrame(tick)}).observe(sec)})();
 
 // Reviews: Read more for clamped text
