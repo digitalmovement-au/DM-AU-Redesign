@@ -1373,6 +1373,16 @@ body{padding-bottom:0!important}
 
 .ft-bot,.ft-bot span,.ft-legal a{color:#000!important}
 .ft-legal a:hover{color:#e6359b!important}
+
+/* Footer form: placeholders instead of labels */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ft-form .fl span.sr-only{left:auto!important}
+.ft-form .fl input,.ft-form .fl select{padding-top:16px!important;padding-bottom:16px!important}
+.ft-form .fl textarea{padding-top:16px!important}
+.ft-form .fl input::placeholder,.ft-form .fl textarea::placeholder{color:#7a7089;opacity:1}
+.ft-form .ff-grid .fl:last-child::before{top:18px!important}
+
+.ft-grid .ft-tag{color:#000!important}
 </style>
 </head>
 <body>
@@ -1789,12 +1799,12 @@ body{padding-bottom:0!important}
       <form class="ft-form" id="ft-form" data-form aria-labelledby="ftf-title">
         <h3 id="ftf-title"><small>Free proposal</small>Ready To Rapidly Grow Your Business?</h3>
         <div class="ff-grid">
-          <label class="fl"><span>Your Name</span><input type="text" name="FullName" autocomplete="name" required></label>
-          <label class="fl"><span>Business Name</span><input type="text" name="BusinessName" autocomplete="organization" required></label>
-          <label class="fl"><span>Email Address</span><input type="email" name="email" autocomplete="email" required></label>
-          <label class="fl"><span>Phone Number</span><input type="tel" name="PhoneNo" autocomplete="tel" required></label>
-          <label class="fl ff-full"><span>Select Service</span><select name="service" required><option value="" selected disabled>Select Service</option><option>SEO</option><option>GOOGLE ADS</option><option>WEBSITES</option><option>SOCIAL MEDIA ADS</option></select></label>
-          <label class="fl ff-full"><span>Message</span><textarea name="Message" rows="3"></textarea></label>
+          <label class="fl"><span class="sr-only">Your Name</span><input placeholder="Your Name" type="text" name="FullName" autocomplete="name" required></label>
+          <label class="fl"><span class="sr-only">Business Name</span><input placeholder="Business Name" type="text" name="BusinessName" autocomplete="organization" required></label>
+          <label class="fl"><span class="sr-only">Email Address</span><input placeholder="Email Address" type="email" name="email" autocomplete="email" required></label>
+          <label class="fl"><span class="sr-only">Phone Number</span><input placeholder="Phone Number" type="tel" name="PhoneNo" autocomplete="tel" required></label>
+          <label class="fl ff-full"><span class="sr-only">Select Service</span><select name="service" required><option value="" selected disabled>Select Service</option><option>SEO</option><option>GOOGLE ADS</option><option>WEBSITES</option><option>SOCIAL MEDIA ADS</option></select></label>
+          <label class="fl ff-full"><span class="sr-only">Message</span><textarea placeholder="Message" name="Message" rows="3"></textarea></label>
         </div>
         <input class="hp" type="text" name="alt_s" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-coral" type="submit">Get a free Proposal <span class="ar ar-plain">→</span></button>
