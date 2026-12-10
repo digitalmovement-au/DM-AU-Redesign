@@ -678,7 +678,7 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none!important}
 
 /* TEMP (banner review): hide everything below the banners */
-.hero-c ~ section,body > footer,.mbar,.quote-tab,.g-widget{display:none!important}
+.hero-b ~ section,body > footer,.mbar,.quote-tab,.g-widget{display:none!important}
 body{padding-bottom:0!important}
 /* Proposal C: Digital Movement brand colours (plum + pink→magenta) */
 .hero-c{--b-plum:#221334;--b-plum-2:#2e1648;--b-pink:#f13c64;--b-rose:#e6359b;--b-mag:#dc2ec9;--b-grad:linear-gradient(90deg,#f13c64 0%,#e6359b 50%,#dc2ec9 100%);
@@ -884,24 +884,42 @@ body{padding-bottom:0!important}
   .step-tab:focus-visible{outline:2px solid #fff;outline-offset:3px}
 }
 
-/* First banner: same brand-colour background as the second */
-.hero-b{background:radial-gradient(1000px 520px at 50% -8%,rgba(255,255,255,.16),transparent 62%),
-  linear-gradient(180deg,#160b24 0%,#3a1458 22%,#8b2490 48%,#e6359b 70%,#f68bc2 88%,#fde1ef 100%)!important}
-.hero-b h1 .l2,.hero-b h1 .it{color:#ffd6ec}
-.hero-b .lede{color:#f6e6ff}
-.hero-b .lede .hl{background:linear-gradient(transparent 62%,rgba(241,60,100,.7) 62%)}
-.hero-b .fo-label{color:#e7cdf5}
-.hero-b .aw-cap small{color:#fff}
-.hero-b .aw-cap{text-shadow:0 1px 10px rgba(60,10,50,.6)}
-.hero-b .hero-cta .btn-coral{background:#221334;color:#fff;box-shadow:0 16px 34px -12px rgba(22,11,36,.8)}
-.hero-b .hero-cta .btn-coral svg{color:#fff}
-.hero-b .hero-cta .btn-line{color:#221334!important}
-.hero-b .hero-cta .btn-line:hover{background:#fdeef6!important}
-.hero-b .dock{box-shadow:0 30px 60px -24px rgba(22,11,36,.6)}
-.hero-b .dock h2 small{color:#e6359b}
-.hero-b .dock .btn-coral{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9);color:#fff;box-shadow:0 14px 30px -12px rgba(230,53,155,.8)}
-.hero-b .dock .btn-coral .ar{background:#fff;color:#e6359b}
-.hero-b .dock .fl input:focus{border-color:#e6359b;box-shadow:0 0 0 4px rgba(230,53,155,.14)}
+
+/* Hero form: full field set from the current site */
+.ff-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff-grid .ff-full{grid-column:1/-1}
+.hero-b .dock .fl input,.hero-b .dock .fl select,.hero-b .dock .fl textarea{padding:24px 14px 8px;font-size:14.5px;border-radius:14px}
+.hero-b .dock .fl select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2304112e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;color:var(--ink)}
+.hero-b .dock .fl select:invalid{color:#8a93ad}
+.hero-b .dock .fl textarea{resize:vertical;min-height:58px;line-height:1.4;display:block}
+.hero-b .dock .fl span{left:14px;top:8px;font-size:10px}
+@media (min-width:1000px){.hero-b .dock{gap:12px!important;padding:clamp(20px,3vh,30px) clamp(20px,2.2vw,30px)!important}.hero-b .dock .fl textarea{min-height:clamp(44px,7vh,70px)}}
+@media (max-width:420px){.ff-grid{grid-template-columns:1fr}}
+.hero-b>.wrap{position:relative;z-index:5}
+/* Badges: seal then caption inline, left aligned */
+.hero-b .trust{justify-content:flex-start!important;gap:clamp(16px,2.2vw,34px)!important;--seal:clamp(56px,8.4vh,78px)!important;align-items:center!important;flex-wrap:wrap}
+.hero-b .aw{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:12px;flex:0 1 auto!important;max-width:none!important;width:auto!important}
+.hero-b .aw-seal{flex:0 0 auto;transform-origin:left center!important}
+.hero-b .aw-cap{margin:0!important;align-items:flex-start!important;text-align:left!important}
+.hero-b .aw-cap b{font-size:13.5px;line-height:1.25;display:block}
+.hero-b .aw-cap small{font-size:11px;display:block;margin-top:3px}
+@media (max-width:999px){.hero-b .trust{justify-content:center!important}}
+@media (max-width:640px){.hero-b .trust{flex-direction:column;align-items:flex-start!important;width:max-content;margin-inline:auto!important;--seal:60px!important;gap:14px!important}}
+@media (min-width:1000px){
+  .hero-b .trust{flex-wrap:nowrap!important;gap:clamp(18px,2.2vw,40px)!important}
+  .hero-b .aw{gap:12px;min-width:0}
+  .hero-b .aw-cap{max-width:clamp(130px,13vw,220px)}
+  .hero-b .aw-cap b{font-size:clamp(12.5px,.95vw,14.5px)}
+  .hero-b .aw-cap small{font-size:clamp(10.5px,.8vw,12px);line-height:1.35}
+}
+/* Wide layout: content to the left edge, form to the right edge (header matches) */
+@media (min-width:1000px){
+  .hero-b>.wrap{max-width:none!important;padding-inline:clamp(28px,3.6vw,72px)!important;grid-template-columns:minmax(0,1fr) clamp(400px,30vw,540px)!important;gap:clamp(48px,6vw,140px)!important}
+  .nav .row,.mx .row{max-width:none!important;padding-inline:clamp(28px,3.6vw,72px)!important}
+  .hero-b .hero-l{max-width:none}
+  .hero-b h1{font-size:clamp(34px,min(8.6cqi,9.4vh),104px)!important}
+  .hero-b .lede{max-width:640px}
+}
 </style>
 </head>
 <body>
@@ -997,9 +1015,14 @@ body{padding-bottom:0!important}
     <div class="hero-r">
     <form class="dock rv" id="hero-form" data-form aria-labelledby="dock-title">
       <h2 id="dock-title"><small>Free proposal</small>Ready to rapidly grow your business?</h2>
-      <label class="fl"><span>Your Name</span><input type="text" name="yourname" autocomplete="name" required></label>
-      <label class="fl"><span>Your Email Address</span><input type="email" name="email" autocomplete="email" required></label>
-      <label class="fl"><span>Your Phone Number</span><input type="tel" name="number" autocomplete="tel" required></label>
+      <div class="ff-grid">
+      <label class="fl"><span>Your Name</span><input type="text" name="FullName" autocomplete="name" required></label>
+      <label class="fl"><span>Business Name</span><input type="text" name="BusinessName" autocomplete="organization" required></label>
+      <label class="fl"><span>Email Address</span><input type="email" name="email" autocomplete="email" required></label>
+      <label class="fl"><span>Phone Number</span><input type="tel" name="PhoneNo" autocomplete="tel" required></label>
+      <label class="fl ff-full"><span>Select Service</span><select name="service" required><option value="" selected disabled>Select Service</option><option>SEO</option><option>GOOGLE ADS</option><option>WEBSITES</option><option>SOCIAL MEDIA ADS</option></select></label>
+      <label class="fl ff-full"><span>Message</span><textarea name="Message" rows="2"></textarea></label>
+      </div>
       <input class="hp" type="text" name="alt_s" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-coral" type="submit">Get a free Proposal <span class="ar">↗</span></button>
 <div class="ok" role="status">Thank you for your message. It has been sent.</div>
@@ -1017,81 +1040,7 @@ body{padding-bottom:0!important}
     <div class="cloud" style="width:560px;height:260px;right:-4%;bottom:20px"></div>
   </div>
 </section>
-<section class="hero hero-c" aria-label="Proposed banner without form">
-<header class="nav nav-c" aria-label="Proposed header">
-  <div class="row">
-    <a class="tel" href="tel:1300988161" aria-label="Call 1300 988 161"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span><span class="num">1300 988 161</span></a>
-    <a href="https://www.digitalmovement.com.au/" class="logo"><img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/10/new-logo-1.png" alt="Digital Movement"></a>
-    <button class="mbtn" data-menu-open aria-label="Open menu" aria-expanded="false"><span>Menu</span><i></i></button>
-  </div>
-</header>
-  <div class="wrap">
-    <div class="hero-l">
-    <div class="found-on"><span class="fo-label">Get found on</span><ul class="fo-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z" fill="#4285F4"/><path d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3a12 12 0 0 0 10.2 6.3z" fill="#34A853"/><path d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.6l3.8-3z" fill="#FBBC05"/><path d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.6 11.6 0 0 0 12 0 12 12 0 0 0 1.8 6.1l3.8 3C6.5 6.7 9 4.8 12 4.8z" fill="#EA4335"/></svg>Google</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gem-c" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#4E8DF5"/><stop offset="52%" stop-color="#9C6FD6"/><stop offset="100%" stop-color="#D96BA0"/></linearGradient></defs><path d="M12 0c0 6.63 5.37 12 12 12-6.63 0-12 5.37-12 12 0-6.63-5.37-12-12-12C6.63 12 12 6.63 12 0z" fill="url(#gem-c)"/></svg>Gemini</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.28 9.82a5.98 5.98 0 0 0-.51-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .75 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9A5.98 5.98 0 0 0 13.26 24a6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.75-7.07zm-9.02 12.61a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.79.79 0 0 0 .4-.68v-6.74l2.02 1.17a.07.07 0 0 1 .4.05v5.59a4.5 4.5 0 0 1-4.5 4.49zM3.6 18.3a4.47 4.47 0 0 1-.54-3.01l.15.08 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.3.06L9.74 19.95a4.5 4.5 0 0 1-6.14-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.98v5.68a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.85L13.1 8.36l2.02-1.16a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.67zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08L8.7 5.46a.79.79 0 0 0-.39.68zm1.1-2.36 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z" fill="#ffffff"/></svg>ChatGPT</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.91 7.94L12.00 0.60L13.09 7.94ZM13.28 8.00L18.16 2.41L15.11 9.18ZM15.24 9.32L22.37 7.26L16.14 11.31ZM16.17 11.50L23.28 13.62L15.86 13.66ZM15.78 13.83L20.62 19.47L14.35 15.48ZM14.19 15.58L15.21 22.94L12.10 16.20ZM11.90 16.20L8.79 22.94L9.81 15.58ZM9.65 15.48L3.38 19.47L8.22 13.83ZM8.14 13.66L0.72 13.62L7.83 11.50ZM7.86 11.31L1.63 7.26L8.76 9.32ZM8.89 9.18L5.84 2.41L10.72 8.00ZM12 7.80A4.2 4.2 0 1 0 12 16.20A4.2 4.2 0 1 0 12 7.80Z" fill="#D97757"/></svg>Claude</li></ul></div>
-    <h1 class="rv">Get guaranteed results <span class="l2">without the <span class="it">overpriced bills.</span></span></h1>
-    <p class="lede"><b>Welcome to Digital Movement!</b> Our 5-star rated agency <b class="hl">guarantees real results</b>, with unbelievable prices and inclusions for every client.</p>
-    <div class="hero-cta">
-      <button type="button" class="btn btn-coral" data-step-open>Start my free proposal <span class="ar">→</span></button>
-      <a href="tel:1300988161" class="btn btn-line"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 1300 988 161</a>
-    </div>
-    <div class="trust trust-b" aria-label="Awards and reviews">
-        <a class="aw" href="https://www.digitalreference.co/insights/marketing-professionals/best-digital-marketing-agencies-companies-in-australia" target="_blank" rel="noopener">
-          <span class="aw-seal"><img src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="Digital Reference 2026 badge: Best Digital Marketing Agencies &amp; Companies in Australia" loading="eager"></span>
-          <span class="aw-cap"><b>#1 Digital Marketing Agency</b><small>Australia 2026 · Digital Reference <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/></svg></small></span>
-        </a>
-        <a class="aw" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+480+Collins+Street+Melbourne" target="_blank" rel="noopener">
-          <span class="aw-seal"><svg class="gseal" viewBox="0 0 200 200" role="img" aria-label="Google rating 5.0 from 100 reviews">
-            <defs><path id="gsbot-c" d="M34 100 A66 66 0 0 0 166 100"/></defs>
-            <circle cx="100" cy="100" r="100" fill="#ffffff"/>
-            <path d="M103.21 8.06 A92 92 0 0 1 191.94 96.79" fill="none" stroke="#4285F4" stroke-width="10" stroke-linecap="butt"/><path d="M191.94 103.21 A92 92 0 0 1 103.21 191.94" fill="none" stroke="#34A853" stroke-width="10" stroke-linecap="butt"/><path d="M96.79 191.94 A92 92 0 0 1 8.06 103.21" fill="none" stroke="#FBBC05" stroke-width="10" stroke-linecap="butt"/><path d="M8.06 96.79 A92 92 0 0 1 96.79 8.06" fill="none" stroke="#EA4335" stroke-width="10" stroke-linecap="butt"/>
-            <text x="100" y="66" text-anchor="middle" font-family="Product Sans, Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-.5"><tspan fill="#4285F4">G</tspan><tspan fill="#EA4335">o</tspan><tspan fill="#FBBC05">o</tspan><tspan fill="#4285F4">g</tspan><tspan fill="#34A853">l</tspan><tspan fill="#EA4335">e</tspan></text>
-            <text x="100" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-2" fill="#202124">5.0</text>
-            <path d="M0-7l2.06 4.17 4.6.67-3.33 3.25.79 4.58L0 4.5l-4.12 2.17.79-4.58-3.33-3.25 4.6-.67z" transform="translate(64 132) scale(1.3)" fill="#FBBC05"/><path d="M0-7l2.06 4.17 4.6.67-3.33 3.25.79 4.58L0 4.5l-4.12 2.17.79-4.58-3.33-3.25 4.6-.67z" transform="translate(82 132) scale(1.3)" fill="#FBBC05"/><path d="M0-7l2.06 4.17 4.6.67-3.33 3.25.79 4.58L0 4.5l-4.12 2.17.79-4.58-3.33-3.25 4.6-.67z" transform="translate(100 132) scale(1.3)" fill="#FBBC05"/><path d="M0-7l2.06 4.17 4.6.67-3.33 3.25.79 4.58L0 4.5l-4.12 2.17.79-4.58-3.33-3.25 4.6-.67z" transform="translate(118 132) scale(1.3)" fill="#FBBC05"/><path d="M0-7l2.06 4.17 4.6.67-3.33 3.25.79 4.58L0 4.5l-4.12 2.17.79-4.58-3.33-3.25 4.6-.67z" transform="translate(136 132) scale(1.3)" fill="#FBBC05"/>
-            <text font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="3.2" fill="#5f6368"><textPath href="#gsbot-c" startOffset="50%" text-anchor="middle">REVIEWS</textPath></text>
-          </svg></span>
-          <span class="aw-cap"><b>5-Star Google Rating</b><small>Based on 100 reviews <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/></svg></small></span>
-        </a>
-        <a class="aw" href="https://capedigital.com.au/post/top-10-digital-marketing-agency-in-australia" target="_blank" rel="noopener">
-          <span class="aw-seal"><svg class="t10" viewBox="0 0 200 200" role="img" aria-label="Top 10 Digital Marketing Agencies in Australia">
-            <defs>
-              <linearGradient id="t10g-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a70"/><stop offset="1" stop-color="#e9553a"/></linearGradient>
-              <path id="t10top-c" d="M38 100 A62 62 0 0 1 162 100"/>
-              <path id="t10bot-c" d="M30 100 A70 70 0 0 0 170 100"/>
-            </defs>
-            <circle cx="100" cy="100" r="100" fill="#04112e"/>
-            <circle cx="100" cy="100" r="86" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="2 4"/>
-            <text font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" letter-spacing="2.2" fill="#ffd5c9"><textPath href="#t10top-c" startOffset="50%" text-anchor="middle">DIGITAL MARKETING</textPath></text>
-            <text font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" letter-spacing="3" fill="#ffd5c9"><textPath href="#t10bot-c" startOffset="50%" text-anchor="middle">AGENCIES · AUSTRALIA</textPath></text>
-            <text x="100" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800" letter-spacing="5" fill="#ff8a70">TOP</text>
-            <text x="100" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="62" font-weight="800" letter-spacing="-3" fill="#ffffff">10</text>
-            <text x="56" y="112" text-anchor="middle" font-size="12" fill="#ffbe1a">★</text>
-            <text x="144" y="112" text-anchor="middle" font-size="12" fill="#ffbe1a">★</text>
-          </svg></span>
-          <span class="aw-cap"><b>Top 10 Agencies in Australia</b><small>Listed by Cape Digital <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/></svg></small></span>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="wdeco" aria-hidden="true">
-    
-    
-    <svg class="wwave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C240 20 420 110 720 70 S1200 20 1440 64 V120 H0Z" fill="#fff" opacity=".14"/><path d="M0 92 C300 50 520 120 820 88 S1240 60 1440 90 V120 H0Z" fill="#fff"/></svg>
-  </div>
-  <button type="button" class="step-tab" data-step-open aria-label="Open the free proposal form">
-    <span class="st-num">1</span>
-    <span class="st-txt"><small>Get a free proposal</small><b>Get your free proposal</b></span>
-    <span class="st-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
-    <span class="st-v" aria-hidden="true">Free proposal</span>
-    <span class="st-arrow" aria-hidden="true">←</span>
-  </button>
-  <div class="clouds" aria-hidden="true">
-    <div class="cloud" style="width:560px;height:240px;left:-2%;bottom:10px"></div>
-    <div class="cloud" style="width:420px;height:200px;left:20%;bottom:-40px"></div>
-    <div class="cloud" style="width:680px;height:250px;left:38%;bottom:-100px"></div>
-    <div class="cloud" style="width:460px;height:220px;right:12%;bottom:-30px"></div>
-    <div class="cloud" style="width:560px;height:260px;right:-4%;bottom:20px"></div>
-  </div>
-</section>
+
 
 
 <section class="clients" aria-label="Our clients">
@@ -1368,24 +1317,6 @@ body{padding-bottom:0!important}
   </div>
 </footer>
 
-<div class="sdrawer" id="sdrawer" aria-hidden="true">
-  <div class="sd-back" data-step-close></div>
-  <form class="sd-panel" data-step-form role="dialog" aria-modal="true" aria-labelledby="sd-title" novalidate>
-    <button type="button" class="sd-x" data-step-close aria-label="Close">×</button>
-    <small class="sd-kicker">Free proposal</small>
-    <h2 id="sd-title">Ready to rapidly grow your business?</h2>
-    <ol class="sd-steps" aria-hidden="true"><li class="on"><i>1</i>Name</li><li><i>2</i>Email</li><li><i>3</i>Phone</li></ol>
-    <div class="sd-bar"><span></span></div>
-    <p class="sd-count" aria-live="polite">Step 1 of 3</p>
-    <div class="sd-step on" data-step="1"><label class="fl"><span>Your Name</span><input type="text" name="yourname" autocomplete="name" required></label></div>
-    <div class="sd-step" data-step="2"><label class="fl"><span>Your Email Address</span><input type="email" name="email" autocomplete="email" required></label></div>
-    <div class="sd-step" data-step="3"><label class="fl"><span>Your Phone Number</span><input type="tel" name="number" autocomplete="tel" required></label></div>
-    <input class="hp" type="text" name="alt_s" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="sd-nav"><button type="button" class="sd-prev" data-step-prev>← Back</button><button type="submit" class="btn btn-coral sd-next">Next <span class="ar">→</span></button></div>
-    <div class="sd-ok" role="status"><b>Thank you for your message. It has been sent.</b></div>
-    <p class="sd-alt">Prefer to talk? <a href="tel:1300988161">Call 1300 988 161</a></p>
-  </form>
-</div>
 <div class="mbar" aria-label="Quick actions"><a href="tel:1300988161" class="btn btn-line">Call now</a><button class="btn btn-coral" data-open-modal>Get proposal</button></div>
 <button class="quote-tab" data-open-modal aria-label="Free audit – get in touch"><span class="dot">←</span><b>Need a free audit?</b><small>Get in touch</small></button>
 <div class="g-widget" aria-label="Google Rating 5.0, based on 100 reviews"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><div><div style="font-weight:700">Google Rating</div><b>5.0</b> <span class="stars">★★★★★</span><div style="color:#5d6886">Based on 100 reviews</div></div></div>
