@@ -1547,6 +1547,19 @@ body{padding-bottom:0!important}
 
 .book.flat .leaf,.book.flat .book-spine{display:none!important}
 .book.flat .rv-rows:not(.rv-clone){clip-path:none!important}
+
+/* Book v2: no pinning, heading static, book opens once */
+@media (min-width:1000px){.greviews{position:relative!important;top:auto!important}}
+.book{transform-origin:50% 40%;transition:none}
+.book.closed .rv-rows:not(.rv-clone) .rv-card{pointer-events:none}
+@media (min-width:1000px){.book.closed .leaf-back .cover{box-shadow:inset -14px 0 30px -12px rgba(0,0,0,.6),0 40px 80px -30px rgba(26,14,46,.7)}}
+
+/* Pin the reviews while the book opens */
+.gr-pin{position:relative;z-index:2}
+@media (min-width:1000px){
+  .gr-pin{height:calc(var(--gh,1100px) + 60vh)}
+  .gr-pin .greviews{position:sticky!important;top:0!important}
+}
 </style>
 </head>
 <body>
@@ -1654,6 +1667,7 @@ body{padding-bottom:0!important}
     <div class="cloud" style="width:560px;height:260px;right:-4%;bottom:20px"></div>
   </div>
 </section>
+<div class="gr-pin">
 <section class="greviews" aria-labelledby="gr-title">
   <div class="gr-shade" aria-hidden="true"></div>
   <div class="gr-in">
@@ -1917,6 +1931,7 @@ body{padding-bottom:0!important}
   </div>
   <div class="gr-cta"><a class="btn btn-coral" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+Level+3+480+Collins+Street+Melbourne" target="_blank" rel="noopener">See all reviews <span class="ar ar-plain">→</span></a></div>
 </section>
+</div>
 
 
 
@@ -2362,17 +2377,15 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 $$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
 
-// Reviews scroll-out (different from the banner): rows split apart sideways, heading lifts and fades
-(()=>{const sec=$('.greviews');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const mq=matchMedia('(min-width:1000px)');const rows=$$('.rv-rows:not(.rv-clone) .rv-row',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
-const reset=()=>{rows.forEach(r=>{r.style.transform='';r.style.opacity=''});const bk=$('.book',sec);if(bk){bk.style.removeProperty('--a');bk.style.transform='';bk.classList.add('flat')}[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''});sh.style.opacity=0};
-const upd=()=>{tk=false;if(!mq.matches){sec.style.top='';reset();return}const h=sec.offsetHeight,vh=innerHeight;const top=Math.min(0,vh-h);sec.style.top=top+'px';
- const start=sec.parentElement?null:null;const rect=sec.getBoundingClientRect();let nx=sec.nextElementSibling;while(nx&&getComputedStyle(nx).display==='none')nx=nx.nextElementSibling;if(!nx){reset();return}const nr=nx.getBoundingClientRect();
- const p=Math.min(Math.max((vh-nr.top)/vh,0),1);const e=p*p*(3-2*p);
- let q=Math.min(Math.max((vh-rect.top)/(vh*.85),0),1);if(rect.top<=0)q=1;const iq=1-q*q*(3-2*q);const k=Math.min(1,iq+e);
- const bk=$('.book',sec);const ang=-180*k;bk.style.setProperty('--a',ang+'deg');bk.style.setProperty('--sh',(Math.sin(Math.min(k,1)*Math.PI)*0.9).toFixed(3));bk.style.setProperty('--sp',k>0.001&&k<0.999?1:0);bk.style.transform=`scale(${1-k*.06})`;bk.classList.toggle('flat',k<0.002);
- head.style.transform=`translateY(${-k*70}px) scale(${1-k*.08})`;head.style.opacity=String(Math.max(0,1-k*1.2));
- cta.style.transform=`translateY(${k*40}px)`;cta.style.opacity=String(Math.max(0,1-k*1.4));sh.style.opacity=String(k*.35)};
+// Reviews: closed book under the heading that opens as you scroll (no closing)
+(()=>{const sec=$('.greviews');if(!sec)return;const bk=$('.book',sec);const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false,done=false;
+const set=o=>{const k=1-o;bk.style.setProperty('--a',(-180*k)+'deg');bk.style.transform=`translateX(${k*25}%) scale(${1-k*.32})`;bk.classList.toggle('flat',o>=.998);bk.classList.toggle('closed',k>.002)};
+const upd=()=>{tk=false;if(!mq.matches||rm){bk.style.transform='';bk.classList.add('flat');bk.classList.remove('closed');return}if(done){set(1);return}
+ const vh=innerHeight,pin=sec.parentElement.getBoundingClientRect();const o=Math.min(Math.max(-pin.top/(vh*.6),0),1);const e=o*o*(3-2*o);set(e);if(o>=1)done=true};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+
+// Size the reviews pin to the section height
+(()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
