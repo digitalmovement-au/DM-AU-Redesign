@@ -734,6 +734,47 @@ body{padding-bottom:0!important}
 @media (max-width:1180px){.fc-1{left:3%}.fc-3{left:3%}.fc-2{right:4%}.fc-4{right:4%}}
 @media (max-width:999px){.fchip{font-size:13px;padding:9px 15px}.fc-1{top:13%}.fc-2{top:11%}.fc-3,.fc-4{display:none}}
 @media (max-width:640px){.fchips{display:none}}
+
+/* Lighter brand background with white elements (proposal C) */
+.hero-c{background:
+    radial-gradient(48% 38% at 50% 0%,rgba(255,255,255,.22),transparent 70%),
+    radial-gradient(55% 50% at 88% 14%,rgba(240,90,210,.55),transparent 70%),
+    radial-gradient(55% 55% at 6% 88%,rgba(255,92,124,.5),transparent 70%),
+    radial-gradient(45% 40% at 50% 60%,rgba(255,255,255,.08),transparent 70%),
+    linear-gradient(160deg,#3a1660 0%,#5a1d78 45%,#8a2486 80%,#a72a7c 100%)!important}
+.hero-c::before{opacity:1;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px)}
+.wdeco{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.wring{position:absolute;left:50%;top:44%;translate:-50% -50%;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.wring.r1{width:min(56vw,720px);aspect-ratio:1}
+.wring.r2{width:min(78vw,1000px);aspect-ratio:1;border-color:rgba(255,255,255,.1);border-style:dashed}
+.wring.r3{width:min(100vw,1300px);aspect-ratio:1;border-color:rgba(255,255,255,.07)}
+.wring.r1::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 18px 4px rgba(255,255,255,.7)}
+.wring.r1{animation:bspin 30s linear infinite}
+.wspark{position:absolute;color:#fff;font-size:16px;opacity:.85;text-shadow:0 0 14px rgba(255,255,255,.9);animation:tw 3.6s ease-in-out infinite}
+.s1{left:18%;top:36%;font-size:12px}.s2{left:27%;top:12%;animation-delay:-1s}.s3{right:22%;top:34%;font-size:20px;animation-delay:-2s}.s4{right:30%;top:9%;font-size:11px;animation-delay:-.5s}.s5{left:22%;bottom:34%;font-size:14px;animation-delay:-2.6s}.s6{right:20%;bottom:36%;font-size:12px;animation-delay:-1.6s}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.wwave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(50px,9vh,90px)}
+@media (prefers-reduced-motion:reduce){.wring.r1,.wspark{animation:none}}
+@media (max-width:640px){.wspark.s2,.wspark.s4{display:none}.wwave{height:40px}}
+.hero-c .lede{color:#f6ecff}
+.hero-c .fo-label,.hero-c .step-hint,.hero-c .aw-cap small{color:#f1dcff}
+.hero-c .trust{border-top-color:rgba(255,255,255,.24)}
+.hero-c h1 .it{background:linear-gradient(90deg,#ffd0dc,#ffb3e6 50%,#f5c4ff);-webkit-background-clip:text;background-clip:text}
+.hero-c .lede .hl{background:linear-gradient(transparent 62%,rgba(255,255,255,.28) 62%)}
+.hero-c{padding-bottom:calc(clamp(18px,3vh,32px) + clamp(30px,5vh,60px))}
+
+/* Proposal C: same blue sky gradient as the current banner, white elements kept */
+.hero-c{background:radial-gradient(1000px 520px at 50% -8%,rgba(255,255,255,.16),transparent 62%),
+  linear-gradient(180deg,#031038 0%,#062a7e 22%,#0a4fc4 48%,#2a86ec 70%,#7cc0f7 88%,#bfe0fb 100%)!important}
+.hero-c::after{background:conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,255,255,.12),rgba(255,255,255,0),rgba(124,192,247,.18),rgba(255,255,255,0))}
+.hero-c h1 .l2{color:var(--pale)}
+.hero-c h1 .it{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--pale)}
+.hero-c .lede{color:#dbe7ff}
+.hero-c .lede .hl{background:linear-gradient(transparent 62%,rgba(230,53,155,.55) 62%)}
+.hero-c .fo-label,.hero-c .step-hint{color:#bcd2f7}
+.hero-c .aw-cap small{color:#e6f0ff}
+.hero-c .aw-cap{text-shadow:0 1px 10px rgba(4,17,46,.55)}
+.hero-c .trust{border-top-color:rgba(255,255,255,.22)}
 </style>
 </head>
 <body>
@@ -904,6 +945,11 @@ body{padding-bottom:0!important}
         </a>
       </div>
     </div>
+  </div>
+  <div class="wdeco" aria-hidden="true">
+    <span class="wring r1"></span><span class="wring r2"></span><span class="wring r3"></span>
+    <span class="wspark s1">✦</span><span class="wspark s2">✦</span><span class="wspark s3">✦</span><span class="wspark s4">✦</span><span class="wspark s5">✦</span><span class="wspark s6">✦</span>
+    <svg class="wwave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C240 20 420 110 720 70 S1200 20 1440 64 V120 H0Z" fill="#fff" opacity=".14"/><path d="M0 92 C300 50 520 120 820 88 S1240 60 1440 90 V120 H0Z" fill="#fff"/></svg>
   </div>
   <div class="fchips" aria-hidden="true">
     <span class="fchip fc-1" style="--r:-8deg">SEO</span>
