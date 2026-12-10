@@ -1502,6 +1502,11 @@ body{padding-bottom:0!important}
 .rv-card{--s:1!important;width:clamp(320px,32vw,470px)!important;border-color:#f3c9de!important;box-shadow:0 30px 56px -34px rgba(230,53,155,.4)!important}
 .rv-card::before{opacity:1!important}
 .rv-rows{gap:28px!important;padding:10px 0!important}
+
+/* Zoom on hover / click */
+.rv-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s!important;cursor:pointer}
+.rv-card:hover,.rv-card.zoom,.rv-card:focus-within{--s:1.07!important;--ty:0px!important;z-index:3;box-shadow:0 40px 70px -30px rgba(230,53,155,.55)!important}
+.rv-row:has(.rv-card.zoom) .rv-track{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -2181,6 +2186,10 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 
 // Reviews: Read more for clamped text
 (()=>{const cards=$$('.rv-card');const setup=()=>{cards.forEach(c=>{const p=$('blockquote p',c);let b=$('.rv-more',c);if(c.classList.contains('open'))return;const long=p.scrollHeight>p.clientHeight+2;if(long&&!b){b=document.createElement('button');b.type='button';b.className='rv-more';b.textContent='Read more';b.setAttribute('aria-expanded','false');$('blockquote',c).after(b);b.addEventListener('click',()=>{const o=c.classList.toggle('open');b.textContent=o?'Read less':'Read more';b.setAttribute('aria-expanded',o);const row=c.closest('.rv-row');row.classList.toggle('paused',!!row.querySelector('.rv-card.open'))})}else if(!long&&b){b.remove()}})};setup();addEventListener('resize',setup);document.fonts&&document.fonts.ready.then(setup)})();
+
+// Reviews: click/tap to zoom a card
+$$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
+document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
