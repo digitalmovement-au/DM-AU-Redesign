@@ -932,6 +932,21 @@ body{padding-bottom:0!important}
 .hero-b.has-video .hz-shade{z-index:6}
 @media (max-width:999px){.hv-tint{background:rgba(3,12,40,.72)}}
 @media (prefers-reduced-motion:reduce){.hv-vid{display:none}}
+
+/* King Kong-style menu: blurred dark backdrop, one big centred list */
+.mx{background:rgba(10,12,22,.78)!important;backdrop-filter:blur(26px) saturate(1.1);-webkit-backdrop-filter:blur(26px) saturate(1.1)}
+.mx-body{display:flex!important;align-items:center;justify-content:center;max-width:none!important;padding:20px 24px 48px!important}
+.mx-links{align-items:center;text-align:center}
+.mx-links a{justify-content:center;font-size:clamp(40px,min(8.2vh,7vw),88px)!important;font-weight:800;text-transform:uppercase;letter-spacing:-.035em!important;line-height:1!important;padding:.06em 0!important;color:#fff;gap:0!important;transition:opacity .45s calc(var(--i)*.05s),transform .45s calc(var(--i)*.05s),color .2s}
+.mx-links a.cur{color:#fff}
+.mx-links a.cur::after{display:none}
+.mx-links:hover a{color:rgba(255,255,255,.32)}
+.mx-links a:hover,.mx-links a:focus-visible{color:#fff!important}
+.mx .row{border-bottom:1px solid rgba(255,255,255,.1);width:100%;align-self:stretch}
+@media (max-width:640px){.mx-links a{font-size:clamp(32px,10vw,46px)!important}}
+
+@media (min-width:1000px){.hero-b .trust{--seal:clamp(66px,10.4vh,96px)!important}.hero-b .aw-cap b{font-size:clamp(13px,1.02vw,15.5px)!important}.hero-b .aw-cap small{font-size:clamp(11px,.84vw,12.5px)!important}}
+@media (max-width:640px){.hero-b .trust{--seal:70px!important}}
 </style>
 </head>
 <body>
@@ -953,22 +968,7 @@ body{padding-bottom:0!important}
     <button class="mbtn open" id="mClose" aria-label="Close menu"><span>Close</span><i></i></button>
   </div>
   <div class="mx-body">
-    <nav class="mx-links" aria-label="Main"><a href="https://www.digitalmovement.com.au/" style="--i:0" class="cur"><span class="n">01</span>Home<span class="go">↗</span></a><a href="https://www.digitalmovement.com.au/who-we-are/" style="--i:1"><span class="n">02</span>Why Us<span class="go">↗</span></a><a href="https://www.digitalmovement.com.au/seo/" style="--i:2"><span class="n">03</span>SEO<span class="go">↗</span></a><a href="https://www.digitalmovement.com.au/google-ads/" style="--i:3"><span class="n">04</span>Google Ads<span class="go">↗</span></a><a href="https://www.digitalmovement.com.au/social-media-marketing/" style="--i:4"><span class="n">05</span>Socials<span class="go">↗</span></a><a href="https://www.digitalmovement.com.au/web-design/" style="--i:5"><span class="n">06</span>Websites<span class="go">↗</span></a><a href="https://www.digitalmovement.com.au/contact-us/" style="--i:6"><span class="n">07</span>Contact<span class="go">↗</span></a></nav>
-    <aside class="mx-proof">
-      <div class="mx-rate"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><div><b>5.0</b><span class="stars">★★★★★</span><small>Google Rating · Based on 100 reviews</small></div></div>
-      <div class="mx-awards">
-        <img src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="Digital Movement 2026 badge – Best Digital Marketing Agencies &amp; Companies in Australia">
-        <div class="ph aw">Award</div><div class="ph aw">Award</div>
-        <span class="ph-tag">Placeholder</span>
-      </div>
-      <p class="mx-tag">Australia’s <b>BEST VALUE</b> digital marketing agency! Our five-star rated agency GUARANTEES to deliver REAL results and UNBELIEVABLE prices and inclusions to EVERY client!</p>
-      <a href="#contact" class="btn btn-coral" data-mx-close>Get a free proposal <span class="ar">↗</span></a>
-      <div class="mx-contact">
-        <a href="tel:1300988161">1300 988 161</a>
-        <a href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a>
-        <span>Level 3, 480 Collins Street, Melbourne VIC 3000</span>
-      </div>
-    </aside>
+    <nav class="mx-links" aria-label="Main"><a href="https://www.digitalmovement.com.au/" style="--i:0" class="cur">Home</a><a href="https://www.digitalmovement.com.au/who-we-are/" style="--i:1">Why Us</a><a href="https://www.digitalmovement.com.au/seo/" style="--i:2">SEO</a><a href="https://www.digitalmovement.com.au/google-ads/" style="--i:3">Google Ads</a><a href="https://www.digitalmovement.com.au/social-media-marketing/" style="--i:4">Socials</a><a href="https://www.digitalmovement.com.au/web-design/" style="--i:5">Websites</a><a href="https://www.digitalmovement.com.au/contact-us/" style="--i:6">Contact</a></nav>
   </div>
 </div>
 
