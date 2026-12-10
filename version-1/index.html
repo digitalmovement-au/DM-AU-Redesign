@@ -1497,6 +1497,11 @@ body{padding-bottom:0!important}
 
 .rv-rows{-webkit-mask-image:none!important;mask-image:none!important}
 .rv-card{opacity:1!important;filter:none!important}
+
+/* All reviews in the "featured" state, no centre zoom */
+.rv-card{--s:1!important;width:clamp(320px,32vw,470px)!important;border-color:#f3c9de!important;box-shadow:0 30px 56px -34px rgba(230,53,155,.4)!important}
+.rv-card::before{opacity:1!important}
+.rv-rows{gap:28px!important;padding:10px 0!important}
 </style>
 </head>
 <body>
@@ -2173,10 +2178,6 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 (()=>{const t=$('.to-top');if(!t)return;const pr=$('.tt-prog',t);const u=()=>{const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;pr.style.strokeDashoffset=String(132*(1-p));t.classList.toggle('show',scrollY>innerHeight*.6)};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 
 
-// Reviews: scale cards by distance from the centre of the screen
-(()=>{const sec=$('.greviews');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cards=$$('.rv-card',sec);let on=false;
-const tick=()=>{if(!on)return;const cx=innerWidth/2,R=Math.max(innerWidth*.32,260);for(const c of cards){const r=c.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)continue;const d=Math.abs(r.left+r.width/2-cx);const t=Math.max(0,1-d/R);const e=t*t*(3-2*t);c.style.setProperty('--s',(0.9+0.16*e).toFixed(3));c.classList.toggle('is-center',e>.85)}requestAnimationFrame(tick)};
-new IntersectionObserver(([en])=>{on=en.isIntersecting;if(on)requestAnimationFrame(tick)}).observe(sec)})();
 
 // Reviews: Read more for clamped text
 (()=>{const cards=$$('.rv-card');const setup=()=>{cards.forEach(c=>{const p=$('blockquote p',c);let b=$('.rv-more',c);if(c.classList.contains('open'))return;const long=p.scrollHeight>p.clientHeight+2;if(long&&!b){b=document.createElement('button');b.type='button';b.className='rv-more';b.textContent='Read more';b.setAttribute('aria-expanded','false');$('blockquote',c).after(b);b.addEventListener('click',()=>{const o=c.classList.toggle('open');b.textContent=o?'Read less':'Read more';b.setAttribute('aria-expanded',o);const row=c.closest('.rv-row');row.classList.toggle('paused',!!row.querySelector('.rv-card.open'))})}else if(!long&&b){b.remove()}})};setup();addEventListener('resize',setup);document.fonts&&document.fonts.ready.then(setup)})();
