@@ -85,7 +85,7 @@ body.locked{overflow:hidden}
 @media (max-width:640px){.tel .num{display:none}.nav .row,.mx .row{padding:0 18px;height:72px}.logo img{height:22px}.mbtn span{display:none}.mx-body{padding:16px 20px 40px}}
 
 /* HERO */
-.hero{position:relative;overflow:hidden;color:#fff;text-align:center;min-height:100vh;padding:150px 0 0;
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;min-height:100vh;padding:150px 0 130px;
   background:radial-gradient(1000px 520px at 50% -8%,rgba(255,255,255,.16),transparent 62%),
   linear-gradient(180deg,#031038 0%,#062a7e 22%,#0a4fc4 48%,#2a86ec 70%,#7cc0f7 88%,#bfe0fb 100%)}
 .hero .rating{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:7px 16px 7px 7px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
@@ -292,6 +292,19 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 .seal-rev{font-size:12px;font-weight:600;opacity:.78;padding-left:10px;border-left:1px solid rgba(255,255,255,.3)}
 @media (max-width:640px){.seal-rev{font-size:11px;padding-left:8px}.seal-in{padding:6px 14px 6px 6px}}
 @media (prefers-reduced-motion:reduce){.seal-stars i{opacity:1;scale:1}}
+
+/* Hero logo marquee */
+.marq{position:relative;z-index:5;margin-top:64px}
+.marq-head{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:18px;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.marq-win{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq-track{list-style:none;display:flex;gap:18px;padding-right:18px;flex:none;animation:marq 38s linear infinite}
+.marq-win:hover .marq-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-100%)}}
+.lg{width:168px;height:64px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.8);border:1.5px dashed rgba(255,255,255,.4);background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,rgba(255,255,255,.11) 10px 20px);backdrop-filter:blur(6px)}
+.proofbar{padding-top:60px}
+@media (max-width:1100px){.marq{margin-top:48px}}
+@media (max-width:640px){.lg{width:130px;height:54px}.marq-track{animation-duration:28s}}
+@media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
 /* Proof line under CTAs */
 .proof{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
 .proof b{color:var(--ink);font-weight:800}
@@ -505,40 +518,11 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
       <div class="ok" role="status">Thank you for your message. It has been sent.</div>
     </form>
 
-    <div class="arc" aria-hidden="true">
-      <div class="c" style="transform:translateX(-50%) translateX(-560px) translateY(120px) rotateY(32deg) rotateZ(-4deg);animation-delay:-1s">
-        <div class="k">SEO</div>
-        <div class="t" style="margin-top:8px">Page one organic rankings</div>
-        <div class="bars" style="margin-top:70px"><i class="on" style="width:85%"></i><i style="width:60%"></i><i style="width:40%"></i></div>
-      </div>
-      <div class="c img" style="transform:translateX(-50%) translateX(-400px) translateY(56px) rotateY(24deg) rotateZ(-3deg);animation-delay:-3s">
-        <img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/12/Ads.png" alt="">
-        <div class="cap2">Google Ads</div>
-      </div>
-      <div class="c navy" style="transform:translateX(-50%) translateX(-235px) translateY(16px) rotateY(14deg) rotateZ(-1.5deg);animation-delay:-2s">
-        <div class="k">Campaign</div>
-        <div class="t" style="margin-top:8px">From click to customer</div>
-        <svg viewBox="0 0 160 80" style="margin-top:34px;width:100%"><path d="M0 70 L28 60 L52 64 L80 42 L104 48 L130 22 L160 10" fill="none" stroke="#ff6a4d" stroke-width="3" stroke-linecap="round"/></svg>
-      </div>
-      <div class="c coral" style="transform:translateX(-50%);width:210px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-        <img src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="" style="width:110px;height:110px;border-radius:50%;margin-bottom:12px">
-        <div class="t">Guaranteed results</div>
-        <div class="k" style="margin-top:4px">Digital Movement</div>
-      </div>
-      <div class="c" style="transform:translateX(-50%) translateX(235px) translateY(16px) rotateY(-14deg) rotateZ(1.5deg);animation-delay:-4s">
-        <div class="k">Socials</div>
-        <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(140deg,#0b56d0,#7cc0f7);flex:none"></span><div class="bars" style="flex:1"><i style="width:80%;margin:0"></i><i style="width:50%"></i></div></div>
-        <div style="height:100px;border-radius:12px;margin-top:12px;background:linear-gradient(135deg,#ffd7cc,#cfe4ff)"></div>
-      </div>
-      <div class="c img" style="transform:translateX(-50%) translateX(400px) translateY(56px) rotateY(-24deg) rotateZ(3deg);animation-delay:-2.5s">
-        <img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/12/websites.jpg" alt="">
-        <div class="cap2">Websites</div>
-      </div>
-      <div class="c" style="transform:translateX(-50%) translateX(560px) translateY(120px) rotateY(-32deg) rotateZ(4deg);animation-delay:-5s">
-        <div class="k">Google Rating</div>
-        <div style="font-size:52px;font-weight:800;letter-spacing:-.05em;margin-top:24px;line-height:1">5.0</div>
-        <div class="stars" style="margin-top:6px">★★★★★</div>
-        <div style="margin-top:6px;font-size:11px;color:var(--muted);font-weight:600">Based on 100 reviews</div>
+    <div class="marq rv">
+      <div class="marq-head"><span>Our clients</span><span class="ph-tag">Placeholder</span></div>
+      <div class="marq-win" aria-label="Client logos">
+        <ul class="marq-track"><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li></ul>
+        <ul class="marq-track" aria-hidden="true"><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li><li class="lg">Client logo</li></ul>
       </div>
     </div>
   </div>
@@ -554,8 +538,6 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 
 <section class="proofbar">
   <div class="wrap">
-    <div class="pb-head"><span class="cap">Our clients</span><span class="ph-tag">Placeholder</span></div>
-    <div class="logo-row"><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div><div class="ph logo-ph">Client logo</div></div>
     <div class="awards">
       <img src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="Digital Movement 2026 badge – Best Digital Marketing Agencies &amp; Companies in Australia">
       <div class="laurel ph">Award</div><div class="laurel ph">Award</div><div class="laurel ph">Press mention</div>
