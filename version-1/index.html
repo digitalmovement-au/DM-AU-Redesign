@@ -1295,6 +1295,26 @@ body{padding-bottom:0!important}
 .ft-bot{padding-top:28px!important;padding-bottom:28px!important}
 .ci-p{margin-bottom:clamp(28px,4.4vh,40px)!important}
 .ci-list{gap:16px!important}
+
+/* Get In Touch: dark, with a soft brand glow behind the form */
+.ft-ci{position:relative;background:
+  radial-gradient(42% 60% at 78% 50%,rgba(230,53,155,.28),transparent 70%),
+  radial-gradient(30% 45% at 8% 10%,rgba(124,76,255,.16),transparent 70%),
+  #0f0a1c!important;overflow:hidden}
+.ft-ci::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%);mask-image:linear-gradient(90deg,#000 0%,transparent 55%)}
+.ft-ci::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f13c64,#e6359b 50%,#dc2ec9)}
+.ft-ci>*{position:relative;z-index:1}
+.ci-kick{color:#ff7ab8!important;opacity:1}
+.ci-p,.ci-t small{color:#b7aacb!important}
+.ci-meta{border-top-color:rgba(255,255,255,.1)!important}
+.ft .ci{background:#18112b!important;border:1px solid rgba(255,255,255,.08)!important;backdrop-filter:none}
+.ft .ci:hover{background:#1f1636!important;border-color:rgba(230,53,155,.7)!important;box-shadow:0 18px 40px -20px rgba(230,53,155,.45)}
+.ci-ic{background:linear-gradient(135deg,#f13c64,#dc2ec9)!important;box-shadow:0 12px 26px -12px rgba(230,53,155,.8)!important}
+.ci-ic svg{stroke:#fff!important}
+.ci-go{color:#fff;opacity:.45}
+.ci-rate{background:transparent;padding:0;color:#fff}
+.ci-rate small{color:#b7aacb!important}
+.ft-form{box-shadow:0 40px 80px -30px rgba(230,53,155,.45),0 20px 50px -24px rgba(0,0,0,.7)!important}
 </style>
 </head>
 <body>
