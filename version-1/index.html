@@ -352,25 +352,17 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 .b-500 .b-in .n{font-size:42px;font-weight:800;letter-spacing:-.05em;color:#fff}
 .b-500 .b-in b:last-child{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1b0904;margin-top:4px}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* Wide screens: badges float in the corners */
-@media (min-width:1360px){
-  .hero .stage{display:grid;grid-template-columns:190px 1fr 190px;gap:20px;width:94vw;max-width:1600px}
-  .hero .side{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0 0 4px}
-  .hero .sl{align-items:flex-start}.hero .sr{align-items:flex-end}
-  .hero .center{container-type:inline-size;display:flex;flex-direction:column;align-items:center;min-width:0}
-  .hero h1{font-size:clamp(40px,min(10.5vh,8.6cqi),104px)}
-  .hero .stage{margin-block:auto}.hero .marq{margin-top:0}
-  .hero .bdg{zoom:.8}
-}
-/* Narrower screens: badges sit in a row under the form */
-@media (max-width:1359px){
-  .hero>.wrap{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;column-gap:clamp(10px,2vw,28px)}
-  .hero .stage,.hero .center,.hero .side{display:contents}
-  .hero h1{order:1;flex-basis:100%;max-width:none}.hero .dock{order:2;flex-basis:100%;max-width:none;margin-inline:max(0px,calc((100% - 1040px)/2))}.hero .marq{order:4;flex-basis:100%}
-  .bdg{order:3;margin-top:clamp(16px,2.6vh,28px);zoom:.78}
-}
-@media (max-width:1100px){.hero .marq{order:2}.hero .dock{order:3}.bdg{order:4}}
-@media (max-width:640px){.bdg{zoom:.6;margin-top:14px}.b-cap{font-size:13px}}
+/* Badges: one row above the headline */
+.hero>.wrap{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:clamp(14px,2.4vw,40px)}
+.hero .stage,.hero .center,.hero .side{display:contents}
+.bdg{order:1;zoom:.66;margin-bottom:clamp(6px,1.6vh,18px)}
+.hero h1{order:2;flex-basis:100%;max-width:none}
+.hero .dock{order:3;flex-basis:100%;max-width:none;margin-inline:max(0px,calc((100% - 1040px)/2))}
+.hero .marq{order:4;flex-basis:100%}
+.b-dr img{border-radius:50%}
+@media (max-height:700px){.bdg{zoom:.56}}
+@media (max-width:1100px){.hero .marq{order:3}.hero .dock{order:4}}
+@media (max-width:640px){.bdg{zoom:.5}.hero>.wrap{column-gap:10px}}
 @media (prefers-reduced-motion:reduce){.b-seal .ring{animation:none}}
 /* Proof line under CTAs */
 .proof{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
@@ -569,7 +561,7 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
     <div class="stage">
       <div class="side sl">
         <a class="bdg b-dr" href="https://www.digitalreference.co/insights/marketing-professionals/best-digital-marketing-agencies-companies-in-australia" target="_blank" rel="noopener" aria-label="#1 Best Digital Marketing Agency in Australia 2026, awarded by Digital Reference">
-          <img src="https://digitalmovement.uk/wp-content/themes/dmuk-v2/assets/img/awards/digital-reference-2026-best-digital-marketing-agencies-australia.png" alt="" loading="eager">
+          <img src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="" loading="eager">
           <span class="b-cap"><b>#1</b> in Australia · 2026</span>
         </a>
         <a class="bdg b-seal b-top10" href="https://capedigital.com.au/post/top-10-digital-marketing-agency-in-australia" target="_blank" rel="noopener" aria-label="Top 10 Digital Marketing Agencies in Australia, listed by Cape Digital">
