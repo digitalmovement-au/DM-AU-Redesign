@@ -678,7 +678,7 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none!important}
 
 /* TEMP (banner review): hide everything below the banners */
-.hero-b ~ section,body > footer,.mbar,.quote-tab,.g-widget{display:none!important}
+.hero-b ~ section,.mbar,.quote-tab,.g-widget{display:none!important}
 body{padding-bottom:0!important}
 /* Proposal C: Digital Movement brand colours (plum + pink→magenta) */
 .hero-c{--b-plum:#221334;--b-plum-2:#2e1648;--b-pink:#f13c64;--b-rose:#e6359b;--b-mag:#dc2ec9;--b-grad:linear-gradient(90deg,#f13c64 0%,#e6359b 50%,#dc2ec9 100%);
@@ -1019,6 +1019,36 @@ body{padding-bottom:0!important}
 .hero-b .dock .btn-coral:has(.ar){justify-content:center;padding-left:46px!important;gap:0}
 .hero-b .dock .btn-coral:has(.ar) .ar{position:absolute;right:6px;top:50%;translate:0 -50%}
 .hero-b .dock .btn-coral:has(.ar){padding-right:46px!important}
+
+/* ===== Footer ===== */
+.ft{position:relative;z-index:3;background:#04112e;color:#b9c6e2;overflow:hidden;border-radius:clamp(20px,3vw,40px) clamp(20px,3vw,40px) 0 0;box-shadow:0 -30px 60px -20px rgba(2,8,30,.6)}
+.ft::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 100% 0%,rgba(230,53,155,.16),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(29,121,240,.18),transparent 70%)}
+.ft-in{position:relative;padding:0 clamp(20px,3.6vw,72px)}
+.ft-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:clamp(56px,9vh,96px) 0 clamp(40px,7vh,72px);border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-kick{display:block;color:#e6359b;font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.ft-h{color:#fff;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.03em;font-weight:800;max-width:19ch}
+.ft-btns{display:flex;gap:14px;flex-wrap:wrap}
+.ft .ft-call{background:#fff!important;color:#04112e!important;border-color:#fff!important;transition:background .25s,color .25s,transform .2s}
+.ft .ft-call:hover{background:transparent!important;color:#fff!important;transform:translateY(-2px)}
+.ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:clamp(28px,4vw,64px);padding:clamp(44px,7vh,72px) 0}
+.ft-logo img{height:30px;width:auto}
+.ft-tag{color:#dbe4f7;font-size:16px;line-height:1.6;margin:20px 0 24px;max-width:420px}
+.ft-social{display:flex;gap:10px}
+.ft-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .25s,border-color .25s,transform .2s}
+.ft-social a:hover{background:linear-gradient(90deg,#f13c64,#dc2ec9);border-color:transparent;transform:translateY(-2px)}
+.ft-social svg{width:16px;height:16px;fill:currentColor}
+.ft h5{color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+.ft ul{list-style:none;padding:0;display:grid;gap:12px;font-size:15.5px}
+.ft-col a{color:#b9c6e2;transition:color .2s}
+.ft-col a:hover{color:#fff}
+.ft-contact .ft-big{color:#fff;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+.ft-top{background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.ft-top span{display:inline-block;transition:transform .25s}
+.ft-top:hover span{transform:translateY(-3px)}
+.ft-word{position:relative;text-align:center;width:100%;overflow:hidden;font-weight:800;letter-spacing:-.04em;line-height:.8;white-space:nowrap;font-size:clamp(48px,11.6vw,220px);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);padding:0 0 .04em;margin-top:clamp(4px,1vh,12px);user-select:none}
+@media (max-width:999px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:640px){.ft-grid{grid-template-columns:1fr}.ft-cta{align-items:flex-start}.ft-btns{width:100%}.ft-btns .btn{flex:1 1 100%}.ft-bot{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -1380,27 +1410,47 @@ body{padding-bottom:0!important}
 </section>
 </main>
 
-<footer>
-  <div class="sky" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="top">
+<footer class="ft">
+  <div class="ft-in">
+    <div class="ft-cta">
       <div>
-        <img src="https://www.digitalmovement.com.au/wp-content/uploads/2020/03/dm-logo-new.png" alt="Digital Movement" style="height:28px;width:auto;filter:brightness(0) invert(1)">
-        <p class="tag">Australia’s <b>BEST VALUE</b> digital marketing agency! Our five-star rated agency GUARANTEES to deliver REAL results and UNBELIEVABLE prices and inclusions to EVERY client!</p>
+        <small class="ft-kick">Free proposal</small>
+        <h2 class="ft-h">Ready To Rapidly Grow Your Business?</h2>
       </div>
-      <div><h5>Sitemap</h5><ul><li><a href="https://www.digitalmovement.com.au/">Home</a></li><li><a href="https://www.digitalmovement.com.au/who-we-are/">Who We Are</a></li><li><a href="https://www.digitalmovement.com.au/contact-us/">Contact Us</a></li><li><a href="https://www.digitalmovement.com.au/user-sitemap/">User Sitemap</a></li></ul></div>
-      <div><h5>Services</h5><ul><li><a href="https://www.digitalmovement.com.au/google-ads/">Google Ads</a></li><li><a href="https://www.digitalmovement.com.au/seo/">SEO</a></li><li><a href="https://www.digitalmovement.com.au/social-media-marketing/">Social Media Marketing</a></li><li><a href="https://www.digitalmovement.com.au/web-design/">Website Development</a></li></ul></div>
-      <div><h5>Get In Touch</h5><ul><li>Level 3, 480 Collins Street<br>Melbourne VIC 3000</li><li><a href="tel:1300988161">1300 988 161</a></li><li><a href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a></li></ul></div>
+      <div class="ft-btns">
+        <a href="#hero-form" class="btn btn-coral" data-focus-form>Get a free Proposal <span class="ar ar-plain">→</span></a>
+        <a href="tel:1300988161" class="btn btn-line ft-call">Call 1300 988 161</a>
+      </div>
     </div>
-    <div class="bot">
-      <span>Copyright © 2026 Digital Movement. All Rights Reserved.</span>
-      <div class="social">
-        <a href="https://www.facebook.com/Digital-Movement-111170710344370/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4z"/></svg></a>
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="https://www.digitalmovement.com.au/" class="ft-logo"><img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/10/new-logo-1.png" alt="Digital Movement"></a>
+        <p class="ft-tag">Australia’s best value digital marketing agency! Our five-star rated agency guarantees to deliver real results and unbelievable prices and inclusions to every client!</p>
+        <div class="ft-social"><a href="https://www.facebook.com/Digital-Movement-111170710344370/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h3V1h-4c-4 0-5 3-5 5v2H6v4h3v11h5V12h3.5l.5-4z"/></svg></a>
         <a href="https://www.linkedin.com/company/31273811" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-        <a href="https://www.instagram.com/digitalmovement.com.au/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2z"/></svg></a>
+        <a href="https://www.instagram.com/digitalmovement.com.au/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2z"/></svg></a></div>
       </div>
+      <nav class="ft-col" aria-label="Sitemap"><h5>Sitemap</h5><ul>
+        <li><a href="https://www.digitalmovement.com.au/">Home</a></li>
+        <li><a href="https://www.digitalmovement.com.au/who-we-are/">Who We Are</a></li>
+        <li><a href="https://www.digitalmovement.com.au/contact-us/">Contact Us</a></li>
+        <li><a href="https://www.digitalmovement.com.au/user-sitemap/">User Sitemap</a></li></ul></nav>
+      <nav class="ft-col" aria-label="Services"><h5>Services</h5><ul>
+        <li><a href="https://www.digitalmovement.com.au/google-ads/">Google Ads</a></li>
+        <li><a href="https://www.digitalmovement.com.au/seo/">SEO</a></li>
+        <li><a href="https://www.digitalmovement.com.au/social-media-marketing/">Social Media Marketing</a></li>
+        <li><a href="https://www.digitalmovement.com.au/website-development/">Website Development</a></li></ul></nav>
+      <div class="ft-col"><h5>Get In Touch</h5><ul class="ft-contact">
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Level+3%2C+480+Collins+Street+Melbourne+VIC+3000" target="_blank" rel="noopener">Level 3, 480 Collins Street<br>Melbourne VIC 3000</a></li>
+        <li><a href="tel:1300988161" class="ft-big">1300 988 161</a></li>
+        <li><a href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a></li></ul></div>
+    </div>
+    <div class="ft-bot">
+      <span>Copyright © 2026 Digital Movement. All Rights Reserved.</span>
+      <button type="button" class="ft-top" data-top>Back to top <span aria-hidden="true">↑</span></button>
     </div>
   </div>
+  <div class="ft-word" aria-hidden="true"><span>DIGITAL MOVEMENT</span></div>
 </footer>
 
 <div class="mbar" aria-label="Quick actions"><a href="tel:1300988161" class="btn btn-line">Call now</a><button class="btn btn-coral" data-open-modal>Get proposal</button></div>
@@ -1442,7 +1492,7 @@ snd.addEventListener('click',()=>{vid.muted=!vid.muted;vid.play();snd.setAttribu
 const track=$('#csTrack');
 $$('[data-cs]').forEach(b=>b.addEventListener('click',()=>track.scrollBy({left:(+b.dataset.cs)*(track.firstElementChild.offsetWidth+20),behavior:'smooth'})));
 // Hero CTA focuses the form
-$$('[data-focus-form]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=$('#hero-form');f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('input',f).focus({preventScroll:true}),400)}));
+$$('[data-focus-form]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=$('#hero-form');if(f.closest('.hero-b')&&innerWidth>=1000)scrollTo({top:0,behavior:'smooth'});else f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('input',f).focus({preventScroll:true}),400)}));
 
 // Proposal C: step drawer + side tab
 (()=>{const d=$('#sdrawer');if(!d)return;const f=$('[data-step-form]',d);let step=1,lastF;
@@ -1472,6 +1522,10 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},
 
 // Scroll cue
 (()=>{const c=$('.scroll-cue');if(!c)return;c.addEventListener('click',()=>{const h=c.closest('section');scrollTo({top:h.offsetTop+h.offsetHeight,behavior:'smooth'})});addEventListener('scroll',()=>c.classList.toggle('gone',scrollY>40),{passive:true})})();
+
+// Footer wordmark: fit to width
+(()=>{const w=$('.ft-word');if(!w)return;const sp=$('span',w);const fit=()=>{w.style.fontSize='100px';const r=(w.clientWidth*0.96)/sp.getBoundingClientRect().width;w.style.fontSize=Math.max(40,Math.floor(100*r))+'px'};w.style.display='block';fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
+$$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'})));
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
