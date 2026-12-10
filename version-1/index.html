@@ -1708,6 +1708,22 @@ body{padding-bottom:0!important}
   .pg-intro h4{font-size:clamp(40px,3.6vw,56px)!important;line-height:1.02!important;max-width:380px}
   .pg-intro .gr-sum{display:inline-flex;margin-top:6px;transform:scale(.9)}
 }
+
+/* Book opens to a single title spread */
+@media (min-width:1000px){
+  .leaf3:not(.is-cover){display:none}
+  .fb-base-r>.pg{display:none}
+  .fb-base-r{background:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
+  .fb-base-l{background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
+  .leaf3.is-cover .back .pg{background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
+  .fb-title{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:0 8%;transform:translateZ(12px);opacity:var(--to,0);pointer-events:none}
+  .fb-title small{font-size:13px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#c0267f}
+  .fb-title h4{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,5.4vw,84px);line-height:1;color:#1a0e2e;letter-spacing:-.01em}
+  .fb-title h4 i{background:linear-gradient(90deg,#f13c64,#dc2ec9);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+  .fb-title p{color:#5b5368;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+  .fb-title .gr-sum{display:inline-flex;margin-top:6px}
+  .fb::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;translate:-1px 0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.12),rgba(0,0,0,.04));opacity:var(--lo,0);transform:translateZ(11px)}
+}
 </style>
 </head>
 <body>
@@ -1828,6 +1844,12 @@ body{padding-bottom:0!important}
   <div class="gr-stage">
   <div class="fb-wrap" aria-hidden="true">
     <div class="fb">
+      <div class="fb-title">
+            <small>Google Reviews</small>
+            <h4>Don’t Just Take Our Word For <i>It</i></h4>
+            <p>Hear it straight from the business owners we’ve helped grow.</p>
+            <div class="gr-sum"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span class="gr-stars" aria-hidden="true">★★★★★</span><span class="gr-based">Based on 100 Google reviews</span></div>
+          </div>
       <div class="fb-L">
         <div class="fb-base fb-base-l"></div>
         <div class="leaf3 is-cover" style="--i:0"><div class="face front"><div class="cover">
@@ -1841,12 +1863,7 @@ body{padding-bottom:0!important}
           <blockquote class="cv-blurb">“These guys are top class professionals.”<cite>— James, Google review</cite></blockquote>
           <p class="cv-author">Digital Movement</p>
         </div>
-      </div></div><div class="face back"><div class="pg pg-l"><div class="pg-in pg-intro">
-            <small>Google Reviews</small>
-            <h4>Don’t Just Take Our Word For <i>It</i></h4>
-            <p>Hear it straight from the business owners we’ve helped grow.</p>
-            <div class="gr-sum"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span class="gr-stars" aria-hidden="true">★★★★★</span><span class="gr-based">Based on 100 Google reviews</span></div>
-          </div></div></div></div><div class="leaf3" style="--i:1"><div class="face front"><div class="pg pg-r"><div class="pg-in">
+      </div></div><div class="face back"><div class="pg pg-l"><div class="pg-in"></div></div></div></div><div class="leaf3" style="--i:1"><div class="face front"><div class="pg pg-r"><div class="pg-in">
             <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
             <blockquote class="pg-q">“Digital Movement have been amazing to work with. Dean and the team built me a great website and set up SEO and Google Ads and I started getting real leads not long after. The team is easy to talk to, quick to respond and they explain everything in plain English. I finally feel confident that my marketing is being looked after. Definitely recommend their services!”</blockquote>
             <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJXpkecon07iPpNq0Eh2ZAmt2fXHoglcCCvianK6GBljUXSmA=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Beth Sorensen</b><small>Google review</small></span></div>
@@ -2616,7 +2633,7 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
  const o=ease(cl((p-.08)/.3)),k=1-o;
  leaves.forEach((lf,i)=>{const t=i===0?o:0;lf.style.transform=`rotateY(${-180*t}deg) translateZ(${t>.5?-(1+i):(8-i)}px)`});
  const m=ease(cl((p-.55)/.4));
- fb.style.setProperty('--lo',o>.02?1:0);
+ fb.style.setProperty('--lo',o>.02?1:0);fb.style.setProperty('--to',cl((o-.75)/.25).toFixed(3));
  fb.style.transform=`translateX(${-k*25}%) rotateX(${k*18}deg) rotateY(${k*-14}deg) rotateZ(${k*2}deg) scale(${(.9+.1*o)*(1-m*.15)})`;
  L.style.transform=m?`translateX(${-m*45}%) rotate(${-m*8}deg)`:'';Rr.style.transform=m?`translateX(${m*45}%) rotate(${m*8}deg)`:'';fw.style.opacity=String(Math.max(0,1-m*1.8));fw.style.visibility=m>=.999?'hidden':'';
  old.style.setProperty('--ro',m.toFixed(3));old.classList.toggle('hide-rows',m<.95);
@@ -2645,11 +2662,11 @@ let cur=0,t0=performance.now(),lastAct=0;
 function proj(v,lo0,la0){const l=lo0*Math.PI/180,f=la0*Math.PI/180;const cl=Math.cos(l),sl=Math.sin(l),cf=Math.cos(f),sf=Math.sin(f);
  const x1=v[0]*cl+v[1]*sl,y1=-v[0]*sl+v[1]*cl,z1=v[2];return[y1, -sf*x1+cf*z1, cf*x1+sf*z1]}
 function slerp(a,b,t){const d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));const w=Math.acos(d);if(w<1e-6)return a;const s1=Math.sin((1-t)*w)/Math.sin(w),s2=Math.sin(t*w)/Math.sin(w);return[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2]}
-function draw(p,spin){cur=p;let lo0,la0;if(spin!=null){lo0=spin;la0=-12}else{[lo0,la0]=view(p)}const R=W*dpr*.46,cx=W*dpr/2,cy=W*dpr/2;ctx.clearRect(0,0,cv.width,cv.height);
+function draw(p,spin){cur=p;let lo0,la0;if(spin!=null){lo0=spin;la0=6}else{[lo0,la0]=view(p)}const R=W*dpr*.46,cx=W*dpr/2,cy=W*dpr/2;ctx.clearRect(0,0,cv.width,cv.height);
  const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#efe6f0');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
  ctx.strokeStyle='rgba(26,14,46,.08)';ctx.lineWidth=1*dpr;ctx.stroke();
  const r=1.35*dpr;for(const v of P){const q=proj(v,lo0,la0);if(q[2]<=0)continue;ctx.globalAlpha=.25+.75*q[2];ctx.fillStyle='#3a2b52';ctx.fillRect(cx+q[0]*R-r,cy-q[1]*R-r,r*2,r*2)}ctx.globalAlpha=1;
- let ai;if(spin!=null){C.forEach((c,i)=>{if(proj(c.v,lo0,la0)[2]>.8)lastAct=i});ai=lastAct}else ai=active(p);
+ let ai;if(spin!=null){C.forEach((c,i)=>{const d=Math.abs(((c.lo-lo0)%360+540)%360-180);if(d<20)lastAct=i});ai=lastAct}else ai=active(p);
  // arcs between consecutive offices, drawn as the view travels
  const legs=[[0,1,.15,.3],[1,2,.42,.62],[2,0,.75,.93]];for(const [a,b,s0,s1] of legs){const t=spin!=null?1:Math.max(0,Math.min(1,(p-s0)/(s1-s0)));if(t<=0)continue;ctx.beginPath();let pen=false;const N=60;for(let i=0;i<=N*t;i++){const v=slerp(C[a].v,C[b].v,i/N);const h=1+.12*Math.sin(Math.PI*i/N);const q=proj([v[0]*h,v[1]*h,v[2]*h],lo0,la0);if(q[2]<-.05){pen=false;continue}const X=cx+q[0]*R,Y=cy-q[1]*R;pen?ctx.lineTo(X,Y):ctx.moveTo(X,Y);pen=true}ctx.strokeStyle='#e6359b';ctx.lineWidth=2.2*dpr;ctx.setLineDash([6*dpr,6*dpr]);ctx.stroke();ctx.setLineDash([])}
  const now=performance.now();
