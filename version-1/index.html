@@ -1169,6 +1169,13 @@ body{padding-bottom:0!important}
 .ft-br + .ft-grid{grid-template-columns:1.6fr 1fr 1fr!important}
 @media (max-width:999px){.br-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.br-title{text-align:center}.br{text-align:center;align-items:center}.br-em{align-self:center}.br-ids div{justify-content:center}.ft-br + .ft-grid{grid-template-columns:1fr!important}}
+
+/* Branch map */
+.br-map{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);height:clamp(280px,42vh,420px);margin-bottom:clamp(14px,2vh,22px);background:#0a1a3f}
+.br-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.15) contrast(1.02)}
+.br[data-city]{cursor:pointer}
+.br.on{border-color:#e6359b;background:rgba(230,53,155,.08);box-shadow:inset 0 0 0 1px #e6359b}
+.br[data-city]:focus-visible{outline:2px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -1559,8 +1566,17 @@ body{padding-bottom:0!important}
     </div>
     <section class="ft-br" aria-labelledby="br-title">
       <h2 id="br-title" class="br-title">Our branches</h2>
+      <div class="br-map"><iframe title="Map of our Melbourne branch" src="https://www.google.com/maps?q=Level+3%2C+480+Collins+Street%2C+Melbourne+VIC+3000%2C+Australia&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       <div class="br-grid">
-        <article class="br">
+        <article class="br on" data-map="https://www.google.com/maps?q=Level+3%2C+480+Collins+Street%2C+Melbourne+VIC+3000%2C+Australia&amp;z=15&amp;output=embed" data-city tabindex="0" role="button" aria-pressed="true">
+          <small class="br-c">Australia</small>
+          <h3 class="br-city">Melbourne</h3>
+          <p class="br-co">Digital Movement Australia Pty Ltd</p>
+          <address class="br-ad">Level 3, 480 Collins Street<br>Melbourne VIC 3000<br>Australia</address>
+          <a class="br-em" href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a>
+          <dl class="br-ids"><div><dt>ACN</dt><dd>690 059 959</dd></div><div><dt>ABN</dt><dd>96 690 059 959</dd></div></dl>
+        </article>
+        <article class="br" data-map="https://www.google.com/maps?q=Level+8%2C+139+Quay+Street%2C+Auckland+Central+1010%2C+New+Zealand&amp;z=15&amp;output=embed" data-city tabindex="0" role="button" aria-pressed="false">
           <small class="br-c">New Zealand</small>
           <h3 class="br-city">Auckland</h3>
           <p class="br-co">Digital Movement New Zealand Limited</p>
@@ -1568,21 +1584,13 @@ body{padding-bottom:0!important}
           <a class="br-em" href="mailto:office@digitalmovement.co.nz">office@digitalmovement.co.nz</a>
           <dl class="br-ids"><div><dt>Company no.</dt><dd>9433725</dd></div><div><dt>NZBN</dt><dd>9429053714732</dd></div></dl>
         </article>
-        <article class="br">
+        <article class="br" data-map="https://www.google.com/maps?q=128+City+Road%2C+London+EC1V+2NX%2C+United+Kingdom&amp;z=15&amp;output=embed" data-city tabindex="0" role="button" aria-pressed="false">
           <small class="br-c">United Kingdom</small>
           <h3 class="br-city">London</h3>
           <p class="br-co">Digital Movement Marketing Ltd</p>
           <address class="br-ad">128 City Road<br>London EC1V 2NX<br>United Kingdom</address>
           <a class="br-em" href="mailto:office@digitalmovement.uk">office@digitalmovement.uk</a>
           <dl class="br-ids"><div><dt>Company no.</dt><dd>17110525</dd></div></dl>
-        </article>
-        <article class="br">
-          <small class="br-c">Australia</small>
-          <h3 class="br-city">Melbourne</h3>
-          <p class="br-co">Digital Movement Australia Pty Ltd</p>
-          <address class="br-ad">Level 3, 480 Collins Street<br>Melbourne VIC 3000<br>Australia</address>
-          <a class="br-em" href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a>
-          <dl class="br-ids"><div><dt>ACN</dt><dd>690 059 959</dd></div><div><dt>ABN</dt><dd>96 690 059 959</dd></div></dl>
         </article>
       </div>
     </section>
@@ -1695,6 +1703,9 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 
 // Floating scroll-to-top: show after the banner, ring shows page progress
 (()=>{const t=$('.to-top');if(!t)return;const pr=$('.tt-prog',t);const u=()=>{const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;pr.style.strokeDashoffset=String(132*(1-p));t.classList.toggle('show',scrollY>innerHeight*.6)};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
+
+// Branch cards switch the map
+(()=>{const f=$('.br-map iframe');if(!f)return;const cs=$$('.br[data-city]');const pick=c=>{cs.forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c)});const u=c.dataset.map;if(f.getAttribute('src')!==u)f.setAttribute('src',u);f.title='Map of our '+$('.br-city',c).textContent+' branch'};cs.forEach(c=>{c.addEventListener('click',e=>{if(e.target.closest('a'))return;pick(c)});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(c)}})})})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
