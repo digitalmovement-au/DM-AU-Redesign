@@ -1176,6 +1176,17 @@ body{padding-bottom:0!important}
 .br[data-city]{cursor:pointer}
 .br.on{border-color:#e6359b;background:rgba(230,53,155,.08);box-shadow:inset 0 0 0 1px #e6359b}
 .br[data-city]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Footer bands: each part on its own shade */
+.ft{background:#04112e}
+.ft::before{display:none}
+.ft-ci,.ft-br,.ft-grid,.ft-bot{position:relative;border:0!important}
+.ft-ci{background:#0a2463;box-shadow:0 0 0 100vmax #0a2463;clip-path:inset(0 -100vmax)}
+.ft-br{background:#061a4a;box-shadow:0 0 0 100vmax #061a4a;clip-path:inset(0 -100vmax)}
+.ft-grid{background:#04112e;box-shadow:0 0 0 100vmax #04112e;clip-path:inset(0 -100vmax)}
+.ft-bot{background:#020a1f;box-shadow:0 0 0 100vmax #020a1f;clip-path:inset(0 -100vmax)}
+.ft .ci{background:rgba(255,255,255,.06)}
+.ft .br{background:rgba(255,255,255,.04)}
 </style>
 </head>
 <body>
@@ -1616,7 +1627,7 @@ body{padding-bottom:0!important}
     </div>
     <div class="ft-bot">
       <span>Copyright © 2026 Digital Movement. All Rights Reserved.</span>
-      <nav class="ft-legal" aria-label="Legal"><a href="https://www.digitalmovement.co.nz/privacy">Privacy</a><a href="https://www.digitalmovement.co.nz/terms">Terms</a><a href="https://www.digitalmovement.co.nz/copyright">Copyright</a><a href="https://www.digitalmovement.co.nz/sitemap">All pages</a></nav>
+      <nav class="ft-legal" aria-label="Legal"><a href="https://www.digitalmovement.co.nz/privacy">Privacy</a><a href="https://www.digitalmovement.co.nz/terms">Terms</a><a href="https://www.digitalmovement.co.nz/copyright">Copyright</a></nav>
       
     </div>
   </div>
