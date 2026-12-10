@@ -1510,6 +1510,17 @@ body{padding-bottom:0!important}
 
 .rv-card:hover,.rv-card.zoom,.rv-card:focus-within{--s:1.14!important}
 .rv-rows{gap:44px!important;padding:26px 0!important}
+
+/* Reviews scroll-out: rows split apart, heading lifts, next section slides over */
+@media (min-width:1000px){
+  .greviews{position:sticky;z-index:2}
+  .branches{z-index:3;box-shadow:0 -30px 60px -30px rgba(11,20,48,.35)}
+}
+.gr-shade{position:absolute;inset:0;background:#0b1430;opacity:0;pointer-events:none;z-index:5}
+.greviews .rv-row,.greviews .gr-head,.greviews .gr-cta{will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.greviews{position:relative!important}}
+
+.rv-card:hover,.rv-card.zoom,.rv-card:focus-within{transform:scale(1.14)!important}
 </style>
 </head>
 <body>
@@ -1618,6 +1629,7 @@ body{padding-bottom:0!important}
   </div>
 </section>
 <section class="greviews" aria-labelledby="gr-title">
+  <div class="gr-shade" aria-hidden="true"></div>
   <div class="gr-in">
     <div class="gr-head">
       <h2 id="gr-title" class="gr-title">Don’t Just Take Our Word For It</h2>
@@ -2193,6 +2205,17 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 // Reviews: click/tap to zoom a card
 $$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
+
+// Reviews scroll-out (different from the banner): rows split apart sideways, heading lifts and fades
+(()=>{const sec=$('.greviews');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const mq=matchMedia('(min-width:1000px)');const rows=$$('.rv-row',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
+const reset=()=>{rows.forEach(r=>r.style.transform='');[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''});sh.style.opacity=0};
+const upd=()=>{tk=false;if(!mq.matches){sec.style.top='';reset();return}const h=sec.offsetHeight,vh=innerHeight;const top=Math.min(0,vh-h);sec.style.top=top+'px';
+ const start=sec.parentElement?null:null;const rect=sec.getBoundingClientRect();let nx=sec.nextElementSibling;while(nx&&getComputedStyle(nx).display==='none')nx=nx.nextElementSibling;if(!nx){reset();return}const nr=nx.getBoundingClientRect();
+ const p=Math.min(Math.max((vh-nr.top)/vh,0),1);const e=p*p*(3-2*p);
+ rows.forEach((r,i)=>{r.style.transform=`translateX(${(i%2?1:-1)*e*28}%) rotate(${(i%2?1:-1)*e*3}deg)`});
+ head.style.transform=`translateY(${-e*70}px) scale(${1-e*.08})`;head.style.opacity=String(1-e*1.2);
+ cta.style.transform=`translateY(${e*40}px)`;cta.style.opacity=String(1-e*1.4);sh.style.opacity=String(e*.35)};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
