@@ -812,6 +812,23 @@ body{padding-bottom:0!important}
   .step-tab .st-v{display:none}
   .step-tab .st-arrow{width:30px;height:30px;margin-left:2px}
 }
+
+/* Subtle side tab */
+@media (min-width:641px){
+  .step-tab{width:42px!important;padding:10px 0 10px!important;gap:8px!important;border-radius:14px 0 0 14px;box-shadow:-10px 14px 30px -14px rgba(2,12,45,.55)!important;animation:none!important}
+  .step-tab .st-num{width:28px;height:28px;font-size:13px;box-shadow:0 0 0 4px rgba(230,53,155,.16)!important}
+  .step-tab .st-v{font-size:9.5px;letter-spacing:.18em}
+  .step-tab .st-arrow{width:24px;height:24px;font-size:12px}
+  .step-tab:hover,.step-tab:focus-visible{width:162px!important;padding:8px 10px 8px 8px!important;gap:8px!important}
+  .step-tab:hover .st-txt b,.step-tab:focus-visible .st-txt b{display:none}
+  .step-tab:hover .st-txt small,.step-tab:focus-visible .st-txt small{font-size:10.5px;color:#221334}
+}
+@media (max-width:640px){
+  .step-tab{padding:6px!important;gap:6px!important}
+  .step-tab .st-txt b{display:none}
+  .step-tab .st-txt small{display:block!important;font-size:10.5px;color:#221334;letter-spacing:.14em}
+  .step-tab .st-num,.step-tab .st-arrow{width:26px;height:26px;font-size:12px}
+}
 </style>
 </head>
 <body>
