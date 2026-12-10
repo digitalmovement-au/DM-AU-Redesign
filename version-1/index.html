@@ -1486,6 +1486,14 @@ body{padding-bottom:0!important}
 .rv-card.is-center::before{opacity:1}
 
 .rv-rows{gap:44px!important}
+
+/* Read more on long reviews */
+.rv-more{align-self:flex-start;margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:700;color:#e6359b;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rv-more::after{content:"↓";font-size:12px;transition:transform .2s}
+.rv-card.open .rv-more::after{transform:rotate(180deg)}
+.rv-more:hover{text-decoration:underline}
+.rv-card.open p{-webkit-line-clamp:unset!important;display:block}
+.rv-row.paused .rv-track{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -2166,6 +2174,9 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 (()=>{const sec=$('.greviews');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cards=$$('.rv-card',sec);let on=false;
 const tick=()=>{if(!on)return;const cx=innerWidth/2,R=Math.max(innerWidth*.32,260);for(const c of cards){const r=c.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)continue;const d=Math.abs(r.left+r.width/2-cx);const t=Math.max(0,1-d/R);const e=t*t*(3-2*t);c.style.setProperty('--s',(0.9+0.16*e).toFixed(3));c.style.opacity=(0.55+0.45*e).toFixed(3);c.classList.toggle('is-center',e>.85)}requestAnimationFrame(tick)};
 new IntersectionObserver(([en])=>{on=en.isIntersecting;if(on)requestAnimationFrame(tick)}).observe(sec)})();
+
+// Reviews: Read more for clamped text
+(()=>{const cards=$$('.rv-card');const setup=()=>{cards.forEach(c=>{const p=$('blockquote p',c);let b=$('.rv-more',c);if(c.classList.contains('open'))return;const long=p.scrollHeight>p.clientHeight+2;if(long&&!b){b=document.createElement('button');b.type='button';b.className='rv-more';b.textContent='Read more';b.setAttribute('aria-expanded','false');$('blockquote',c).after(b);b.addEventListener('click',()=>{const o=c.classList.toggle('open');b.textContent=o?'Read less':'Read more';b.setAttribute('aria-expanded',o);const row=c.closest('.rv-row');row.classList.toggle('paused',!!row.querySelector('.rv-card.open'))})}else if(!long&&b){b.remove()}})};setup();addEventListener('resize',setup);document.fonts&&document.fonts.ready.then(setup)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
