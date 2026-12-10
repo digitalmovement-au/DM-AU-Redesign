@@ -1006,6 +1006,9 @@ body{padding-bottom:0!important}
 
 .hero-b .lede{font-size:clamp(16.5px,min(1.4vw,2.6vh),21px)!important;max-width:680px!important}
 @media (max-width:640px){.hero-b .lede{font-size:17px!important}}
+
+.btn .ar.ar-plain{background:none!important;width:auto;height:auto;margin-right:0;color:inherit!important;font-size:1em;display:inline-block;transition:transform .25s}
+.btn:hover .ar.ar-plain{transform:translateX(3px)}
 </style>
 </head>
 <body>
@@ -1097,7 +1100,7 @@ body{padding-bottom:0!important}
       <label class="fl ff-full"><span>Message</span><textarea name="Message" rows="2"></textarea></label>
       </div>
       <input class="hp" type="text" name="alt_s" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-coral" type="submit">Get a free Proposal <span class="ar">→</span></button>
+      <button class="btn btn-coral" type="submit">Get a free Proposal <span class="ar ar-plain">→</span></button>
 <div class="ok" role="status">Thank you for your message. It has been sent.</div>
     </form>
     </div>
