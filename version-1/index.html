@@ -829,6 +829,9 @@ body{padding-bottom:0!important}
   .step-tab .st-txt small{display:block!important;font-size:10.5px;color:#221334;letter-spacing:.14em}
   .step-tab .st-num,.step-tab .st-arrow{width:26px;height:26px;font-size:12px}
 }
+
+/* No moving circle / spinning glow */
+.hero-c::after{display:none!important}
 </style>
 </head>
 <body>
@@ -1001,7 +1004,7 @@ body{padding-bottom:0!important}
     </div>
   </div>
   <div class="wdeco" aria-hidden="true">
-    <span class="wring r1"></span><span class="wring r2"></span><span class="wring r3"></span>
+    <span class="wring r2"></span><span class="wring r3"></span>
     <span class="wspark s1">✦</span><span class="wspark s2">✦</span><span class="wspark s3">✦</span><span class="wspark s4">✦</span><span class="wspark s5">✦</span><span class="wspark s6">✦</span>
     <svg class="wwave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 C240 20 420 110 720 70 S1200 20 1440 64 V120 H0Z" fill="#fff" opacity=".14"/><path d="M0 92 C300 50 520 120 820 88 S1240 60 1440 90 V120 H0Z" fill="#fff"/></svg>
   </div>
