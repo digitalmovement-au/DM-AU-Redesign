@@ -7,7 +7,7 @@
 <meta name="description" content="Our 5-STAR rated agency GUARANTEES to deliver REAL results with UNBELIEVABLE prices and inclusions for EVERY client!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#04112e; --navy-2:#082462; --blue:#0b56d0; --blue-2:#1d79f0; --sky:#7cc0f7; --pale:#cfe6fd;
@@ -23,6 +23,7 @@ button{font:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
 .stars{color:#ffc53d;letter-spacing:1.5px}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.025em}
 .cap{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;padding:15px 24px;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s, background .2s, box-shadow .2s, color .2s}
@@ -51,6 +52,7 @@ button{font:inherit}
 .hero .rating .g{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .hero h1{font-size:clamp(46px,7.6vw,116px);line-height:.92;letter-spacing:-.055em;font-weight:700;margin:26px auto 22px;max-width:1150px}
 .hero h1 .l2{display:block;color:var(--pale);font-weight:600}
+.hero h1 .it{font-size:1.12em;line-height:.8}
 .hero .sub{font-size:clamp(15px,1.3vw,18px);max-width:640px;margin:0 auto;opacity:.88}
 
 /* Form dock */
@@ -93,17 +95,7 @@ form.sent .ok{display:block}
 .statement .row{display:flex;justify-content:center;gap:14px;margin-top:44px;flex-wrap:wrap}
 .btn-out{border:1.5px solid var(--ink);color:var(--ink);background:none}
 .btn-out:hover{background:var(--ink);color:#fff}
-.peek{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:22px;align-items:stretch;margin-top:90px}
-.peek .tile{border-radius:28px;background:linear-gradient(170deg,#eaf3ff,#f8fbff);padding:28px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;min-height:320px}
-.peek .tile.mid{background:linear-gradient(180deg,#0a4fc4,#7cc0f7);padding:30px 30px 0;overflow:hidden;align-items:center;justify-content:flex-end}
-.peek .tile.mid img{max-height:380px;width:auto;filter:drop-shadow(0 30px 40px rgba(4,17,46,.35))}
-.peek .score{font-size:84px;line-height:1;font-weight:800;letter-spacing:-.05em}
-.peek .badge{width:150px;height:150px;border-radius:50%;filter:drop-shadow(0 20px 30px rgba(4,17,46,.25));align-self:center}
 
-/* VIDEO */
-.vid{padding:0 0 140px}
-.vid .frame{position:relative;border-radius:36px;overflow:hidden;background:var(--navy)}
-.vid video{width:100%;aspect-ratio:1920/925;object-fit:cover}
 
 /* SERVICES - sticky stack */
 .svc-sec{background:var(--navy);color:#fff;padding:130px 0 150px;border-radius:48px 48px 0 0;position:relative}
@@ -213,14 +205,45 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
+
+/* COLOUR BLOCK (curved corner, circular video) */
+.block{position:relative;background:linear-gradient(135deg,#0b56d0 0%,#1d79f0 60%,#4aa3f5 100%);color:#fff;border-radius:0 0 0 260px;padding:120px 0 130px;margin-bottom:140px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.circle{position:relative;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 14px rgba(255,255,255,.12),0 50px 90px -40px rgba(4,17,46,.7)}
+.circle video{width:100%;height:100%;object-fit:cover;border-radius:50%;background:var(--navy)}
+.circle .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;border:0;background:var(--coral);color:#1b0904;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 12px rgba(255,106,77,.25);transition:transform .25s}
+.circle .play:hover{transform:translate(-50%,-50%) scale(1.07)}
+.circle .seal{position:absolute;right:2%;bottom:4%;width:30%;border-radius:50%;filter:drop-shadow(0 20px 30px rgba(4,17,46,.4));animation:bob 7s ease-in-out infinite}
+.block .cap{color:var(--pale)}
+.block h2{font-size:clamp(40px,5.2vw,80px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:18px 0 22px}
+.block h2 .it{color:#ffd5c9;font-size:1.1em}
+.block p{font-size:18px;opacity:.9;max-width:520px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:16px;margin:34px 0;align-items:stretch}
+.facts>div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center}
+.facts b{font-size:54px;line-height:1;letter-spacing:-.05em}
+.facts small{display:block;opacity:.8;font-size:12.5px;margin-top:6px;font-weight:600}
+.facts img{max-height:130px;width:auto;margin:-10px auto}
+.brow{display:flex;gap:12px;flex-wrap:wrap}
+.btn-dark{background:var(--navy);color:#fff;box-shadow:0 14px 30px -14px rgba(4,17,46,.8)}
+.btn-dark:hover{transform:translateY(-2px);background:#0a1f4d}
+.btn-dark.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);box-shadow:none}
+.btn-dark.ghost:hover{background:rgba(255,255,255,.1)}
+.statement{padding-bottom:120px}
+/* Quick-quote side tab */
+.quote-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;width:118px;padding:20px 16px 18px;background:var(--navy);color:#fff;border:0;border-radius:22px 0 0 22px;text-align:left;cursor:pointer;box-shadow:0 20px 40px -18px rgba(4,17,46,.6);transition:width .25s,background .25s}
+.quote-tab:hover{width:132px;background:#0a1f4d}
+.quote-tab .dot{width:38px;height:38px;border-radius:50%;background:var(--coral);color:#1b0904;display:grid;place-items:center;font-size:18px;margin-bottom:14px}
+.quote-tab b{display:block;font-size:15px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.quote-tab small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8fb0ea;margin-top:8px;font-weight:700}
+@media (max-width:1100px){.bgrid{grid-template-columns:1fr}.circle{max-width:520px;width:100%;margin:0 auto}.block{border-radius:0 0 0 120px}}
+@media (max-width:640px){.block{border-radius:0 0 0 70px;padding:80px 0 90px}.circle .play{width:80px;height:80px}.facts{grid-template-columns:1fr}.quote-tab{top:auto;bottom:80px;transform:none;width:auto;padding:12px 14px;border-radius:16px 0 0 16px}.quote-tab .dot,.quote-tab small{display:none}.quote-tab:hover{width:auto}}
 @media (max-width:1100px){
   .menu{display:none}.burger{display:block}.nav-r .tel,.nav-r .btn{display:none}
   .dock,.promo .dock{grid-template-columns:1fr 1fr;padding:22px}
   .dock h2,.dock .btn{grid-column:1/-1}
   .arc{display:none}
   .hero{padding-bottom:200px;min-height:0}
-  .peek{grid-template-columns:1fr 1fr}.peek .tile.mid{grid-column:1/-1;order:-1}
-  .card{grid-template-columns:1fr;position:relative;top:auto!important}
+    .card{grid-template-columns:1fr;position:relative;top:auto!important}
   .card .pic{aspect-ratio:16/9;order:-1}
   .success .grid,.contact .box,.svc-sec .head{grid-template-columns:1fr}
   footer .top{grid-template-columns:1fr 1fr}
@@ -229,8 +252,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
   .wrap{padding:0 20px}.nav .row{padding:0 20px;height:80px}
   .hero{padding-top:120px}
   .dock,.promo .dock{grid-template-columns:1fr}
-  .peek{grid-template-columns:1fr}
-  .card .txt{padding:30px 26px}
+    .card .txt{padding:30px 26px}
   .contact .side,.contact form{padding:32px 24px}
   .contact form,.modal form{grid-template-columns:1fr}
   .ticket{padding:28px;min-height:0}
@@ -279,7 +301,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 <section class="hero">
   <div class="wrap">
     <span class="rating rv"><span class="g"><svg width="14" height="14" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>Our 5 Star <span class="stars">★★★★★</span> Rated Agency guarantees results</span>
-    <h1 class="rv">Get guaranteed results <span class="l2">without the overpriced bills.</span></h1>
+    <h1 class="rv">Get guaranteed results <span class="l2">without the <span class="it">overpriced bills.</span></span></h1>
     <p class="sub rv"><b>Welcome to Digital Movement!</b> Our 5-STAR rated agency GUARANTEES to deliver REAL results with UNBELIEVABLE prices and inclusions for EVERY client!</p>
 
     <form class="dock rv" data-form aria-labelledby="dock-title">
@@ -347,27 +369,31 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
       <a href="#contact" class="btn btn-coral">Get a free proposal <span class="ar">↗</span></a>
       <a href="tel:1300988161" class="btn btn-out">1300 988 161</a>
     </div>
-    <div class="peek">
-      <div class="tile rv">
-        <div class="cap" style="color:var(--muted)">Google Rating</div>
-        <div><div class="score">5.0</div><div class="stars" style="font-size:20px">★★★★★</div><div style="color:var(--muted);font-weight:600;margin-top:4px">Based on 100 reviews</div></div>
-      </div>
-      <div class="tile mid rv"><img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/10/grow_your-1.png" alt="Digital Movement marketing results shown on mobile screens"></div>
-      <div class="tile rv">
-        <div class="cap" style="color:var(--muted)">Our 5 Star Rated Agency guarantees results</div>
-        <img class="badge" src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="Digital Movement 2026 badge – Best Digital Marketing Agencies &amp; Companies in Australia">
-      </div>
-    </div>
   </div>
 </section>
 
-<section class="vid">
-  <div class="wrap rv">
-    <div class="frame">
-      <video autoplay muted loop playsinline poster="https://www.digitalmovement.com.au/wp-content/uploads/2025/12/preview_image-copy.png">
+<section class="block">
+  <div class="wrap bgrid">
+    <div class="circle rv">
+      <video id="dmvid" autoplay muted loop playsinline poster="https://www.digitalmovement.com.au/wp-content/uploads/2025/12/preview_image-copy.png">
         <source src="https://www.digitalmovement.com.au/wp-content/uploads/2025/12/DM_TypeAd_2_V2.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video>
+      <button class="play" id="sound" aria-label="Turn sound on"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      <img class="seal" src="https://www.digitalmovement.com.au/wp-content/uploads/2026/02/badge-circle-mockup-final-draft.png" alt="Digital Movement 2026 badge – Best Digital Marketing Agencies &amp; Companies in Australia">
+    </div>
+    <div class="rv">
+      <div class="cap">Google Rating 5.0 · Based on 100 reviews</div>
+      <h2>Australia’s <span class="it">best value</span> digital marketing agency!</h2>
+      <p>Our five-star rated agency GUARANTEES to deliver REAL results and UNBELIEVABLE prices and inclusions to EVERY client!</p>
+      <div class="facts">
+        <div><b>5.0</b><span class="stars">★★★★★</span><small>Google Rating · Based on 100 reviews</small></div>
+        <div><img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/10/grow_your-1.png" alt="Digital Movement marketing results shown on mobile screens"></div>
+      </div>
+      <div class="brow">
+        <a href="#contact" class="btn btn-dark">Get a free proposal</a>
+        <a href="tel:1300988161" class="btn btn-dark ghost">1300 988 161</a>
+      </div>
     </div>
   </div>
 </section>
@@ -375,7 +401,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 <section class="svc-sec" id="services">
   <div class="wrap">
     <div class="head rv">
-      <div><div class="cap">Our services</div><h2>Get Guaranteed Results <span>Without The Overpriced Bills!!</span></h2></div>
+      <div><div class="cap">Our services</div><h2>Get Guaranteed Results <span class="it">Without The Overpriced Bills!!</span></h2></div>
       <a href="#contact" class="btn btn-coral">Get a free proposal <span class="ar">↗</span></a>
     </div>
     <div class="stack">
@@ -402,7 +428,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 <section class="promo">
   <div class="wrap">
     <div class="cap rv">Ready to rapidly grow your business? Book a free consultation!</div>
-    <h2 class="rv">Are you ready to <span>scale your business?</span></h2>
+    <h2 class="rv">Are you ready to <span class="it">scale your business?</span></h2>
     <p class="rv">With the best digital marketing agency in your corner, your growth is guaranteed</p>
     <form class="dock rv" data-form aria-label="Book a free consultation">
       <label class="in"><span>Your Name</span><input type="text" name="yourname" autocomplete="name" required></label>
@@ -425,7 +451,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
   <div class="wrap grid">
     <div class="rv">
       <div class="cap">Success stories</div>
-      <h2>Are You Ready To Be Our <em>Next Success Story?</em></h2>
+      <h2>Are You Ready To Be Our <em class="it">Next Success Story?</em></h2>
       <h3>Want To Start Growing Your Business Today?</h3>
       <p>You need Australia’s best value marketing agency behind you!!</p>
       <a href="#contact" class="btn btn-coral">Get a free proposal <span class="ar">↗</span></a>
@@ -443,7 +469,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
     <div class="box rv">
       <div class="side">
         <div class="cap">Get In Touch</div>
-        <h2>Ready to rapidly grow your business?</h2>
+        <h2>Ready to rapidly <span class="it" style="color:var(--sky)">grow your business?</span></h2>
         <a class="li" href="tel:1300988161"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span><span><small>Call</small><b>1300 988 161</b></span></a>
         <a class="li" href="mailto:office@digitalmovement.com.au"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></span><span><small>Email</small><b>office@digitalmovement.com.au</b></span></a>
         <div class="li"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Visit</small><b>Level 3, 480 Collins Street<br>Melbourne VIC 3000</b></span></div>
@@ -488,7 +514,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
   </div>
 </footer>
 
-<button class="audit-tab" data-open-modal>FREE AUDIT</button>
+<button class="quote-tab" data-open-modal aria-label="Free audit – get in touch"><span class="dot">←</span><b>Need a free audit?</b><small>Get in touch</small></button>
 <div class="g-widget" aria-label="Google Rating 5.0, based on 100 reviews"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><div><div style="font-weight:700">Google Rating</div><b>5.0</b> <span class="stars">★★★★★</span><div style="color:#5d6886">Based on 100 reviews</div></div></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
@@ -519,6 +545,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const light=()=>{if(reduce){words.forEach(w=>w.classList.add('lit'));return}const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))};
 const onScroll=()=>{light();$('.g-widget').classList.toggle('show',scrollY>innerHeight*.7)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+// Circular video sound toggle
+const vid=$('#dmvid'),snd=$('#sound');
+snd.addEventListener('click',()=>{vid.muted=!vid.muted;vid.play();snd.setAttribute('aria-label',vid.muted?'Turn sound on':'Turn sound off');snd.innerHTML=vid.muted?'<svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>'});
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
