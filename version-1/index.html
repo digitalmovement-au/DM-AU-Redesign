@@ -1093,6 +1093,20 @@ body.at-ft .g-widget,body.at-ft .quote-tab{opacity:0!important;pointer-events:no
 /* Footer text links in white */
 .ft-col a,.ft-legal a,.ft-contact a{color:#fff!important;transition:opacity .2s,color .2s}
 .ft-col a:hover,.ft-legal a:hover,.ft-contact a:hover{opacity:.75}
+
+/* Footer centred on mobile */
+@media (max-width:640px){
+  .ft-grid{text-align:center;justify-items:center}
+  .ft-brand{display:flex;flex-direction:column;align-items:center}
+  .ft-tag{margin-inline:auto}
+  .ft-social{justify-content:center}
+  .ft ul{justify-items:center}
+  .ft-contact a{justify-content:center;text-align:left}
+  .ft-bot{align-items:center!important;text-align:center!important}
+  .ft-legal{justify-content:center}
+}
+
+@media (max-width:640px){.ft-bot{padding-bottom:84px!important}}
 </style>
 </head>
 <body>
