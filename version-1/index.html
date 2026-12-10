@@ -1009,6 +1009,14 @@ body{padding-bottom:0!important}
 
 .btn .ar.ar-plain{background:none!important;width:auto;height:auto;margin-right:0;color:inherit!important;font-size:1em;display:inline-block;transition:transform .25s}
 .btn:hover .ar.ar-plain{transform:translateX(3px)}
+
+/* DM Tradies-style arrow CTA hover: gradient shrinks into a circle behind the arrow, button turns white */
+.btn-coral:has(.ar){position:relative;isolation:isolate;overflow:hidden;background:#fff!important;padding:6px 6px 6px 28px!important;height:auto!important;min-height:52px;gap:16px}
+.btn-coral:has(.ar)::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:999px;background:linear-gradient(90deg,#f13c64 0%,#e6359b 50%,#dc2ec9 100%);transition:inset .5s cubic-bezier(.65,.05,.25,1)}
+.btn-coral:has(.ar) .ar,.btn-coral:has(.ar) .ar.ar-plain{width:40px!important;height:40px!important;border-radius:50%;background:transparent!important;color:#fff!important;display:grid!important;place-items:center;margin:0!important;font-size:16px;transform:none!important;flex:0 0 auto}
+.btn-coral:has(.ar):hover,.btn-coral:has(.ar):focus-visible{color:#e6359b!important;transform:translateY(-2px)}
+.btn-coral:has(.ar):hover::before,.btn-coral:has(.ar):focus-visible::before{inset:6px 6px 6px calc(100% - 46px)}
+.hero-b .dock .btn-coral:has(.ar){justify-content:space-between}
 </style>
 </head>
 <body>
