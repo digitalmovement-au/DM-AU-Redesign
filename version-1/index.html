@@ -1689,6 +1689,17 @@ body{padding-bottom:0!important}
   .branches>.ft-in{position:static!important;height:auto!important;display:block!important}
   .branches .ft-br{padding:clamp(110px,17vh,190px) 0!important}
 }
+
+/* Book → rows transition: book sits over the rows area, then gives way to the scrolling rows */
+@media (min-width:1000px){
+  .gr-pin .greviews{height:auto!important;display:block!important;overflow:visible!important;padding:clamp(70px,10vh,100px) 0 clamp(60px,9vh,100px)!important}
+  .gr-pin{height:calc(var(--gh,1200px) + 260vh + 100vh)!important}
+  .gr-stage{position:relative}
+  .greviews .book{display:block!important}
+  .gr-stage .fb-wrap{position:absolute;left:0;right:0;top:0;z-index:6;pointer-events:none}
+  .gr-stage .book{opacity:var(--ro,0)}
+  .gr-stage .book.hide-rows{pointer-events:none}
+}
 </style>
 </head>
 <body>
@@ -1806,6 +1817,7 @@ body{padding-bottom:0!important}
       <div class="gr-sum"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span class="gr-stars" aria-hidden="true">★★★★★</span><span class="gr-based">Based on 100 Google reviews</span></div>
     </div>
   </div>
+  <div class="gr-stage">
   <div class="fb-wrap" aria-hidden="true">
     <div class="fb">
       <div class="fb-L">
@@ -2132,6 +2144,7 @@ body{padding-bottom:0!important}
       </div></div>
     </div>
     <span class="book-spine" aria-hidden="true"></span>
+  </div>
   </div>
   <div class="gr-cta"><a class="btn btn-coral" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+Level+3+480+Collins+Street+Melbourne" target="_blank" rel="noopener">See all reviews <span class="ar ar-plain">→</span></a></div>
 </section>
@@ -2584,22 +2597,26 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 $$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
 
-// Reviews: 3D flip book. Closed book tilts flat and opens, pages turn one review at a time, then the pages split apart as Our Branches slides over
-(()=>{const sec=$('.greviews');if(!sec)return;const pin=sec.parentElement;const fb=$('.fb',sec);const old=$('.book',sec);old&&old.classList.add('flat');old&&old.style.setProperty('--po',1);
+// Reviews: 3D flip book → pages turn one review at a time → book gives way to the two scrolling rows → rows split as Our Branches slides over
+(()=>{const sec=$('.greviews');if(!sec)return;const pin=sec.parentElement;const fb=$('.fb',sec),fw=$('.fb-wrap',sec),old=$('.book',sec);old.classList.add('flat');old.style.setProperty('--po',1);
 const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const leaves=$$('.leaf3',sec),L=$('.fb-L',sec),Rr=$('.fb-R',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
-const cl=(v)=>Math.min(Math.max(v,0),1),ease=t=>t*t*(3-2*t);
-const upd=()=>{tk=false;if(!mq.matches||rm){sec.style.top='';return}
- const vh=innerHeight,sc=-pin.getBoundingClientRect().top,p=cl(sc/(vh*2.6));
- // open: .10-.26 ; flips: 4 leaves across .30-.92
- const o=ease(cl((p-.10)/.16));const k=1-o;
- fb.style.transform=`translateX(${-k*25}%) rotateX(${k*18}deg) rotateY(${k*-14}deg) rotateZ(${k*2}deg) scale(${.9+.1*o})`;
+const leaves=$$('.leaf3',sec),L=$('.fb-L',sec),Rr=$('.fb-R',sec),rows=$$('.rv-rows:not(.rv-clone) .rv-row',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
+const cl=v=>Math.min(Math.max(v,0),1),ease=t=>t*t*(3-2*t);
+const clear=()=>{sec.style.top='';old.style.removeProperty('--ro');old.classList.remove('hide-rows');rows.forEach(r=>{r.style.transform='';r.style.opacity=''});[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''})};
+const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
+ const vh=innerHeight,gh=sec.offsetHeight,P1=vh*2.6,sc=-pin.getBoundingClientRect().top,p=cl(sc/P1);
+ sec.style.top=(sc<=P1||gh<=vh?0:Math.max(vh-gh,-(sc-P1)))+'px';
+ const o=ease(cl((p-.08)/.14)),k=1-o;
+ leaves.forEach((lf,i)=>{let t;if(i===0)t=o;else{const s0=.26+(i-1)*.135;t=ease(cl((p-s0)/.11))}lf.style.transform=`rotateY(${-180*t}deg) translateZ(${t>.5?-(1+i):(8-i)}px)`});
+ const m=ease(cl((p-.84)/.14));// morph into rows
  fb.style.setProperty('--lo',o>.02?1:0);
- leaves.forEach((lf,i)=>{let t;if(i===0)t=o;else{const s0=.30+(i-1)*.155;t=ease(cl((p-s0)/.12))}lf.style.transform=`rotateY(${-180*t}deg) translateZ(${t>.5?-(1+i):(8-i)}px)`});
- const nx=$('.branches');const e0=nx?cl((vh-nx.getBoundingClientRect().top)/vh):0;const e=ease(e0);
- L.style.transform=e?`translateX(${-e*30}%) rotate(${-e*4}deg)`:'';Rr.style.transform=e?`translateX(${e*30}%) rotate(${e*4}deg)`:'';
+ fb.style.transform=`translateX(${-k*25}%) rotateX(${k*18}deg) rotateY(${k*-14}deg) rotateZ(${k*2}deg) scale(${(.9+.1*o)*(1-m*.15)})`;
+ L.style.transform=m?`translateX(${-m*45}%) rotate(${-m*8}deg)`:'';Rr.style.transform=m?`translateX(${m*45}%) rotate(${m*8}deg)`:'';fw.style.opacity=String(Math.max(0,1-m*1.8));
+ old.style.setProperty('--ro',m.toFixed(3));old.classList.toggle('hide-rows',m<.95);
+ const nx=$('.branches');const e=ease(nx?cl((vh-nx.getBoundingClientRect().top)/vh):0);
+ rows.forEach((r,i)=>{const d=i%2?1:-1;const tx=(-d*(1-m)*30)+(d*e*28);r.style.transform=`translateX(${tx}%) rotate(${d*e*3}deg)`});
  head.style.transform=e?`translateY(${-e*70}px) scale(${1-e*.08})`:'';head.style.opacity=e?String(Math.max(0,1-e*1.2)):'';
- cta.style.transform=e?`translateY(${e*40}px)`:'';cta.style.opacity=e?String(Math.max(0,1-e*1.4)):'';if(sh)sh.style.opacity=String(e*.35)};
+ cta.style.transform=e?`translateY(${e*40}px)`:'';cta.style.opacity=e?String(Math.max(0,1-e*1.4)):String(.25+.75*m);if(sh)sh.style.opacity=String(e*.35)};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
@@ -2611,23 +2628,23 @@ const C=[{n:'Melbourne',lo:144.96,la:-37.81},{n:'Auckland',lo:174.76,la:-36.85},
 const vec=(lo,la)=>{lo*=Math.PI/180;la*=Math.PI/180;return[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)]};
 C.forEach(c=>c.v=vec(c.lo,c.la));
 const sec=$('.branches'),cards=$$('.br-grid .br'),bars=$$('.br-dots i');const mq=matchMedia('(min-width:1000px)'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=0,dpr=1;const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=Math.round(W*dpr)};size();addEventListener('resize',()=>{size();draw(cur)});
+let W=0,dpr=1;const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=Math.round(W*dpr)};size();addEventListener('resize',size);
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 // keyframes along progress: [p, lon, lat, cityIndex]
 const K=[[0,144.96,-30],[.15,144.96,-30],[.3,174.76,-30],[.42,174.76,-30],[.62,359.87,42],[.75,359.87,42],[.93,504.96,-30],[1,504.96,-30]];
 const view=p=>{for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(p<=b[0]){const t=ease((p-a[0])/(b[0]-a[0]||1));return[lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}return[K[K.length-1][1],K[K.length-1][2]]};
 const active=p=>p<.22?0:p<.52?1:p<.84?2:0;
-let cur=0,t0=performance.now();
+let cur=0,t0=performance.now(),lastAct=0;
 function proj(v,lo0,la0){const l=lo0*Math.PI/180,f=la0*Math.PI/180;const cl=Math.cos(l),sl=Math.sin(l),cf=Math.cos(f),sf=Math.sin(f);
  const x1=v[0]*cl+v[1]*sl,y1=-v[0]*sl+v[1]*cl,z1=v[2];return[y1, -sf*x1+cf*z1, cf*x1+sf*z1]}
 function slerp(a,b,t){const d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));const w=Math.acos(d);if(w<1e-6)return a;const s1=Math.sin((1-t)*w)/Math.sin(w),s2=Math.sin(t*w)/Math.sin(w);return[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2]}
-function draw(p){cur=p;const [lo0,la0]=view(p);const R=W*dpr*.46,cx=W*dpr/2,cy=W*dpr/2;ctx.clearRect(0,0,cv.width,cv.height);
+function draw(p,spin){cur=p;let lo0,la0;if(spin!=null){lo0=spin;la0=-12}else{[lo0,la0]=view(p)}const R=W*dpr*.46,cx=W*dpr/2,cy=W*dpr/2;ctx.clearRect(0,0,cv.width,cv.height);
  const g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#efe6f0');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
  ctx.strokeStyle='rgba(26,14,46,.08)';ctx.lineWidth=1*dpr;ctx.stroke();
  const r=1.35*dpr;for(const v of P){const q=proj(v,lo0,la0);if(q[2]<=0)continue;ctx.globalAlpha=.25+.75*q[2];ctx.fillStyle='#3a2b52';ctx.fillRect(cx+q[0]*R-r,cy-q[1]*R-r,r*2,r*2)}ctx.globalAlpha=1;
- const ai=active(p);
+ let ai;if(spin!=null){C.forEach((c,i)=>{if(proj(c.v,lo0,la0)[2]>.8)lastAct=i});ai=lastAct}else ai=active(p);
  // arcs between consecutive offices, drawn as the view travels
- const legs=[[0,1,.15,.3],[1,2,.42,.62],[2,0,.75,.93]];for(const [a,b,s0,s1] of legs){const t=Math.max(0,Math.min(1,(p-s0)/(s1-s0)));if(t<=0)continue;ctx.beginPath();let pen=false;const N=60;for(let i=0;i<=N*t;i++){const v=slerp(C[a].v,C[b].v,i/N);const h=1+.12*Math.sin(Math.PI*i/N);const q=proj([v[0]*h,v[1]*h,v[2]*h],lo0,la0);if(q[2]<-.05){pen=false;continue}const X=cx+q[0]*R,Y=cy-q[1]*R;pen?ctx.lineTo(X,Y):ctx.moveTo(X,Y);pen=true}ctx.strokeStyle='#e6359b';ctx.lineWidth=2.2*dpr;ctx.setLineDash([6*dpr,6*dpr]);ctx.stroke();ctx.setLineDash([])}
+ const legs=[[0,1,.15,.3],[1,2,.42,.62],[2,0,.75,.93]];for(const [a,b,s0,s1] of legs){const t=spin!=null?1:Math.max(0,Math.min(1,(p-s0)/(s1-s0)));if(t<=0)continue;ctx.beginPath();let pen=false;const N=60;for(let i=0;i<=N*t;i++){const v=slerp(C[a].v,C[b].v,i/N);const h=1+.12*Math.sin(Math.PI*i/N);const q=proj([v[0]*h,v[1]*h,v[2]*h],lo0,la0);if(q[2]<-.05){pen=false;continue}const X=cx+q[0]*R,Y=cy-q[1]*R;pen?ctx.lineTo(X,Y):ctx.moveTo(X,Y);pen=true}ctx.strokeStyle='#e6359b';ctx.lineWidth=2.2*dpr;ctx.setLineDash([6*dpr,6*dpr]);ctx.stroke();ctx.setLineDash([])}
  const now=performance.now();
  C.forEach((c,i)=>{const q=proj(c.v,lo0,la0);if(q[2]<=0)return;const X=cx+q[0]*R,Y=cy-q[1]*R;const on=i===ai;
   if(on){const ph=((now-t0)/1600)%1;ctx.beginPath();ctx.arc(X,Y,(8+22*ph)*dpr,0,7);ctx.strokeStyle=`rgba(230,53,155,${.6*(1-ph)})`;ctx.lineWidth=2*dpr;ctx.stroke()}
@@ -2635,9 +2652,9 @@ function draw(p){cur=p;const [lo0,la0]=view(p);const R=W*dpr*.46,cx=W*dpr/2,cy=W
   if(on){ctx.font=`800 ${15*dpr}px "Plus Jakarta Sans",system-ui,sans-serif`;const tw=ctx.measureText(c.n).width;const bx=X+14*dpr,by=Y-30*dpr;ctx.fillStyle='#1a0e2e';const ph2=8*dpr;ctx.beginPath();ctx.roundRect(bx,by,tw+ph2*2,26*dpr,13*dpr);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(c.n,bx+ph2,by+18*dpr)}});
  cards.forEach((c,i)=>c.classList.toggle('on',i===ai));bars.forEach((b,i)=>b.classList.toggle('on',i===ai))}
 let vis=false;new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(cv);
-let off=0;function loop(){if(vis){const p=rm?off:(((performance.now()-t0)/18000)+off)%1;draw(p)}requestAnimationFrame(loop)}
-bars.forEach((b,i)=>{b.style.cursor='pointer';b.addEventListener('click',()=>{const target=[.07,.36,.68][i];const now=((performance.now()-t0)/18000)%1;off=(target-now+1)%1})});
-draw(0);requestAnimationFrame(loop)})();
+let off=0;function loop(){if(vis){const spin=rm?144.96:(140+((performance.now()-t0)/1000)*14+off)%360;draw(0,spin)}requestAnimationFrame(loop)}
+bars.forEach((b,i)=>{b.style.cursor='pointer';b.addEventListener('click',()=>{const now=(140+((performance.now()-t0)/1000)*14+off)%360;off+=((C[i].lo-now)%360+360)%360})});
+draw(0,144.96);requestAnimationFrame(loop)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
