@@ -1560,6 +1560,39 @@ body{padding-bottom:0!important}
   .gr-pin{height:calc(var(--gh,1100px) + 60vh)}
   .gr-pin .greviews{position:sticky!important;top:0!important}
 }
+
+.book{transform-origin:50% 0!important}
+
+/* Bestseller-style book cover */
+@media (min-width:1000px){
+  .cover{inset:8px 8px 8px 0!important;border-radius:10px 4px 4px 10px!important;padding:0!important;display:block!important;overflow:hidden;
+    background:radial-gradient(120% 70% at 30% 0%,rgba(230,53,155,.35),transparent 60%),radial-gradient(90% 60% at 80% 100%,rgba(124,76,255,.28),transparent 60%),linear-gradient(160deg,#1a0e2e 0%,#2a1046 55%,#12081f 100%)!important;
+    box-shadow:inset -26px 0 40px -20px rgba(0,0,0,.75),inset 6px 0 0 rgba(255,255,255,.04),0 50px 90px -30px rgba(26,14,46,.75),-14px 0 0 -6px #efe7d8,-20px 0 0 -10px #e3d8c4!important}
+  .cv-edge{position:absolute;top:0;bottom:0;right:0;width:46px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.45) 60%,rgba(255,255,255,.08) 62%,rgba(0,0,0,.35));pointer-events:none}
+  .cv-frame{position:absolute;inset:44px 80px 44px 44px;border:2px solid rgba(232,196,120,.55);border-radius:4px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 46px 56px;color:#fff}
+  .cv-frame::before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,196,120,.25)}
+  .cv-seal{position:absolute;top:-34px;right:-34px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe39a,#e8b04a 55%,#b8812a);color:#2a1046;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6),inset 0 0 0 6px rgba(255,255,255,.35);rotate:12deg}
+  .cv-seal b{font-size:46px;line-height:1;font-weight:800}
+  .cv-seal span{font-size:16px;letter-spacing:2px}
+  .cv-seal small{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1.2;margin-top:4px}
+  .cv-kicker{font-size:18px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#e8c478}
+  .cv-title{margin-top:44px;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:150px;line-height:.86;letter-spacing:-.02em;color:#fff}
+  .cv-title i{display:block;background:linear-gradient(90deg,#ffd27a,#f6a6c9 50%,#e8c478);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cv-sub{margin-top:30px;font-size:24px;line-height:1.4;color:#e7dcf3;max-width:480px}
+  .cv-rule{width:90px;height:2px;background:#e8c478;margin:38px 0 30px}
+  .cv-blurb{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:30px;line-height:1.25;color:#fff;max-width:480px}
+  .cv-blurb cite{display:block;margin-top:12px;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#cdb9e3}
+  .cv-author{margin-top:auto;font-size:26px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#fff}
+}
+
+@media (min-width:1000px){
+  .cv-title{font-size:136px!important;margin-top:36px!important}
+  .cv-sub{margin-top:24px!important}
+  .cv-rule{margin:28px 0 22px!important}
+  .cv-frame{padding-bottom:44px!important}
+  .cv-author{padding-top:26px}
+  .book .rv-rows:not(.rv-clone){opacity:var(--po,1)}
+}
 </style>
 </head>
 <body>
@@ -1925,7 +1958,18 @@ body{padding-bottom:0!important}
     </div>
   </div>
       </div><span class="leaf-shade"></span></div>
-      <div class="leaf-back"><div class="cover"><span class="cover-g">★★★★★</span><b>5.0</b><small>Google Reviews</small><em>Digital Movement</em></div></div>
+      <div class="leaf-back"><div class="cover">
+        <span class="cv-edge" aria-hidden="true"></span>
+        <div class="cv-frame">
+          <div class="cv-seal"><b>5.0</b><span>★★★★★</span><small>Google<br>Rating</small></div>
+          <p class="cv-kicker">From 100 Google reviews</p>
+          <h3 class="cv-title">Real<br><i>Results</i></h3>
+          <p class="cv-sub">True stories from the businesses we’ve helped grow</p>
+          <span class="cv-rule"></span>
+          <blockquote class="cv-blurb">“These guys are top class professionals.”<cite>— James, Google review</cite></blockquote>
+          <p class="cv-author">Digital Movement</p>
+        </div>
+      </div></div>
     </div>
     <span class="book-spine" aria-hidden="true"></span>
   </div>
@@ -2377,13 +2421,13 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 $$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
 
-// Reviews: closed book under the heading that opens as you scroll (no closing)
-(()=>{const sec=$('.greviews');if(!sec)return;const bk=$('.book',sec);const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false,done=false;
-const set=o=>{const k=1-o;bk.style.setProperty('--a',(-180*k)+'deg');bk.style.transform=`translateX(${k*25}%) scale(${1-k*.32})`;bk.classList.toggle('flat',o>=.998);bk.classList.toggle('closed',k>.002)};
-const upd=()=>{tk=false;if(!mq.matches||rm){bk.style.transform='';bk.classList.add('flat');bk.classList.remove('closed');return}if(done){set(1);return}
- const vh=innerHeight,pin=sec.parentElement.getBoundingClientRect();const o=Math.min(Math.max(-pin.top/(vh*.6),0),1);const e=o*o*(3-2*o);set(e);if(o>=1)done=true};
+// Reviews: closed book under the heading opens as you scroll down, closes as you scroll back up
+(()=>{const sec=$('.greviews');if(!sec)return;const bk=$('.book',sec);const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false;
+const minScale=()=>{const h=bk.offsetHeight||700,vh=innerHeight;const head=$('.gr-head',sec).getBoundingClientRect();const top=head.height+parseFloat(getComputedStyle(sec).paddingTop)+40;return Math.max(.28,Math.min(.5,(vh-top-40)/h))};
+const set=(o,s0)=>{const k=1-o;const s=s0+(1-s0)*o;bk.style.setProperty('--a',(-180*k)+'deg');bk.style.transform=`translateX(${k*25*s}%) scale(${s})`;bk.style.setProperty('--po',Math.min(1,o*4).toFixed(3));bk.classList.toggle('flat',o>=.998);bk.classList.toggle('closed',k>.002)};
+const upd=()=>{tk=false;if(!mq.matches||rm){bk.style.transform='';bk.style.setProperty('--po',1);bk.classList.add('flat');bk.classList.remove('closed');return}
+ const vh=innerHeight,pin=sec.parentElement.getBoundingClientRect();const o=Math.min(Math.max(-pin.top/(vh*.6),0),1);const e=o*o*(3-2*o);set(e,minScale())};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
-
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
