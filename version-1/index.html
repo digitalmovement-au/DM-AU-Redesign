@@ -720,6 +720,20 @@ body{padding-bottom:0!important}
 .sd-panel .btn-coral .ar{background:#fff;color:#e6359b}
 .sd-back{background:rgba(22,11,36,.6)}
 @media (max-width:640px){body.in-c .mbar{display:none!important}}
+
+/* Floating service chips (proposal C) */
+.fchips{position:absolute;inset:0;pointer-events:none;z-index:1}
+.fchip{position:absolute;background:#fff;color:#221334;font-weight:800;font-size:clamp(14px,1.25vw,19px);letter-spacing:-.01em;padding:12px 22px;border-radius:14px;box-shadow:0 22px 40px -16px rgba(10,2,20,.7),0 0 0 1px rgba(255,255,255,.6);rotate:var(--r);translate:var(--mx,0) var(--my,0);animation:fch 6s ease-in-out infinite;transition:translate .5s cubic-bezier(.2,.8,.2,1)}
+.fchip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,#f13c64,#dc2ec9);margin-right:10px;vertical-align:2px}
+.fc-1{left:7%;top:20%}
+.fc-2{right:9%;top:17%;animation-delay:-1.5s}
+.fc-3{left:10%;bottom:20%;animation-delay:-3s}
+.fc-4{right:13%;bottom:17%;animation-delay:-4.5s}
+@keyframes fch{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.fchip{animation:none}}
+@media (max-width:1180px){.fc-1{left:3%}.fc-3{left:3%}.fc-2{right:4%}.fc-4{right:4%}}
+@media (max-width:999px){.fchip{font-size:13px;padding:9px 15px}.fc-1{top:13%}.fc-2{top:11%}.fc-3,.fc-4{display:none}}
+@media (max-width:640px){.fchips{display:none}}
 </style>
 </head>
 <body>
@@ -890,6 +904,12 @@ body{padding-bottom:0!important}
         </a>
       </div>
     </div>
+  </div>
+  <div class="fchips" aria-hidden="true">
+    <span class="fchip fc-1" style="--r:-8deg">SEO</span>
+    <span class="fchip fc-2" style="--r:6deg">Google Ads</span>
+    <span class="fchip fc-3" style="--r:5deg">Socials</span>
+    <span class="fchip fc-4" style="--r:-6deg">Websites</span>
   </div>
   <button type="button" class="step-tab" data-step-open aria-label="Open the free proposal form, step 1 of 3">
     <span class="st-num">1</span>
@@ -1252,6 +1272,7 @@ $('[data-step-prev]',f).addEventListener('click',()=>{if(step>1){step--;render()
 f.addEventListener('submit',e=>{e.preventDefault();const inp=$('.sd-step.on input',f);if(!inp.reportValidity())return;if(step<3){step++;render();return}f.classList.add('sent');$$('input:not(.hp)',f).forEach(i=>i.value='')});
 $$('[data-menu-open]').forEach(b=>b.addEventListener('click',()=>$('#mOpen').click()));
 const hc=$('.hero-c');if(hc&&'IntersectionObserver' in window){new IntersectionObserver(([en])=>document.body.classList.toggle('in-c',en.isIntersecting),{threshold:.25}).observe(hc)}
+const hcx=$('.hero-c');if(hcx&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){hcx.addEventListener('pointermove',e=>{const r=hcx.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$$('.fchip',hcx).forEach((c,i)=>{const d=(i%2?-1:1)*(14+i*4);c.style.setProperty('--mx',(x*d)+'px');c.style.setProperty('--my',(y*d)+'px')})});hcx.addEventListener('pointerleave',()=>$$('.fchip',hcx).forEach(c=>{c.style.setProperty('--mx','0px');c.style.setProperty('--my','0px')}))}
 const pc=$('.nav-c');if(pc&&'IntersectionObserver' in window){new IntersectionObserver(([en])=>$('#hdr').classList.toggle('away',en.isIntersecting),{rootMargin:'0px 0px -60% 0px'}).observe(pc)}
 })();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
