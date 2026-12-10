@@ -1388,6 +1388,36 @@ body{padding-bottom:0!important}
 .ft-grid .ft-col a:hover{color:#e6359b!important}
 
 @media (max-width:999px){.ft-form h3{text-align:center}.ft-form h3 small{margin-inline:auto!important}}
+
+/* Google reviews (after the banner) */
+.hero-b ~ section.greviews{display:block!important}
+.greviews{position:relative;z-index:2;background:#fff;padding:clamp(80px,13vh,140px) 0;overflow:hidden}
+.gr-in{padding:0 clamp(20px,3.6vw,72px)}
+.gr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vh,52px)}
+.gr-title{color:#0b1430;font-size:clamp(26px,2.4vw,36px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.gr-sum{display:flex;align-items:center;gap:10px;color:#0b1430;font-size:15px}
+.gr-sum .g-ic{width:24px;height:24px}
+.gr-sum b{font-size:22px}
+.gr-stars{color:#fbbc04;letter-spacing:2px}
+.gr-based{color:#5d6886}
+.gr-marq{display:flex;width:max-content;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gr-track{display:flex;gap:20px;padding-right:20px;animation:grm 60s linear infinite}
+.gr-marq:hover .gr-track{animation-play-state:paused}
+@keyframes grm{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.gr-track{animation:none}}
+.gr-card{position:relative;width:clamp(280px,26vw,380px);flex:0 0 auto;background:#fff;border:1px solid #e8eaf2;border-radius:22px;padding:24px;box-shadow:0 18px 40px -28px rgba(11,20,48,.35)}
+.gr-card.ph-card{background:repeating-linear-gradient(135deg,#fbfbfe 0 12px,#f4f6fb 12px 24px);border-style:dashed}
+.gr-ph{position:absolute;bottom:14px;right:14px;font-size:10px;margin:0}
+.gr-card.ph-card{padding-bottom:52px}
+.gr-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gr-top>div{flex:1;min-width:0}
+.gr-top b{display:block;color:#0b1430;font-size:15px}
+.gr-top small{color:#8a93ad;font-size:12.5px}
+.gr-top .g-ic{width:22px;height:22px;flex:0 0 auto}
+.gr-av{width:42px;height:42px;border-radius:50%;background:#e8eaf2;flex:0 0 auto}
+.gr-card .gr-stars{font-size:16px;margin-bottom:10px}
+.gr-card p{color:#3d4763;font-size:15px;line-height:1.6}
+@media (max-width:640px){.gr-head{flex-direction:column;align-items:center;text-align:center}.gr-sum{justify-content:center;flex-wrap:wrap}.gr-head .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -1495,6 +1525,84 @@ body{padding-bottom:0!important}
     <div class="cloud" style="width:560px;height:260px;right:-4%;bottom:20px"></div>
   </div>
 </section>
+<section class="greviews" aria-labelledby="gr-title">
+  <div class="gr-in">
+    <div class="gr-head">
+      <div>
+        <h2 id="gr-title" class="gr-title">Google Reviews</h2>
+        <div class="gr-sum"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span class="gr-stars" aria-hidden="true">★★★★★</span><span class="gr-based">Based on 100 reviews</span></div>
+      </div>
+      <a class="btn btn-coral" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+Level+3+480+Collins+Street+Melbourne" target="_blank" rel="noopener">See all reviews <span class="ar ar-plain">→</span></a>
+    </div>
+  </div>
+  <div class="gr-marq" aria-label="Google reviews">
+    <div class="gr-track">
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+    </div>
+    <div class="gr-track" aria-hidden="true">
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+          <article class="gr-card ph-card"><span class="ph-tag gr-ph">Placeholder</span>
+            <div class="gr-top"><span class="gr-av" aria-hidden="true"></span><div><b>[Reviewer name]</b><small>[Review date]</small></div><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
+            <div class="gr-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>[Review text copied from Google: what the client says about working with Digital Movement.]</p>
+          </article>
+    </div>
+  </div>
+</section>
+
 
 
 
