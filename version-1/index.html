@@ -1062,6 +1062,14 @@ body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none
 .ft-social a:hover{filter:brightness(1.1)}
 /* Sections sit above the sticky banner when scrolling */
 :where(.hero-b ~ section){position:relative;z-index:2;background-color:#fff}
+
+.ft-bot{justify-content:space-between!important;text-align:left!important}
+.ft-legal{display:flex;gap:clamp(14px,2vw,28px);flex-wrap:wrap}
+.ft-legal a{color:#b9c6e2;transition:color .2s}
+.ft-legal a:hover{color:#fff}
+@media (max-width:640px){.ft-bot{flex-direction:column;align-items:flex-start}}
+
+body.at-ft .g-widget,body.at-ft .quote-tab{opacity:0!important;pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -1451,6 +1459,7 @@ body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none
     <button type="button" class="ft-up" data-top aria-label="Back to top"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg></button>
     <div class="ft-bot">
       <span>Copyright © 2026 Digital Movement. All Rights Reserved.</span>
+      <nav class="ft-legal" aria-label="Legal"><a href="https://www.digitalmovement.co.nz/privacy">Privacy</a><a href="https://www.digitalmovement.co.nz/terms">Terms</a><a href="https://www.digitalmovement.co.nz/copyright">Copyright</a><a href="https://www.digitalmovement.co.nz/sitemap">All pages</a></nav>
       
     </div>
   </div>
@@ -1530,6 +1539,9 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},
 // Footer wordmark: fit to width
 (()=>{const w=$('.ft-word');if(!w)return;const sp=$('span',w);const fit=()=>{w.style.fontSize='100px';const r=(w.clientWidth*0.96)/sp.getBoundingClientRect().width;w.style.fontSize=Math.max(40,Math.floor(100*r))+'px'};w.style.display='block';fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();
 $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'})));
+
+// Hide floating widgets while the footer is on screen
+(()=>{const f=$('.ft');if(!f||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>document.body.classList.toggle('at-ft',e.isIntersecting),{threshold:.05}).observe(f)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
