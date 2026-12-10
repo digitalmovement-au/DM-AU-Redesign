@@ -383,6 +383,25 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 .clients .marq-win{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .hero>.wrap{justify-content:center}
 .statement{padding-top:110px}
+
+/* Two-column hero: content left, form right */
+@media (min-width:1000px){
+  .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,.72fr);gap:clamp(28px,4vw,64px);align-items:center;align-content:center;max-width:1320px}
+  .hero-l{text-align:left;container-type:inline-size;min-width:0}
+  .hero h1{font-size:clamp(34px,min(8.3cqi,9vh),84px);white-space:nowrap;margin:0 0 clamp(18px,3.4vh,36px);max-width:none}
+  .hero h1 .l2{display:block}
+  .hero .clouds{bottom:-150px;opacity:.9}
+  .aw-cap b{font-size:14px}
+  .trust{justify-content:flex-start;gap:clamp(14px,2vw,30px);margin:0}
+  .aw{width:auto;flex:1;max-width:240px;align-items:flex-start;text-align:left}
+  .aw-seal{transform-origin:left center}
+  .hero .dock{display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:none;width:100%;margin:0;padding:clamp(22px,3.6vh,34px) clamp(22px,2.4vw,32px);border-radius:28px;text-align:left}
+  .hero .dock h2{font-size:clamp(20px,3vh,26px);line-height:1.15;letter-spacing:-.02em;margin-bottom:6px}
+  .hero .dock h2 small{font-size:11px;margin-bottom:8px}
+  .hero .dock .btn{height:58px;width:100%;margin-top:4px}
+  .hero .dock .fl input{padding:24px 16px 10px}
+}
+@media (max-width:999px){.hero-l,.hero-r{width:100%;display:flex;flex-direction:column;align-items:center}.hero-r{margin-top:clamp(18px,3vh,30px)}}
 /* Proof line under CTAs */
 .proof{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
 .proof b{color:var(--ink);font-weight:800}
@@ -577,6 +596,7 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 <main>
 <section class="hero">
   <div class="wrap">
+    <div class="hero-l">
     <h1 class="rv">Get guaranteed results <span class="l2">without the <span class="it">overpriced bills.</span></span></h1>
 
     <div class="trust" aria-label="Awards and reviews">
@@ -618,7 +638,8 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
           <span class="aw-cap"><b>Top 10 Agencies in Australia</b><small>Listed by Cape Digital <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/></svg></small></span>
         </a>
       </div>
-
+    </div>
+    <div class="hero-r">
     <form class="dock rv" data-form aria-labelledby="dock-title">
       <h2 id="dock-title"><small>Free proposal</small>Ready to rapidly grow your business?</h2>
       <label class="fl"><span>Your Name</span><input type="text" name="yourname" autocomplete="name" required></label>
@@ -628,6 +649,7 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
       <button class="btn btn-coral" type="submit">Get a free Proposal <span class="ar">↗</span></button>
 <div class="ok" role="status">Thank you for your message. It has been sent.</div>
     </form>
+    </div>
 
     
   </div>
