@@ -310,7 +310,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 .lg-txt{font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--navy);text-align:center}
 .proofbar{padding-top:60px}
 
-@media (max-width:640px){.hero .marq{order:1;margin-top:22px;padding-top:0}.hero .marq-head{margin-bottom:10px}.hero .dock{order:2;margin-top:22px}.lg{width:140px;height:60px;padding:10px 14px}.lg img{max-height:36px}.marq-track{animation-duration:130s}}
+@media (max-width:640px){.hero .marq{margin-top:22px;padding-top:0}.hero .marq-head{margin-bottom:10px}.hero .dock{margin-top:22px}.lg{width:140px;height:60px;padding:10px 14px}.lg img{max-height:36px}.marq-track{animation-duration:130s}}
 @media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
 
 /* Hero awards bar */
@@ -326,8 +326,52 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:fle
 .ab-l:hover{color:var(--blue)}
 .ab-g{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
 .ab-stars{color:#ffbe1a;font-size:clamp(18px,3vh,26px);letter-spacing:2px;line-height:1.1}
-@media (max-width:1100px){.hero .marq{order:1;margin-top:clamp(16px,2.6vh,28px);padding-top:0}.hero .dock{order:2}.hero .abar{order:3}.abar{grid-template-columns:1fr 1fr}.ab:nth-child(3){border-left:0}.ab:nth-child(n+3){border-top:1px solid #e8edf5}}
+@media (max-width:1100px){.abar{grid-template-columns:1fr 1fr}.ab:nth-child(3){border-left:0}.ab:nth-child(n+3){border-top:1px solid #e8edf5}}
 @media (max-width:640px){.hero .abar{order:3;margin-top:16px}.ab{padding:14px 16px}.ab1{flex-direction:column;align-items:flex-start;gap:8px}.ab1 img{width:56px}.ab-t{font-size:12.5px}.ab-l{font-size:11.5px;width:auto}}
+
+/* Hero badges around the headline + form */
+.bdg{position:relative;display:block;color:var(--ink);animation:bob 7s ease-in-out infinite;transition:scale .25s}
+.bdg:hover{scale:1.05}
+.b-dr{width:150px;rotate:-7deg}
+.b-dr img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(2,12,45,.45));font-size:0}
+.b-cap{position:absolute;left:50%;bottom:-12px;translate:-50% 0;white-space:nowrap;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(2,12,45,.5)}
+.b-cap b{color:#e23d6d}
+.b-goog{width:158px;background:#fff;border-radius:24px;padding:16px 18px;rotate:6deg;box-shadow:0 30px 50px -24px rgba(2,12,45,.6);text-align:left;animation-delay:-2s}
+.b-gh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.b-score{display:block;font-size:46px;line-height:1;font-weight:800;letter-spacing:-.05em;margin-top:8px}
+.b-stars{display:block;color:#ffbe1a;font-size:20px;letter-spacing:2px;margin-top:2px}
+.b-rev{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.b-seal{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;box-shadow:0 30px 50px -24px rgba(2,12,45,.6)}
+.b-seal .ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 22s linear infinite}
+.b-seal .ring text{font-size:9.6px;font-weight:800;letter-spacing:.14em;fill:currentColor}
+.b-in{position:relative;display:flex;flex-direction:column;align-items:center;line-height:.9}
+.b-top10{background:var(--navy);color:#cfe0ff;rotate:-5deg;animation-delay:-4s}
+.b-top10 .b-in b{font-size:15px;font-weight:800;letter-spacing:.2em;color:#fff}
+.b-top10 .b-in .n{font-size:52px;letter-spacing:-.05em;background:linear-gradient(90deg,#ff6a4d,#ff9a7d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-500{background:linear-gradient(150deg,#ff7b5f,#e9553a);color:#ffe3db;rotate:5deg;animation-delay:-1s}
+.b-500 .b-in .n{font-size:42px;font-weight:800;letter-spacing:-.05em;color:#fff}
+.b-500 .b-in b:last-child{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1b0904;margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Wide screens: badges float in the corners */
+@media (min-width:1360px){
+  .hero .stage{display:grid;grid-template-columns:190px 1fr 190px;gap:20px;width:94vw;max-width:1600px}
+  .hero .side{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:0 0 4px}
+  .hero .sl{align-items:flex-start}.hero .sr{align-items:flex-end}
+  .hero .center{container-type:inline-size;display:flex;flex-direction:column;align-items:center;min-width:0}
+  .hero h1{font-size:clamp(40px,min(10.5vh,8.6cqi),104px)}
+  .hero .stage{margin-block:auto}.hero .marq{margin-top:0}
+  .hero .bdg{zoom:.8}
+}
+/* Narrower screens: badges sit in a row under the form */
+@media (max-width:1359px){
+  .hero>.wrap{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;column-gap:clamp(10px,2vw,28px)}
+  .hero .stage,.hero .center,.hero .side{display:contents}
+  .hero h1{order:1;flex-basis:100%;max-width:none}.hero .dock{order:2;flex-basis:100%;max-width:none;margin-inline:max(0px,calc((100% - 1040px)/2))}.hero .marq{order:4;flex-basis:100%}
+  .bdg{order:3;margin-top:clamp(16px,2.6vh,28px);zoom:.78}
+}
+@media (max-width:1100px){.hero .marq{order:2}.hero .dock{order:3}.bdg{order:4}}
+@media (max-width:640px){.bdg{zoom:.6;margin-top:14px}.b-cap{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.b-seal .ring{animation:none}}
 /* Proof line under CTAs */
 .proof{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:600;color:var(--muted)}
 .proof b{color:var(--ink);font-weight:800}
@@ -522,8 +566,21 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
 <main>
 <section class="hero">
   <div class="wrap">
+    <div class="stage">
+      <div class="side sl">
+        <a class="bdg b-dr" href="https://www.digitalreference.co/insights/marketing-professionals/best-digital-marketing-agencies-companies-in-australia" target="_blank" rel="noopener" aria-label="#1 Best Digital Marketing Agency in Australia 2026, awarded by Digital Reference">
+          <img src="https://digitalmovement.uk/wp-content/themes/dmuk-v2/assets/img/awards/digital-reference-2026-best-digital-marketing-agencies-australia.png" alt="" loading="eager">
+          <span class="b-cap"><b>#1</b> in Australia · 2026</span>
+        </a>
+        <a class="bdg b-seal b-top10" href="https://capedigital.com.au/post/top-10-digital-marketing-agency-in-australia" target="_blank" rel="noopener" aria-label="Top 10 Digital Marketing Agencies in Australia, listed by Cape Digital">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="rt10" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs><text><textPath href="#rt10" startOffset="0">DIGITAL MARKETING AGENCIES IN AUSTRALIA • CAPE DIGITAL •</textPath></text></svg>
+          <span class="b-in"><b>TOP</b><b class="n">10</b></span>
+        </a>
+      </div>
+      <div class="center">
     <h1 class="rv">Get guaranteed results <span class="l2">without the <span class="it">overpriced bills.</span></span></h1>
-        <form class="dock rv" data-form aria-labelledby="dock-title">
+
+    <form class="dock rv" data-form aria-labelledby="dock-title">
       <h2 id="dock-title"><small>Free proposal</small>Ready to rapidly grow your business?</h2>
       <label class="fl"><span>Your Name</span><input type="text" name="yourname" autocomplete="name" required></label>
       <label class="fl"><span>Your Email Address</span><input type="email" name="email" autocomplete="email" required></label>
@@ -532,15 +589,19 @@ footer .sky{background:linear-gradient(180deg,#ff8a70 0%,#f7b7a5 20%,#7cc0f7 60%
       <button class="btn btn-coral" type="submit">Get a free Proposal <span class="ar">↗</span></button>
 <div class="ok" role="status">Thank you for your message. It has been sent.</div>
     </form>
-
-    <div class="abar" aria-label="Awards and reviews">
-      <div class="ab ab1">
-        <img src="https://digitalmovement.uk/wp-content/themes/dmuk-v2/assets/img/awards/digital-reference-2026-best-digital-marketing-agencies-australia.png" alt="Digital Reference 2026 badge – Best Digital Marketing Agencies &amp; Companies in Australia" loading="eager">
-        <div><b class="ab-big">#1</b><span class="ab-t">Best Digital Marketing Agency in Australia, 2026</span><a class="ab-l" href="https://www.digitalreference.co/insights/marketing-professionals/best-digital-marketing-agencies-companies-in-australia" target="_blank" rel="noopener">Awarded by Digital Reference <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div>
       </div>
-      <div class="ab"><b class="ab-big">TOP 10</b><span class="ab-t">Digital Marketing Agencies in Australia</span><a class="ab-l" href="https://capedigital.com.au/post/top-10-digital-marketing-agency-in-australia" target="_blank" rel="noopener">Listed by Cape Digital <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div>
-      <div class="ab"><span class="ab-g"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google reviews</span><span class="ab-stars" aria-label="5 stars">★★★★★</span><span class="ab-t">Five-star reviews</span><a class="ab-l" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+480+Collins+Street+Melbourne" target="_blank" rel="noopener">5.0 from 100 reviews on Google <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></div>
-      <div class="ab"><b class="ab-big">500+</b><span class="ab-t">Clients, with 96% kept</span></div>
+      <div class="side sr">
+        <a class="bdg b-goog" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+480+Collins+Street+Melbourne" target="_blank" rel="noopener" aria-label="Google rating 5.0 from 100 reviews">
+          <span class="b-gh"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Google</span></span>
+          <b class="b-score">5.0</b>
+          <span class="b-stars">★★★★★</span>
+          <span class="b-rev">100 reviews</span>
+        </a>
+        <div class="bdg b-seal b-500" aria-label="500+ clients, with 96% kept">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="r500" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs><text><textPath href="#r500" startOffset="0">CLIENTS • 96% KEPT • CLIENTS • 96% KEPT •</textPath></text></svg>
+          <span class="b-in"><b class="n">500+</b><b>clients</b></span>
+        </div>
+      </div>
     </div>
 
     <div class="marq">
