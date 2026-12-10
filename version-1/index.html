@@ -1477,6 +1477,15 @@ body{padding-bottom:0!important}
 
 .rv-av{position:relative;overflow:hidden}
 .rv-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* Centre zoom: cards grow as they reach the middle */
+.rv-rows{padding:26px 0}
+.rv-card{transform:translateY(var(--ty,0px)) scale(var(--s,1));transition:box-shadow .3s,border-color .3s!important;will-change:transform}
+.rv-card:hover{--ty:-6px}
+.rv-card.is-center{border-color:#f3c9de;box-shadow:0 34px 60px -34px rgba(230,53,155,.45)}
+.rv-card.is-center::before{opacity:1}
+
+.rv-rows{gap:44px!important}
 </style>
 </head>
 <body>
@@ -2152,6 +2161,11 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 // Floating scroll-to-top: show after the banner, ring shows page progress
 (()=>{const t=$('.to-top');if(!t)return;const pr=$('.tt-prog',t);const u=()=>{const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;pr.style.strokeDashoffset=String(132*(1-p));t.classList.toggle('show',scrollY>innerHeight*.6)};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 
+
+// Reviews: scale cards by distance from the centre of the screen
+(()=>{const sec=$('.greviews');if(!sec||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cards=$$('.rv-card',sec);let on=false;
+const tick=()=>{if(!on)return;const cx=innerWidth/2,R=Math.max(innerWidth*.32,260);for(const c of cards){const r=c.getBoundingClientRect();if(r.right<-50||r.left>innerWidth+50)continue;const d=Math.abs(r.left+r.width/2-cx);const t=Math.max(0,1-d/R);const e=t*t*(3-2*t);c.style.setProperty('--s',(0.9+0.16*e).toFixed(3));c.style.opacity=(0.55+0.45*e).toFixed(3);c.classList.toggle('is-center',e>.85)}requestAnimationFrame(tick)};
+new IntersectionObserver(([en])=>{on=en.isIntersecting;if(on)requestAnimationFrame(tick)}).observe(sec)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
 // Modal
