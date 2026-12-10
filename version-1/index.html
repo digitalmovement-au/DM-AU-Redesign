@@ -1549,7 +1549,7 @@ body{padding-bottom:0!important}
 .book.flat .rv-rows:not(.rv-clone){clip-path:none!important}
 
 /* Book v2: no pinning, heading static, book opens once */
-@media (min-width:1000px){.greviews{position:relative!important;top:auto!important}}
+
 .book{transform-origin:50% 40%;transition:none}
 .book.closed .rv-rows:not(.rv-clone) .rv-card{pointer-events:none}
 @media (min-width:1000px){.book.closed .leaf-back .cover{box-shadow:inset -14px 0 30px -12px rgba(0,0,0,.6),0 40px 80px -30px rgba(26,14,46,.7)}}
@@ -1558,7 +1558,7 @@ body{padding-bottom:0!important}
 .gr-pin{position:relative;z-index:2}
 @media (min-width:1000px){
   .gr-pin{height:calc(var(--gh,1100px) + 60vh)}
-  .gr-pin .greviews{position:sticky!important;top:0!important}
+  .gr-pin .greviews{position:sticky!important;top:0}
 }
 
 .book{transform-origin:50% 0!important}
@@ -1592,6 +1592,13 @@ body{padding-bottom:0!important}
   .cv-frame{padding-bottom:44px!important}
   .cv-author{padding-top:26px}
   .book .rv-rows:not(.rv-clone){opacity:var(--po,1)}
+}
+
+/* Pin covers: open phase, scroll through, then hold while Our Branches slides over */
+@media (min-width:1000px){
+  .gr-pin{height:calc(var(--gh,1100px) + 60vh + 100vh)!important}
+  .branches{margin-top:-100vh;position:relative;z-index:3}
+  .gr-shade{display:block!important}
 }
 </style>
 </head>
@@ -2421,12 +2428,20 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 $$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
 
-// Reviews: closed book under the heading opens as you scroll down, closes as you scroll back up
-(()=>{const sec=$('.greviews');if(!sec)return;const bk=$('.book',sec);const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false;
-const minScale=()=>{const h=bk.offsetHeight||700,vh=innerHeight;const head=$('.gr-head',sec).getBoundingClientRect();const top=head.height+parseFloat(getComputedStyle(sec).paddingTop)+40;return Math.max(.28,Math.min(.5,(vh-top-40)/h))};
-const set=(o,s0)=>{const k=1-o;const s=s0+(1-s0)*o;bk.style.setProperty('--a',(-180*k)+'deg');bk.style.transform=`translateX(${k*25*s}%) scale(${s})`;bk.style.setProperty('--po',Math.min(1,o*4).toFixed(3));bk.classList.toggle('flat',o>=.998);bk.classList.toggle('closed',k>.002)};
-const upd=()=>{tk=false;if(!mq.matches||rm){bk.style.transform='';bk.style.setProperty('--po',1);bk.classList.add('flat');bk.classList.remove('closed');return}
- const vh=innerHeight,pin=sec.parentElement.getBoundingClientRect();const o=Math.min(Math.max(-pin.top/(vh*.6),0),1);const e=o*o*(3-2*o);set(e,minScale())};
+// Reviews: book opens on scroll (reverses on scroll up), then the original exit (rows split, heading lifts) as Our Branches slides over
+(()=>{const sec=$('.greviews');if(!sec)return;const pin=sec.parentElement;const bk=$('.book',sec);const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rows=$$('.rv-rows:not(.rv-clone) .rv-row',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
+const minScale=()=>{const h=bk.offsetHeight||700,vh=innerHeight;const top=head.getBoundingClientRect().height+parseFloat(getComputedStyle(sec).paddingTop)+40;return Math.max(.28,Math.min(.5,(vh-top-40)/h))};
+const setBook=(o,s0)=>{const k=1-o;const s=s0+(1-s0)*o;bk.style.setProperty('--a',(-180*k)+'deg');bk.style.transform=`translateX(${k*25*s}%) scale(${s})`;bk.style.setProperty('--po',Math.min(1,o*4).toFixed(3));bk.classList.toggle('flat',o>=.998);bk.classList.toggle('closed',k>.002)};
+const clear=()=>{sec.style.top='';bk.style.transform='';bk.style.setProperty('--po',1);bk.classList.add('flat');bk.classList.remove('closed');rows.forEach(r=>r.style.transform='');[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''});if(sh)sh.style.opacity=0};
+const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
+ const vh=innerHeight,gh=sec.offsetHeight,openLen=vh*.6;const sc=-pin.getBoundingClientRect().top;
+ sec.style.top=(sc<=openLen||gh<=vh?0:Math.max(vh-gh,-(sc-openLen)))+'px';
+ const o=Math.min(Math.max(sc/openLen,0),1);setBook(o*o*(3-2*o),minScale());
+ const nx=$('.branches');const p=nx?Math.min(Math.max((vh-nx.getBoundingClientRect().top)/vh,0),1):0;const e=p*p*(3-2*p);
+ rows.forEach((r,i)=>{const d=i%2?1:-1;r.style.transform=e?`translateX(${d*e*28}%) rotate(${d*e*3}deg)`:''});
+ head.style.transform=e?`translateY(${-e*70}px) scale(${1-e*.08})`:'';head.style.opacity=e?String(Math.max(0,1-e*1.2)):'';
+ cta.style.transform=e?`translateY(${e*40}px)`:'';cta.style.opacity=e?String(Math.max(0,1-e*1.4)):'';if(sh)sh.style.opacity=String(e*.35)};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
