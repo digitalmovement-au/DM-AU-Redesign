@@ -5,9 +5,9 @@ Two homepage concepts for https://digitalmovement.com.au/, built as self-contain
 | | Version 1 – Premium Modern Agency | Version 2 – Modern SaaS-Inspired |
 |---|---|---|
 | File | `version-1/index.html` | `version-2/index.html` |
-| Hero | Blue gradient sky, split layout, form embedded in hero | White / light-blue, dashboard visual, CTA buttons |
+| Hero | Blue gradient sky, centered oversized headline, horizontal form bar + 3D floating card arc | White / light-blue, dashboard visual, CTA buttons |
 | Contact form | In the hero, the promo band and the contact section; "Free Audit" tab opens a modal | All primary CTAs open one modal (Free Proposal / Free Audit tabs) |
-| Services | Bento cards | Interactive tabbed cards |
+| Services | Sticky stacking cards | Interactive tabbed cards |
 | Type | Plus Jakarta Sans | Sora + Manrope |
 
 Open `index.html` at the repo root to switch between the two.
