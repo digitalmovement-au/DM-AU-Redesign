@@ -1999,6 +1999,13 @@ body{padding-bottom:0!important}
   .fan-c{transform:translateX(var(--fx,0px)) translateY(calc(var(--fy,var(--y)) + var(--hy,0px))) rotate(calc(var(--fr,var(--r)) * var(--hk,1)))!important;transition:transform .14s linear,box-shadow .5s!important}
   .fan-c:hover{--hy:-16px;--hk:0;z-index:5}
 }
+
+/* Showcase: all 12 sites, 3 columns x 4 rows */
+.ws-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;overflow:visible!important;scroll-snap-type:none!important;padding-bottom:0!important;gap:clamp(14px,1.4vw,22px)!important}
+.ws-card{flex:none!important;height:clamp(420px,54vh,500px)!important}
+.ws-lap{left:9%!important;right:-12%!important}
+@media (max-width:999px){.ws-grid{grid-template-columns:1fr 1fr!important}}
+@media (max-width:600px){.ws-grid{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -2494,7 +2501,6 @@ body{padding-bottom:0!important}
     <p class="ws-sub">Recent client websites, designed and built by our team to turn visitors into enquiries.</p>
   </div>
   <div class="ws-wrap">
-    <button type="button" class="ws-nav ws-prev" aria-label="Previous websites">←</button>
     <div class="ws-grid">
       <a class="ws-card" href="https://www.monarcbuildingco.com.au/" target="_blank" rel="noopener" style="--b1:#1c1914;--b2:#3a3226;--ac:#c8a76a;--i:0">
         <span class="ws-meta">Home renovations · Melbourne</span>
@@ -2569,7 +2575,6 @@ body{padding-bottom:0!important}
         <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/bpim.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
       </a>
     </div>
-    <button type="button" class="ws-nav ws-next" aria-label="Next websites">→</button>
   </div>
 </section>
 
@@ -2913,10 +2918,6 @@ const upd=()=>{tk=false;if(!mq.matches){cards.forEach(c=>['--fx','--fy','--fr'].
  cards.forEach((c,i)=>{const d=Math.abs(i-mid);const r=fin[i].r*(1+.875*(1-p))+4*(1-p);const y0=18+d*4;const lift=i===Math.floor(mid)||i===Math.ceil(mid)?-14*Math.sin(Math.PI*p):0;
   c.style.setProperty('--fx',(off[i]||0)*(1-p)+'px');c.style.setProperty('--fr',r+'deg');c.style.setProperty('--fy',(y0+(fin[i].y-y0)*p+lift)+'px')})};
 const all=()=>{measure();upd()};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',all);addEventListener('load',all);document.fonts&&document.fonts.ready.then(all);all()})();
-// Showcase carousel arrows
-(()=>{const t=$('.ws-grid');if(!t)return;const p=$('.ws-prev'),n=$('.ws-next');const step=()=>{const c=$('.ws-card',t);return c?(c.offsetWidth+16)*2:600};
-const u=()=>{p.disabled=t.scrollLeft<8;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-8};
-p.addEventListener('click',()=>t.scrollBy({left:-step()}));n.addEventListener('click',()=>t.scrollBy({left:step()}));t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
 
