@@ -1621,10 +1621,10 @@ body{padding-bottom:0!important}
 @media (min-width:1000px){
   .sv-pin{height:calc(var(--svh,1600px) + 100vh)}
   .sv-pin .sv{position:sticky;top:0}
-  .sv-pin ~ section.cl{margin-top:-100vh;position:relative;z-index:4}
+  .sv-pin ~ .cl-pin{margin-top:-100vh;position:relative;z-index:4}
   .sv-head,.sv-cta,.sv-card{will-change:translate,rotate,opacity}
 }
-@media (prefers-reduced-motion:reduce){.sv-pin{height:auto!important}.sv-pin .sv{position:relative!important}.sv-pin ~ section.cl{margin-top:0!important}}
+@media (prefers-reduced-motion:reduce){.sv-pin{height:auto!important}.sv-pin .sv{position:relative!important}.sv-pin ~ .cl-pin{margin-top:0!important}}
 
 /* ===== Our Clients (after Services) ===== */
 .hero-b ~ section.cl{display:block!important}
@@ -1660,6 +1660,25 @@ body{padding-bottom:0!important}
 .cl .lg:hover{transform:translateY(-3px) scale(1.06);border:0;box-shadow:none}
 .cl-track{gap:clamp(18px,2.6vw,40px)}
 @media (max-width:640px){.cl .lg,.cl .lg.dark{height:58px;min-width:90px;padding:0 10px}.cl .lg img{max-height:40px;max-width:140px}}
+
+/* Clients cinematic intro: zoomed-in logo wall pulls back, then logos fly into the rows */
+.cl-wall{display:none}
+.cl-pin{position:relative;z-index:4}
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+  .cl-pin{height:calc(100vh + 170vh)}
+  .cl-pin .cl{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,11vh,110px) 0 clamp(28px,5vh,50px)}
+  .cl-top{margin-bottom:clamp(12px,2vh,24px)!important;position:relative;z-index:3}
+  .cl-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center}
+  .cl-stage .cl-rows{width:100%}
+  .cl-wall{display:block;position:absolute;inset:0;pointer-events:none;z-index:2}
+  .cl-wall img{position:absolute;left:0;top:0;object-fit:contain;transform-origin:50% 50%;will-change:transform,opacity}
+  .cl-wall img.dark{filter:invert(1) hue-rotate(180deg) saturate(1.3)}
+  .cl-wall img.dark[src*="tastow"]{filter:none}
+  .cl.hold .cl-rows{opacity:0}
+  .cl.hold .cl-track{animation-play-state:paused!important}
+  .cl:not(.hold) .cl-wall{visibility:hidden}
+  .cl-foot{margin-top:clamp(14px,2.5vh,30px)!important;position:relative;z-index:3}
+}
 </style>
 </head>
 <body>
@@ -2176,7 +2195,8 @@ body{padding-bottom:0!important}
     <div class="proof center onc"><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="stars">★★★★★</span><b>5.0</b> from 100 Google reviews</div>
   </div>
 </section>
-<section class="cl" id="clients" aria-labelledby="cl-title">
+<div class="cl-pin">
+<section class="cl hold" id="clients" aria-labelledby="cl-title">
   <div class="cl-in">
     <div class="cl-top">
       <span class="cl-kicker">Our clients</span>
@@ -2184,6 +2204,8 @@ body{padding-bottom:0!important}
       <p class="cl-sub">A selection of the businesses we partner with across search, advertising, social media and web.</p>
     </div>
   </div>
+  <div class="cl-stage">
+  <div class="cl-wall" aria-hidden="true"></div>
   <div class="cl-rows" aria-label="Client logos">
       <div class="cl-row">
         <ul class="cl-track"><li class="lg"><img src="https://abilityassist.com.au/wp-content/uploads/2024/06/AbilityAssist_RGB_30Years-resized.png" alt="Ability Assist" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.4perfectcleaning.com.au/wp-content/uploads/2020/12/cropped-logo.png" alt="4 Perfect Cleaning" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.buildingpropertyinspections.com.au/wp-content/uploads/2026/04/logo.png.webp" alt="BPIM" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.hustleinstallations.com.au/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/07/logo-white.png.webp" alt="Hustle Installations" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://atsci.com.au/wp-content/uploads/2026/06/atsci-logo-1536x732.png.webp" alt="ATSCI" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://hybridhaus.au/wp-content/uploads/2026/07/HH-Final-logo.webp" alt="Hybrid Haus" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.arrowturf.com.au/wp-content/uploads/2024/09/cropped-logo.png" alt="Arrow Turf" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.irsgroup.com.au/wp-content/uploads/2025/06/site-logo.png" alt="IRS Group" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://skip2utas.com.au/wp-content/uploads/2024/05/logo.png" alt="Skip2u" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.mwhomes.com.au/wp-content/uploads/2025/05/logo.png" alt="MW Homes" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://scdoors.com.au/wp-content/uploads/2025/04/cropped-Logo.png" alt="SC Garage Doors" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.lowpricerubbishremovals.com.au/wp-content/uploads/2025/02/logos-1536x340.png.webp" alt="Low Price Rubbish Removals" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://inchargeservices.com.au/wp-content/uploads/2024/01/cropped-9dd0a556-091b-4f7e-8340-5796bead865b.png.webp" alt="In Charge Services" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://pictureperfectproducts.com.au/wp-content/uploads/2023/10/picture-perfect-products-logo-1.png" alt="Picture Perfect Products" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.bridgingpotentials.com.au/wp-content/uploads/2024/11/site-logo.png.webp" alt="Bridging Potentials" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://calamvaledoctors.com.au/wp-content/uploads/logo.png" alt="Calamvale Central Family Practice" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.williamsexcavations.com.au/wp-content/uploads/2020/11/cropped-williams-excavations-logo.png" alt="Williams Excavations" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.tastowrecovery.com.au/wp-content/uploads/2024/05/logo-1.png" alt="TasTow" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://exclusiverefurbsolutions.com.au/wp-content/uploads/2024/03/site-logo.png" alt="Exclusive Refurb Solutions" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.householdappliancerepairs.com.au/wp-content/uploads/2026/07/cropped-Household-Appliance-Repair-Services.png" alt="Household Appliance Repairs" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://saltvu.com.au/wp-content/uploads/2023/05/cropped-Saltvu-black-logo.png" alt="Saltvu Builders" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.doctorsatbayside.com.au/wp-content/uploads/2021/03/cropped-logo-2.png" alt="Doctors At Bayside" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.mulchingservices.com.au/wp-content/uploads/2025/01/cropped-Logo.png" alt="Mulching Services" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://njbelectrical.com.au/wp-content/uploads/2021/06/logos.png" alt="NJB Electrical Services" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.p2pphysiotherapy.com.au/wp-content/uploads/2026/06/cropped-P2P-Logo.jpg" alt="Point 2 Point Physiotherapy" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.greenarmyservices.com.au/wp-content/uploads/2025/11/logo.png" alt="Greenarmy Services" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://ateiaphotography.com.au/wp-content/uploads/2025/05/logo.png" alt="ATEIA Photography" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://apexaesthetics.com.au/wp-content/uploads/2026/07/logo-dark.png" alt="Apex Aesthetics" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.pallaradoctors.com.au/wp-content/uploads/2025/06/logo.png.webp" alt="Pallara Medical" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://vvglass.com.au/wp-content/uploads/2025/09/NEW-LOGO2-1.png" alt="VV Glass" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://custom44.com.au/wp-content/uploads/2025/09/logo.png" alt="Custom 44" loading="eager" decoding="async" referrerpolicy="no-referrer"></li></ul>
@@ -2194,8 +2216,10 @@ body{padding-bottom:0!important}
         <ul class="cl-track" aria-hidden="true"><li class="lg"><img src="https://www.monkeytransfers.com.au/cdn/shop/files/Logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.bseds.com.au/wp-content/uploads/2026/08/cropped-Logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://cqpas.com.au/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/01/logo.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.ctautoparts.com.au/wp-content/uploads/2020/11/logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://alzcarpentrymelb.com.au/wp-content/themes/alz-carpentry/assets/img/logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.vipreblocking.au/wp-content/uploads/2026/04/footer-New-Logo-2.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://kurtspoolfencing.au/wp-content/uploads/2025/10/logo-e1761589180594.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://fyshwickappliancesrepair.com.au/wp-content/themes/fyshwick/assets/img/logo.svg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://elopingweddings.com.au/wp-content/webp-express/webp-images/doc-root/wp-content/themes/eloping-child/assets/images/eloping-weddings-Logo.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.confidencecontrol.com.au/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/06/Logo.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.northtasconcrete.com.au/wp-content/uploads/2020/07/cropped-footer_logo-1-1.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.precisionpaintingaus.com.au/wp-content/webp-express/webp-images/themes/Precision-Painting-Aus-theme/Precision-Painting-Aus-theme/assets/img/logo.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.narrowtech.com.au/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/04/Logo.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://carindaledoctors.com.au/wp-content/uploads/2026/08/Logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.baccarastore.com.au/wp-content/uploads/2026/06/Baccara-Logo-NEW-210-x65px-1.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.diamondblinds.com.au/wp-content/uploads/2026/08/image-495.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.eliterenewables.com.au/wp-content/uploads/2026/08/logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://sydneyplumbjobs.com.au/wp-content/uploads/2026/09/Sydney-Plumb-Jobs-Logo-and-Name.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.monarcbuildingco.com.au/wp-content/uploads/2026/10/logo-238x300.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://oceanbeachblinds.com.au/wp-content/uploads/2026/10/logo-ocean-beach-blinds.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://associatedturf.com.au/wp-content/uploads/2019/05/associated-turf-logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.australianpoolandspabarrierinspections.com.au/wp-content/webp-express/webp-images/uploads/2026/10/apasbi-logo-200.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://detailyourride.com.au/wp-content/uploads/2026/10/detail-your-ride-logo-520.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://cmacelectrical.com.au/wp-content/webp-express/webp-images/uploads/2026/11/cmac-logo-dark.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://www.metrohouseholdappliancerepairs.com.au/wp-content/uploads/2021/12/logo-1.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://roofingrepairscentralcoast.com.au/wp-content/uploads/2025/07/logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg dark"><img src="https://www.elitechippymaintenance.com.au/img/logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://pmesolar.com.au/wp-content/uploads/2024/01/site-logo.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://agentpartner.com.au/wp-content/webp-express/webp-images/themes/agent-partner/Images/Logo.png.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li><li class="lg"><img src="https://ck-plumbing.com.au/wp-content/uploads/2025/10/ck-plumbing-logo-1.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></li></ul>
       </div>
   </div>
+  </div>
   <div class="cl-in"><div class="cl-foot"><a class="cl-link" href="#hero-form">Become our next client <span aria-hidden="true">→</span></a></div></div>
 </section>
+</div>
 
 <section class="branches" aria-label="Our branches">
   <div class="ft-in">
@@ -2409,7 +2433,7 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{pas
 // Services: cards fade up when the section comes into view
 (()=>{const s=$('.sv');if(!s)return;if(!('IntersectionObserver' in window)){s.classList.add('in');return}const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.12});o.observe(s)})();
 // Services: pin, then cards split apart and heading lifts as Our Clients slides over
-(()=>{const pin=$('.sv-pin');if(!pin)return;const sec=$('.sv',pin),head=$('.sv-head',sec),cta=$('.sv-cta',sec),sh=$('.sv-shade',sec),cards=$$('.sv-card',sec),nx=$('.cl');
+(()=>{const pin=$('.sv-pin');if(!pin)return;const sec=$('.sv',pin),head=$('.sv-head',sec),cta=$('.sv-cta',sec),sh=$('.sv-shade',sec),cards=$$('.sv-card',sec),nx=$('.cl-pin');
 const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false;
 const cl=v=>Math.min(Math.max(v,0),1),ease=t=>t*t*(3-2*t);
 const size=()=>pin.style.setProperty('--svh',sec.offsetHeight+'px');
@@ -2425,6 +2449,40 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
 size();addEventListener('resize',()=>{size();upd()});document.fonts&&document.fonts.ready.then(size);setTimeout(()=>{size();upd()},1200);
 addEventListener('load',()=>{size();upd()});
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()})();
+// Clients: zoomed-in wall of every logo → camera pulls back → logos fly into the two rows → rows start scrolling
+(()=>{const pin=$('.cl-pin');if(!pin)return;const sec=$('.cl',pin),wall=$('.cl-wall',sec),top=$('.cl-top',sec),foot=$('.cl-foot',sec);
+const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const targets=$$('.cl-row .cl-track:not([aria-hidden]) .lg img',sec);
+// wall order: a fixed shuffle so logos cross paths on the way to their rows
+const order=targets.map((_,i)=>i);let seed=7;for(let i=order.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=Math.floor(seed/233280*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+const items=targets.map(t=>{const im=document.createElement('img');im.src=t.src;im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';if(t.closest('.lg').classList.contains('dark'))im.className='dark';wall.append(im);return im});
+let W=0,H=0,cw=0,ch=0,bw=0,bh=0,G=[],tk=false;
+const cl=v=>Math.min(Math.max(v,0),1),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const layout=()=>{W=wall.offsetWidth;H=wall.offsetHeight;const n=items.length;let cols=6;
+ for(cols=6;cols<20;cols++){const w=W/cols,h=w/2.3;if(Math.ceil(n/cols)*h<=H*.96)break}
+ cw=W/cols;ch=cw/2.3;const rows=Math.ceil(n/cols);bw=cw*.78;bh=ch*.66;
+ const oy=(H-rows*ch)/2;G=[];order.forEach((ti,k)=>{const r=Math.floor(k/cols),c=k%cols;const inRow=Math.min(cols,n-r*cols);const ox=(W-inRow*cw)/2;G[ti]=[ox+c*cw+cw/2,oy+r*ch+ch/2]});
+ items.forEach(im=>{im.style.width=bw+'px';im.style.height=bh+'px'})};
+const clear=()=>{sec.classList.remove('hold');top.style.opacity='';top.style.translate='';foot.style.opacity='';foot.style.translate=''};
+const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
+ if(wall.offsetWidth!==W||wall.offsetHeight!==H)layout();
+ const vh=innerHeight,r=pin.getBoundingClientRect(),span=pin.offsetHeight-vh,p=-r.top/span;
+ const done=p>=.97;sec.classList.toggle('hold',!done);
+ top.style.opacity=String(cl((p-.12)/.25));top.style.translate=`0 ${(1-cl((p-.12)/.25))*24}px`;
+ foot.style.opacity=String(cl((p-.88)/.09));foot.style.translate=`0 ${(1-cl((p-.88)/.09))*16}px`;
+ if(done)return;
+ const z=io(cl(p/.38)),S=lerp(2.6,1,z),cx=W/2,cy=H/2,wr=wall.getBoundingClientRect(),n=items.length;
+ const tr=targets.map(t=>t.getBoundingClientRect());const xs=tr.map(t=>t.left).slice().sort((a,b)=>a-b);
+ items.forEach((im,i)=>{const nw=im.naturalWidth||targets[i].naturalWidth,nh=im.naturalHeight||targets[i].naturalHeight;
+  const rr=nw&&nh?Math.min(bw/nw,bh/nh):1,w0=nw?nw*rr:bw,h0=nh?nh*rr:bh;
+  const g=G[i],gx=cx+S*(g[0]-cx),gy=cy+S*(g[1]-cy);
+  const rank=xs.indexOf(tr[i].left)/n,st=.44+rank*.3,e=io(cl((p-st)/.22));
+  const tx=tr[i].left-wr.left+tr[i].width/2,ty=tr[i].top-wr.top+tr[i].height/2,ts=tr[i].width&&w0?tr[i].width/w0:1;
+  const x=lerp(gx,tx,e),y=lerp(gy,ty,e),sc=lerp(S,ts,e),rot=Math.sin(Math.PI*e)*(i%2?9:-9);
+  im.style.transform=`translate(${x-bw/2}px,${y-bh/2}px) scale(${sc}) rotate(${rot}deg)`;
+  im.style.opacity=String(Math.min(1,cl((p+.35)/.3))*(e>.98&&(tx<-60||tx>W+60)?0:1))})};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',()=>{W=0;upd()});addEventListener('load',()=>{W=0;upd()});upd()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
 
