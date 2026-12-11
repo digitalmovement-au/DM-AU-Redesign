@@ -1816,6 +1816,7 @@ body{padding-bottom:0!important}
 
 /* Our Clients: align the headline and sector list with the header's left/right edges */
 @media (min-width:1000px){.cl4-top{max-width:none!important;padding-inline:clamp(28px,3.6vw,72px)!important;grid-template-columns:1fr minmax(420px,620px)!important;justify-content:space-between}}
+.cl.hold .cl4-cta{opacity:1!important;translate:none!important}
 </style>
 </head>
 <body>
@@ -2620,7 +2621,7 @@ const play=()=>{state=1;const s=sec.getBoundingClientRect();
 const check=()=>{if(state)return;const r=pin.getBoundingClientRect(),sr=sec.getBoundingClientRect(),vh=innerHeight;
  if(sr.bottom<0){finish();return}
  const desk=matchMedia('(min-width:1000px)').matches;const st=stage.getBoundingClientRect();
- if(st.top<vh*.62&&st.bottom>0)play()};
+ if(st.top<vh-60&&st.bottom>0)play()};
 addEventListener('scroll',check,{passive:true});addEventListener('load',check);check()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
