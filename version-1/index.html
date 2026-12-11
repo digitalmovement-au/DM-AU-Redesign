@@ -1672,13 +1672,20 @@ body{padding-bottom:0!important}
 @media (min-width:1000px) and (prefers-reduced-motion:no-preference){
   .cl-pin{height:calc(100vh + 90vh)}
   .cl-pin .cl{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,11vh,110px) 0 clamp(28px,5vh,50px)}
-  .cl-top{position:relative;z-index:3}
-  .cl-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center}
+  .cl-top{position:relative;z-index:3;margin-bottom:clamp(28px,4vh,44px)!important}
+  .cl-stage{position:relative;flex:none}
   .cl-stage .cl-rows{width:100%}
-  .cl-foot{margin-top:clamp(14px,2.5vh,30px)!important;position:relative;z-index:3}
+  .cl-foot{margin-top:clamp(28px,4vh,44px)!important;position:relative;z-index:3}
 }
 .cl-foot{transition:opacity .6s,translate .6s}
 .cl.hold .cl-foot{opacity:0;translate:0 14px}
+
+/* Clients CTA: brand gradient button */
+.cl-cta{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9)!important;color:#fff!important;box-shadow:0 16px 34px -12px rgba(230,53,155,.85)!important}
+.cl-cta .ar{background:#fff!important;color:#e6359b!important}
+.cl-cta:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(230,53,155,.95)!important}
+.cl-foot{margin-top:clamp(28px,4vh,44px)}
+.cl-top{margin-bottom:clamp(28px,4vh,44px)}
 </style>
 </head>
 <body>
@@ -2216,7 +2223,7 @@ body{padding-bottom:0!important}
       </div>
   </div>
   </div>
-  <div class="cl-in"><div class="cl-foot"><a class="cl-link" href="#hero-form">Become our next client <span aria-hidden="true">→</span></a></div></div>
+  <div class="cl-in"><div class="cl-foot"><a class="btn btn-coral cl-cta" href="#hero-form">Become our next client <span class="ar">↗</span></a></div></div>
 </section>
 </div>
 
