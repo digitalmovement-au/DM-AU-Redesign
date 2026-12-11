@@ -2022,6 +2022,15 @@ body{padding-bottom:0!important}
 .ws-card{height:clamp(470px,58vh,530px)!important}
 .ws-go{position:absolute!important;left:26px;bottom:24px;margin:0!important;z-index:3}
 .ws-lap{left:9%!important;right:-6%!important;bottom:84px!important}
+
+/* Showcase: light brand-tinted background; cards in brand colours (navy / pink gradient, like the sector cards) */
+.ws{background:radial-gradient(55% 60% at 0% 0%,rgba(241,60,100,.10),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(124,76,255,.10),transparent 70%),#fbf5fa!important;border-top:1px solid #f3e6ef}
+.ws-card{color:#fff!important;background:radial-gradient(120% 70% at 85% 100%,rgba(255,255,255,.10),transparent 60%),linear-gradient(160deg,#16214a,#0b1430)!important;box-shadow:0 30px 60px -40px rgba(11,20,48,.7)!important}
+.ws-track .ws-card:nth-child(even){background:radial-gradient(120% 70% at 85% 100%,rgba(255,255,255,.16),transparent 60%),linear-gradient(150deg,#f13c64,#e6359b 55%,#dc2ec9)!important;box-shadow:0 30px 60px -40px rgba(230,53,155,.8)!important}
+.ws-card .ws-meta{color:#f36fb1!important;opacity:1!important}
+.ws-track .ws-card:nth-child(even) .ws-meta{color:rgba(255,255,255,.85)!important}
+.ws-card .ws-go{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.28)!important;color:#fff}
+.ws-card:hover .ws-go{background:#fff!important;color:#0b1430!important}
 </style>
 </head>
 <body>
