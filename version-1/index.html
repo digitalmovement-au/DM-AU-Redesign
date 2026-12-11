@@ -1875,6 +1875,83 @@ body{padding-bottom:0!important}
 
 @media (min-width:1000px){.cl4-sub{max-width:880px!important}.cl4-l{max-width:1000px!important}}
 @media (min-width:1000px) and (max-height:820px){.cl{padding-top:72px!important;padding-bottom:26px!important}.cl4-brands{margin-top:16px!important;margin-bottom:4px!important}.cl4-sectors{margin-top:16px!important}.cl4-cta{margin-top:12px!important}}
+
+/* ===================== Website showcase ===================== */
+.hero-b ~ section.ws,.hero-b ~ section.cs,.hero-b ~ section.fq2s{display:block!important}
+.ws{position:relative;z-index:2;background:#fff;padding:clamp(80px,11vh,110px) 0 clamp(50px,7vh,80px)}
+.ws-head,.cs-head,.fq2-l{position:relative}
+.ws-head{text-align:center;max-width:820px;margin:0 auto clamp(28px,4vh,44px);padding:0 20px}
+.ws-title,.cs-title,.fq2-title{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,3.6vw,58px);line-height:.98;color:#0b1430;margin-top:12px}
+.ws-title span,.cs-title span,.fq2-title span{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ws-sub,.fq2-sub{color:#5d6886;font-size:clamp(15px,1.15vw,17px);line-height:1.6;margin-top:12px}
+.ws-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.2vw,20px);padding-inline:clamp(20px,3.6vw,72px)}
+.ws-card{position:relative;display:block;height:clamp(380px,56vh,520px);border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(120% 70% at 85% 100%,rgba(255,255,255,.12),transparent 60%),linear-gradient(160deg,var(--b1),var(--b2));box-shadow:0 30px 60px -40px rgba(11,20,48,.6);animation:wsIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.ws-light{color:#111}
+@keyframes wsIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.ws-meta{display:block;padding:26px 26px 0;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);opacity:.95}
+.ws-light .ws-meta{color:#111;opacity:.7}
+.ws-name{padding:10px 26px 0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,2.6vw,44px);line-height:.95}
+.ws-go{display:inline-flex;gap:8px;margin:14px 26px 0;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);transition:background .3s,color .3s}
+.ws-light .ws-go{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.18)}
+.ws-card:hover .ws-go{background:#fff;color:#0b1430}
+.ws-lap{position:absolute;left:10%;right:-16%;bottom:7%;transform:perspective(1100px) rotateY(-16deg) rotateX(6deg) rotateZ(-2deg);transform-origin:0 100%;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.ws-card:hover .ws-lap{transform:perspective(1100px) rotateY(-6deg) rotateX(2deg) rotateZ(0) translateY(-10px)}
+.ws-scr{display:block;aspect-ratio:16/10;border:9px solid #111;border-bottom-width:12px;border-radius:14px 14px 4px 4px;overflow:hidden;background:#111}
+.ws-scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:object-position 3s ease}
+.ws-base{display:block;height:12px;margin:0 -7%;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#d9dbe0,#9ea2ab);position:relative}
+.ws-base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:5px;border-radius:0 0 6px 6px;background:#8c9099}
+@media (max-width:999px){.ws-grid{grid-template-columns:1fr 1fr}.ws-card{height:420px}}
+@media (max-width:600px){.ws-grid{grid-template-columns:1fr}}
+
+/* ===================== Case studies ===================== */
+.cs{position:relative;z-index:2;background:radial-gradient(60% 50% at 0% 0%,rgba(230,53,155,.25),transparent 70%),radial-gradient(50% 50% at 100% 100%,rgba(124,76,255,.2),transparent 70%),#0b1430;color:#fff;padding:clamp(84px,11vh,110px) 0 clamp(54px,8vh,84px)}
+.cs-in{padding-inline:clamp(20px,3.6vw,72px)}
+.cs .cl-kicker{color:#f36fb1}
+.cs-title{color:#fff}
+.cs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,4vh,40px)}
+.cs-nav{display:flex;align-items:center;gap:14px}
+.cs-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:18px;cursor:pointer;transition:background .3s,border-color .3s}
+.cs-btn:hover{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9);border-color:transparent}
+.cs-count{font-size:14px;color:#b9c3dc;letter-spacing:.08em}.cs-count b{color:#fff}
+.cs-stage{display:grid}
+.cs-slide{grid-area:1/1;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,3vw,48px);align-items:center;opacity:0;visibility:hidden;transform:translateX(30px);transition:opacity .5s,transform .5s,visibility .5s}
+.cs-slide.on{opacity:1;visibility:visible;transform:none}
+.cs-media{aspect-ratio:16/10;border-radius:24px;border:2px dashed rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(241,60,100,.18),rgba(124,76,255,.14));display:grid;place-items:center}
+.cs-ph{font-size:14px;color:#b9c3dc;letter-spacing:.08em}
+.cs-tag{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#f36fb1}
+.cs-name{font-size:clamp(28px,2.6vw,40px);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.cs-svc{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.cs-svc li{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.cs-text{margin-top:18px;color:#c9d1e6;font-size:15.5px;line-height:1.7}.cs-text b{color:#fff}
+.cs-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.cs-stat{padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.cs-stat b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(28px,2.4vw,38px);line-height:1;background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-stat span{display:block;margin-top:6px;font-size:12.5px;color:#b9c3dc}
+@media (max-width:899px){.cs-slide{grid-template-columns:1fr}.cs-head{flex-direction:column;align-items:flex-start}}
+
+/* ===================== FAQ ===================== */
+.fq2s{position:relative;z-index:2;background:#fff;padding:clamp(84px,11vh,110px) 0 clamp(54px,8vh,84px)}
+.fq2-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,90px);padding-inline:clamp(20px,3.6vw,72px);align-items:start}
+.fq2-card{margin-top:28px;padding:24px;border-radius:24px;background:#faf7fb;border:1px solid #f1e6ef;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fq2-card b{font-size:18px;color:#0b1430}.fq2-card span{color:#5d6886;font-size:15px;margin-bottom:12px}
+.fq2-list{border-top:1px solid #eee8f1}
+.fq2{border-bottom:1px solid #eee8f1}
+.fq2 summary{list-style:none;display:flex;align-items:center;gap:18px;padding:clamp(16px,2.4vh,22px) 4px;cursor:pointer}
+.fq2 summary::-webkit-details-marker{display:none}
+.fq2-n{font-size:13px;font-weight:800;color:#c0267f;letter-spacing:.1em;flex:none}
+.fq2-q{flex:1;font-size:clamp(17px,1.4vw,21px);font-weight:700;color:#0b1430;line-height:1.3}
+.fq2-i{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid #f3c9de;flex:none;transition:background .3s,transform .4s}
+.fq2-i::before,.fq2-i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#e6359b;transition:transform .3s,background .3s}
+.fq2-i::after{transform:rotate(90deg)}
+.fq2[open] .fq2-i{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9);border-color:transparent;transform:rotate(180deg)}
+.fq2[open] .fq2-i::before,.fq2[open] .fq2-i::after{background:#fff}
+.fq2[open] .fq2-i::after{transform:rotate(0)}
+.fq2 summary:hover .fq2-q{color:#e6359b}
+.fq2-a{padding:0 56px 20px 50px;color:#5d6886;font-size:15.5px;line-height:1.7}
+.fq2-a a{color:#e6359b;font-weight:700}
+@media (max-width:899px){.fq2-in{grid-template-columns:1fr}.fq2-a{padding:0 4px 18px 4px}}
+.cs .cs-btn{background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)!important;box-shadow:none!important;padding:0!important}
+.cs .cs-btn:hover{background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9)!important;border-color:transparent!important}
 </style>
 </head>
 <body>
@@ -2256,54 +2333,6 @@ body{padding-bottom:0!important}
   </div>
 </section>
 
-<section class="success" id="results">
-  <div class="wrap grid">
-    <div class="rv">
-      <div class="cap">Success stories</div>
-      <h2>Are You Ready To Be Our <em class="it">Next Success Story?</em></h2>
-      <h3>Want To Start Growing Your Business Today?</h3>
-      <p>You need Australia’s best value marketing agency behind you!!</p>
-      <a href="#contact" class="btn btn-coral">Get a free proposal <span class="ar">↗</span></a>
-      <div class="proof"><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="stars">★★★★★</span><b>5.0</b> from 100 Google reviews</div>
-    </div>
-    <div class="ticket rv">
-      <div class="next"><span class="cap">Next success story</span><span class="cap">2026</span></div>
-      <img src="https://www.digitalmovement.com.au/wp-content/uploads/2025/10/business_proposel.png" alt="Digital Movement business proposal" loading="lazy">
-      <button class="slot" data-open-modal><span class="plus">+</span><span><b style="font-size:20px;display:block">Your business here</b><span style="opacity:.85">Get a free proposal</span></span></button>
-    </div>
-  </div>
-
-  <div class="wrap cs-wrap">
-    <div class="cs-bar"><span class="cap">Become our next success story</span><div class="cs-nav"><button aria-label="Previous case study" data-cs="-1">←</button><button aria-label="Next case study" data-cs="1">→</button></div></div>
-    <div class="cs-track" id="csTrack"><article class="cs cs-blue">
-        <div class="cs-top"><span class="cap">Case study</span><span class="ph-tag">Placeholder</span></div>
-        <h3>[Client name]</h3>
-        <div class="ph cs-shot">Website / campaign screenshot</div>
-        <div class="cs-res"><b>[Result]</b><span>[One-line summary of what changed for this client]</span></div>
-      </article><article class="cs cs-coral">
-        <div class="cs-top"><span class="cap">Case study</span><span class="ph-tag">Placeholder</span></div>
-        <h3>[Client name]</h3>
-        <div class="ph cs-shot">Website / campaign screenshot</div>
-        <div class="cs-res"><b>[Result]</b><span>[One-line summary of what changed for this client]</span></div>
-      </article><article class="cs cs-navy">
-        <div class="cs-top"><span class="cap">Case study</span><span class="ph-tag">Placeholder</span></div>
-        <h3>[Client name]</h3>
-        <div class="ph cs-shot">Website / campaign screenshot</div>
-        <div class="cs-res"><b>[Result]</b><span>[One-line summary of what changed for this client]</span></div>
-      </article><article class="cs cs-sky">
-        <div class="cs-top"><span class="cap">Case study</span><span class="ph-tag">Placeholder</span></div>
-        <h3>[Client name]</h3>
-        <div class="ph cs-shot">Website / campaign screenshot</div>
-        <div class="cs-res"><b>[Result]</b><span>[One-line summary of what changed for this client]</span></div>
-      </article><article class="cs cs-pale">
-        <div class="cs-top"><span class="cap">Case study</span><span class="ph-tag">Placeholder</span></div>
-        <h3>[Client name]</h3>
-        <div class="ph cs-shot">Website / campaign screenshot</div>
-        <div class="cs-res"><b>[Result]</b><span>[One-line summary of what changed for this client]</span></div>
-      </article></div>
-  </div>
-</section>
-
 <section class="testi">
   <div class="wrap">
     <div class="t-head rv"><span class="cap">Testimonials</span><span class="ph-tag">Placeholder</span><h2>What our <span class="it">clients say</span></h2></div>
@@ -2345,13 +2374,6 @@ body{padding-bottom:0!important}
       <h2>The people behind <span class="it">Digital Movement</span></h2>
       <div class="tm-row"><div class="tm"><div class="ph tm-photo">Team photo</div><b>[Name]</b><span>[Role]</span></div><div class="tm"><div class="ph tm-photo">Team photo</div><b>[Name]</b><span>[Role]</span></div><div class="tm"><div class="ph tm-photo">Team photo</div><b>[Name]</b><span>[Role]</span></div><div class="tm"><div class="ph tm-photo">Team photo</div><b>[Name]</b><span>[Role]</span></div></div>
     </div>
-  </div>
-</section>
-
-<section class="faq">
-  <div class="wrap faq-grid">
-    <div class="rv"><span class="cap">FAQ</span><span class="ph-tag">Placeholder</span><h2>Your questions, <span class="it">answered</span></h2><p>Still unsure? Call <a href="tel:1300988161">1300 988 161</a> or email <a href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a></p></div>
-    <div class="fq-list rv"><details class="fq"><summary>[FAQ: Pricing and what is included]</summary><p class="ph ph-line">[Answer to be supplied by Digital Movement]</p></details><details class="fq"><summary>[FAQ: Contracts and lock-in periods]</summary><p class="ph ph-line">[Answer to be supplied by Digital Movement]</p></details><details class="fq"><summary>[FAQ: How soon results show]</summary><p class="ph ph-line">[Answer to be supplied by Digital Movement]</p></details><details class="fq"><summary>[FAQ: Reporting and communication]</summary><p class="ph ph-line">[Answer to be supplied by Digital Movement]</p></details><details class="fq"><summary>[FAQ: Which service suits my business]</summary><p class="ph ph-line">[Answer to be supplied by Digital Movement]</p></details></div>
   </div>
 </section>
 
@@ -2417,6 +2439,100 @@ body{padding-bottom:0!important}
   </div>
 </section>
 </div>
+
+<section class="ws" id="showcase" aria-labelledby="ws-title">
+  <div class="ws-head">
+    <span class="cl-kicker">Website showcase</span>
+    <h2 id="ws-title" class="ws-title">Websites built to <span>win customers</span></h2>
+    <p class="ws-sub">A few recent client websites, designed and built by our team to turn visitors into enquiries.</p>
+  </div>
+  <div class="ws-grid">
+      <a class="ws-card" href="https://www.monarcbuildingco.com.au/" target="_blank" rel="noopener" style="--b1:#1c1914;--b2:#3a3226;--ac:#c8a76a;--i:0">
+        <span class="ws-meta">Home renovations · Melbourne</span>
+        <h3 class="ws-name">Monarc<br>Building Co</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/monarc.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://skip2utas.com.au/" target="_blank" rel="noopener" style="--b1:#0b1fa8;--b2:#071470;--ac:#ff9a1f;--i:1">
+        <span class="ws-meta">Skip bin hire · Southern Tasmania</span>
+        <h3 class="ws-name">Skip2u<br>Tasmania</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/skip2u.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card ws-light" href="https://alzcarpentrymelb.com.au/" target="_blank" rel="noopener" style="--b1:#f6b90f;--b2:#e3a600;--ac:#111111;--i:2">
+        <span class="ws-meta">Carpentry &amp; extensions · Melbourne</span>
+        <h3 class="ws-name">ALZ<br>Carpentry</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/alz.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://kurtspoolfencing.au/" target="_blank" rel="noopener" style="--b1:#1f7aa1;--b2:#135873;--ac:#ffffff;--i:3">
+        <span class="ws-meta">Glass pool fencing</span>
+        <h3 class="ws-name">Kurt’s Glass<br>Pool Fencing</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/kurts.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+  </div>
+</section>
+
+<section class="cs" id="results" aria-labelledby="cs-title">
+  <div class="cs-in">
+    <div class="cs-head">
+      <div><span class="cl-kicker">Case studies</span><h2 id="cs-title" class="cs-title">Real results for <span>real businesses</span></h2></div>
+      <div class="cs-nav"><button type="button" class="cs-btn" data-d="-1" aria-label="Previous case study">←</button><span class="cs-count"><b>01</b> / 03</span><button type="button" class="cs-btn" data-d="1" aria-label="Next case study">→</button></div>
+    </div>
+    <div class="cs-stage">
+      <article class="cs-slide on" data-i="0">
+        <div class="cs-media"><span class="cs-ph">[Project screenshot]</span></div>
+        <div class="cs-body">
+          <span class="cs-tag">[Industry] · [Location]</span>
+          <h3 class="cs-name">[Client name]</h3>
+          <ul class="cs-svc"><li>[Service]</li><li>[Service]</li><li>[Service]</li></ul>
+          <p class="cs-text"><b>The challenge.</b> [One or two sentences on where the client started.] <b>What we did.</b> [One or two sentences on the work delivered.]</p>
+          <div class="cs-stats"><div class="cs-stat"><b>[+00%]</b><span>[Result metric]</span></div><div class="cs-stat"><b>[00×]</b><span>[Result metric]</span></div><div class="cs-stat"><b>[00]</b><span>[Result metric]</span></div></div>
+        </div>
+      </article>
+      <article class="cs-slide" data-i="1">
+        <div class="cs-media"><span class="cs-ph">[Project screenshot]</span></div>
+        <div class="cs-body">
+          <span class="cs-tag">[Industry] · [Location]</span>
+          <h3 class="cs-name">[Client name]</h3>
+          <ul class="cs-svc"><li>[Service]</li><li>[Service]</li><li>[Service]</li></ul>
+          <p class="cs-text"><b>The challenge.</b> [One or two sentences on where the client started.] <b>What we did.</b> [One or two sentences on the work delivered.]</p>
+          <div class="cs-stats"><div class="cs-stat"><b>[+00%]</b><span>[Result metric]</span></div><div class="cs-stat"><b>[00×]</b><span>[Result metric]</span></div><div class="cs-stat"><b>[00]</b><span>[Result metric]</span></div></div>
+        </div>
+      </article>
+      <article class="cs-slide" data-i="2">
+        <div class="cs-media"><span class="cs-ph">[Project screenshot]</span></div>
+        <div class="cs-body">
+          <span class="cs-tag">[Industry] · [Location]</span>
+          <h3 class="cs-name">[Client name]</h3>
+          <ul class="cs-svc"><li>[Service]</li><li>[Service]</li><li>[Service]</li></ul>
+          <p class="cs-text"><b>The challenge.</b> [One or two sentences on where the client started.] <b>What we did.</b> [One or two sentences on the work delivered.]</p>
+          <div class="cs-stats"><div class="cs-stat"><b>[+00%]</b><span>[Result metric]</span></div><div class="cs-stat"><b>[00×]</b><span>[Result metric]</span></div><div class="cs-stat"><b>[00]</b><span>[Result metric]</span></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="fq2s" id="faq" aria-labelledby="fq-title">
+  <div class="fq2-in">
+    <div class="fq2-l">
+      <span class="cl-kicker">FAQ</span>
+      <h2 id="fq-title" class="fq2-title">Questions, <span>answered</span></h2>
+      <p class="fq2-sub">Everything you need to know before we start growing your business together.</p>
+      <div class="fq2-card"><b>Still have a question?</b><span>Talk to our team directly.</span><a class="btn btn-coral cl-cta" href="tel:1300988161">Call 1300 988 161 <span class="ar">↗</span></a></div>
+    </div>
+    <div class="fq2-list">
+      <details class="fq2" open><summary><span class="fq2-n">01</span><span class="fq2-q">What services does Digital Movement offer?</span><span class="fq2-i" aria-hidden="true"></span></summary><div class="fq2-a"><p>We look after the four channels that bring customers in: search engine optimisation (SEO), Google Ads, social media marketing, and website design and development. You can use one service or combine them into a single growth plan.</p></div></details>
+      <details class="fq2"><summary><span class="fq2-n">02</span><span class="fq2-q">How do I get started?</span><span class="fq2-i" aria-hidden="true"></span></summary><div class="fq2-a"><p>Request a free proposal using the form at the top of this page, call us on <a href="tel:1300988161">1300 988 161</a> or email <a href="mailto:office@digitalmovement.com.au">office@digitalmovement.com.au</a>. We’ll learn about your business and goals, then recommend the right mix of services.</p></div></details>
+      <details class="fq2"><summary><span class="fq2-n">03</span><span class="fq2-q">Do you work with businesses in my industry?</span><span class="fq2-i" aria-hidden="true"></span></summary><div class="fq2-a"><p>Very likely. Our clients include builders and tradies, electricians and energy businesses, medical and allied health clinics, home service providers, automotive and transport companies, and professional service firms.</p></div></details>
+      <details class="fq2"><summary><span class="fq2-n">04</span><span class="fq2-q">Can you build my website and run my marketing too?</span><span class="fq2-i" aria-hidden="true"></span></summary><div class="fq2-a"><p>Yes. Our team designs and builds websites, and can also manage your SEO, Google Ads and social media, so everything works together from one place.</p></div></details>
+      <details class="fq2"><summary><span class="fq2-n">05</span><span class="fq2-q">Where are you based?</span><span class="fq2-i" aria-hidden="true"></span></summary><div class="fq2-a"><p>Our head office is at Level 3, 480 Collins Street, Melbourne VIC 3000, and we also have teams in Auckland and London. We work with businesses right across Australia.</p></div></details>
+      <details class="fq2"><summary><span class="fq2-n">06</span><span class="fq2-q">Is the first consultation free?</span><span class="fq2-i" aria-hidden="true"></span></summary><div class="fq2-a"><p>Yes. Your proposal and first consultation are free and come with no obligation.</p></div></details>
+    </div>
+  </div>
+</section>
 
 <section class="branches" aria-label="Our branches">
   <div class="ft-in">
@@ -2682,6 +2798,12 @@ const check=()=>{if(state)return;const r=pin.getBoundingClientRect(),sr=sec.getB
  const desk=matchMedia('(min-width:1000px)').matches;const st=stage.getBoundingClientRect();
  if(st.top<vh-60&&st.bottom>0)play()};
 addEventListener('scroll',check,{passive:true});addEventListener('load',check);check()})();
+// Case studies: slider
+(()=>{const st=$('.cs-stage');if(!st)return;const sl=$$('.cs-slide',st),cnt=$('.cs-count b');let i=0;
+const go=d=>{sl[i].classList.remove('on');i=(i+d+sl.length)%sl.length;sl[i].classList.add('on');cnt.textContent=String(i+1).padStart(2,'0')};
+$$('.cs-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)))})();
+// FAQ: only one answer open at a time
+(()=>{const it=$$('.fq2');it.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)it.forEach(o=>{if(o!==d)o.open=false})}))})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
 
