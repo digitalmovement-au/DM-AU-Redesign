@@ -2905,11 +2905,11 @@ $$('.cs-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)))})();
 (()=>{const it=$$('.fq2');it.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)it.forEach(o=>{if(o!==d)o.open=false})}))})();
 // Industries: "hand of cards" — stacked in the middle, then fanned out as you scroll in (scroll-driven)
 (()=>{const f=$('.cl-fan');if(!f)return;const cards=$$('.fan-c',f);const mq=matchMedia('(min-width:1000px)');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const n=cards.length,mid=(n-1)/2,cl=v=>Math.min(Math.max(v,0),1),ease=t=>1-Math.pow(1-t,3);let off=[],tk=false;
+const n=cards.length,mid=(n-1)/2,cl=v=>Math.min(Math.max(v,0),1),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let off=[],tk=false;
 const measure=()=>{cards.forEach(c=>{c.style.setProperty('--fx','0px')});const fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2;off=cards.map(c=>{const r=c.getBoundingClientRect();return cx-(r.left+r.width/2)})};
 const fin=cards.map(c=>({r:parseFloat(c.style.getPropertyValue('--r')),y:parseFloat(c.style.getPropertyValue('--y'))}));
 const upd=()=>{tk=false;if(!mq.matches){cards.forEach(c=>['--fx','--fy','--fr'].forEach(v=>c.style.removeProperty(v)));return}
- const vh=innerHeight,t=f.getBoundingClientRect().top,p=ease(cl((vh*1.05-t)/(vh*.6)));
+ const vh=innerHeight,t=f.getBoundingClientRect().top,p=ease(cl((vh*.92-t)/(vh*.5)));
  cards.forEach((c,i)=>{const d=Math.abs(i-mid);const r=fin[i].r*(1+.875*(1-p))+4*(1-p);const y0=18+d*4;const lift=i===Math.floor(mid)||i===Math.ceil(mid)?-14*Math.sin(Math.PI*p):0;
   c.style.setProperty('--fx',(off[i]||0)*(1-p)+'px');c.style.setProperty('--fr',r+'deg');c.style.setProperty('--fy',(y0+(fin[i].y-y0)*p+lift)+'px')})};
 const all=()=>{measure();upd()};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',all);addEventListener('load',all);document.fonts&&document.fonts.ready.then(all);all()})();
