@@ -2468,10 +2468,10 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
  if(wall.offsetWidth!==W||wall.offsetHeight!==H)layout();
  const vh=innerHeight,r=pin.getBoundingClientRect(),span=pin.offsetHeight-vh,p=-r.top/span;
  const done=p>=.97;sec.classList.toggle('hold',!done);
- top.style.opacity=String(cl((p-.12)/.25));top.style.translate=`0 ${(1-cl((p-.12)/.25))*24}px`;
+ top.style.opacity=String(cl((p-.34)/.14));top.style.translate=`0 ${(1-cl((p-.34)/.14))*24}px`;
  foot.style.opacity=String(cl((p-.88)/.09));foot.style.translate=`0 ${(1-cl((p-.88)/.09))*16}px`;
  if(done)return;
- const z=io(cl(p/.38)),S=lerp(2.6,1,z),cx=W/2,cy=H/2,wr=wall.getBoundingClientRect(),n=items.length;
+ const z=io(cl(p/.34)),S=lerp(2.6,1,z),cx=W/2,cy=H/2,wr=wall.getBoundingClientRect(),n=items.length;
  const tr=targets.map(t=>t.getBoundingClientRect());const xs=tr.map(t=>t.left).slice().sort((a,b)=>a-b);
  items.forEach((im,i)=>{const nw=im.naturalWidth||targets[i].naturalWidth,nh=im.naturalHeight||targets[i].naturalHeight;
   const rr=nw&&nh?Math.min(bw/nw,bh/nh):1,w0=nw?nw*rr:bw,h0=nh?nh*rr:bh;
