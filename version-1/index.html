@@ -1522,81 +1522,15 @@ body{padding-bottom:0!important}
 
 .rv-card:hover,.rv-card.zoom,.rv-card:focus-within{transform:scale(1.14)!important}
 
-/* Reviews as a book: right page folds over the spine to close, opens on entrance */
-.book{position:relative;perspective:2400px}
-.leaf,.book-spine{display:none}
-@media (min-width:1000px){
-  .book .rv-rows:not(.rv-clone){clip-path:inset(-60px 50% -60px -10px)}
-  .leaf{display:block;position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(var(--a,0deg));z-index:4;pointer-events:none}
-  .leaf-front,.leaf-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .leaf-front{overflow:visible;clip-path:inset(-60px -10px -60px 0);pointer-events:auto}
-  .leaf-inner{position:absolute;top:0;bottom:0;left:-100%;width:200%}
-  .leaf-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,20,48,.35),rgba(11,20,48,0) 60%);opacity:var(--sh,0)}
-  .leaf-back{transform:rotateY(180deg);border-radius:0 28px 28px 0}
-  .cover{position:absolute;inset:6px 6px 6px 0;border-radius:28px 0 0 28px;background:linear-gradient(135deg,#1a0e2e 0%,#3a1458 55%,#8b2490 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;box-shadow:inset -14px 0 30px -12px rgba(0,0,0,.6),0 30px 60px -30px rgba(26,14,46,.6)}
-  .cover b{font-size:clamp(64px,7vw,110px);line-height:1;font-weight:800;letter-spacing:-.04em}
-  .cover-g{color:#fbbc05;font-size:28px;letter-spacing:6px}
-  .cover small{font-size:14px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#f0c6e0}
-  .cover em{font-style:normal;margin-top:18px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-  .book-spine{display:block;position:absolute;top:-20px;bottom:-20px;left:50%;width:2px;translate:-1px 0;background:linear-gradient(180deg,transparent,rgba(11,20,48,.18),transparent);opacity:var(--sp,0);z-index:5;pointer-events:none}
-}
-
-.leaf-shade{display:none!important}
-
 .gr-shade{display:none!important}
 
-.book.flat .leaf,.book.flat .book-spine{display:none!important}
-.book.flat .rv-rows:not(.rv-clone){clip-path:none!important}
-
-/* Book v2: no pinning, heading static, book opens once */
-
-.book{transform-origin:50% 40%;transition:none}
-.book.closed .rv-rows:not(.rv-clone) .rv-card{pointer-events:none}
-@media (min-width:1000px){.book.closed .leaf-back .cover{box-shadow:inset -14px 0 30px -12px rgba(0,0,0,.6),0 40px 80px -30px rgba(26,14,46,.7)}}
-
-/* Pin the reviews while the book opens */
+/* Pin the reviews so Our Branches can slide over */
 .gr-pin{position:relative;z-index:2}
-@media (min-width:1000px){
-  .gr-pin{height:calc(var(--gh,1100px) + 60vh)}
-  .gr-pin .greviews{position:sticky!important;top:0}
-}
+@media (min-width:1000px){.gr-pin .greviews{position:sticky!important;top:0}}
 
-.book{transform-origin:50% 0!important}
-
-/* Bestseller-style book cover */
+/* Pin: scroll through the reviews, then hold while Our Branches slides over */
 @media (min-width:1000px){
-  .cover{inset:8px 8px 8px 0!important;border-radius:10px 4px 4px 10px!important;padding:0!important;display:block!important;overflow:hidden;
-    background:radial-gradient(120% 70% at 30% 0%,rgba(230,53,155,.35),transparent 60%),radial-gradient(90% 60% at 80% 100%,rgba(124,76,255,.28),transparent 60%),linear-gradient(160deg,#1a0e2e 0%,#2a1046 55%,#12081f 100%)!important;
-    box-shadow:inset -26px 0 40px -20px rgba(0,0,0,.75),inset 6px 0 0 rgba(255,255,255,.04),0 50px 90px -30px rgba(26,14,46,.75),-14px 0 0 -6px #efe7d8,-20px 0 0 -10px #e3d8c4!important}
-  .cv-edge{position:absolute;top:0;bottom:0;right:0;width:46px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.45) 60%,rgba(255,255,255,.08) 62%,rgba(0,0,0,.35));pointer-events:none}
-  .cv-frame{position:absolute;inset:44px 80px 44px 44px;border:2px solid rgba(232,196,120,.55);border-radius:4px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:70px 46px 56px;color:#fff}
-  .cv-frame::before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,196,120,.25)}
-  .cv-seal{position:absolute;top:-34px;right:-34px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe39a,#e8b04a 55%,#b8812a);color:#2a1046;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6),inset 0 0 0 6px rgba(255,255,255,.35);rotate:12deg}
-  .cv-seal b{font-size:46px;line-height:1;font-weight:800}
-  .cv-seal span{font-size:16px;letter-spacing:2px}
-  .cv-seal small{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;line-height:1.2;margin-top:4px}
-  .cv-kicker{font-size:18px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#e8c478}
-  .cv-title{margin-top:44px;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:150px;line-height:.86;letter-spacing:-.02em;color:#fff}
-  .cv-title i{display:block;background:linear-gradient(90deg,#ffd27a,#f6a6c9 50%,#e8c478);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .cv-sub{margin-top:30px;font-size:24px;line-height:1.4;color:#e7dcf3;max-width:480px}
-  .cv-rule{width:90px;height:2px;background:#e8c478;margin:38px 0 30px}
-  .cv-blurb{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:30px;line-height:1.25;color:#fff;max-width:480px}
-  .cv-blurb cite{display:block;margin-top:12px;font-family:"Plus Jakarta Sans",sans-serif;font-style:normal;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#cdb9e3}
-  .cv-author{margin-top:auto;font-size:26px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#fff}
-}
-
-@media (min-width:1000px){
-  .cv-title{font-size:136px!important;margin-top:36px!important}
-  .cv-sub{margin-top:24px!important}
-  .cv-rule{margin:28px 0 22px!important}
-  .cv-frame{padding-bottom:44px!important}
-  .cv-author{padding-top:26px}
-  .book .rv-rows:not(.rv-clone){opacity:var(--po,1)}
-}
-
-/* Pin covers: open phase, scroll through, then hold while Our Branches slides over */
-@media (min-width:1000px){
-  .gr-pin{height:calc(var(--gh,1100px) + 60vh + 100vh)!important}
+  .gr-pin{height:calc(var(--gh,1100px) + 100vh)!important}
   .branches{margin-top:-100vh;position:relative;z-index:3}
   .gr-shade{display:block!important}
 }
@@ -1623,66 +1557,6 @@ body{padding-bottom:0!important}
   .br-grid .br-city{font-size:clamp(34px,3vw,46px)!important}
 }
 
-/* ===== 3D flip book (desktop) ===== */
-.fb-wrap{display:none}
-@media (min-width:1000px){
-  .gr-pin{height:calc(100vh + 260vh + 100vh)!important}
-  .gr-pin .greviews{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(70px,10vh,100px) 0 clamp(20px,3vh,32px)!important;overflow:hidden}
-  .greviews .book{display:none!important}
-  .greviews .gr-head{margin-bottom:clamp(14px,2.6vh,28px)!important}
-  .greviews .gr-cta{margin-top:clamp(14px,2.6vh,26px)!important}
-  .fb-wrap{display:flex;justify-content:center;perspective:2200px;perspective-origin:50% 30%}
-  .fb{--W:min(1000px,78vw);--H:min(54vh,520px);position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transform-origin:50% 50%}
-  .fb-L,.fb-R{position:absolute;inset:0;transform-style:preserve-3d}
-  .fb-base{position:absolute;top:0;bottom:0;width:50%;background:#fffdf8;border:1px solid #ece4d6}
-  .fb-base-l{left:0;border-radius:10px 2px 2px 10px;box-shadow:-2px 2px 0 #f3ecdf,-4px 4px 0 #ebe2d2,-6px 6px 0 #e2d8c6,-8px 8px 0 #d9cdb9,0 40px 60px -30px rgba(26,14,46,.4);opacity:var(--lo,0)}
-  .fb-base-r{left:50%;border-radius:2px 10px 10px 2px;box-shadow:2px 2px 0 #f3ecdf,4px 4px 0 #ebe2d2,6px 6px 0 #e2d8c6,8px 8px 0 #d9cdb9,10px 10px 0 #cfc2ad,0 40px 60px -30px rgba(26,14,46,.45)}
-  .leaf3{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(var(--a,0deg))}
-  .leaf3 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .leaf3 .back{transform:rotateY(180deg)}
-  .leaf3 .face>.pg{position:absolute;inset:0}
-  .leaf3.is-cover .front .cover{position:absolute;inset:0!important;border-radius:2px 12px 12px 2px!important;box-shadow:inset 22px 0 30px -18px rgba(0,0,0,.7),inset -2px 0 0 rgba(255,255,255,.05)!important}
-  .leaf3.is-cover .cv-edge{left:0;right:auto;background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.45) 60%,rgba(255,255,255,.08) 62%,rgba(0,0,0,.35))}
-  .leaf3.is-cover .cv-frame{inset:28px 28px 28px 54px;padding:44px 30px 30px}
-  .leaf3.is-cover .cv-seal{width:104px;height:104px;top:-26px;right:-26px}
-  .leaf3.is-cover .cv-seal b{font-size:32px}.leaf3.is-cover .cv-seal span{font-size:12px}.leaf3.is-cover .cv-seal small{font-size:9px}
-  .leaf3.is-cover .cv-kicker{font-size:12px}
-  .leaf3.is-cover .cv-title{font-size:clamp(64px,6vw,96px)!important;margin-top:22px!important}
-  .leaf3.is-cover .cv-sub{font-size:15px;margin-top:14px!important}
-  .leaf3.is-cover .cv-rule{margin:16px 0 12px!important;width:60px}
-  .leaf3.is-cover .cv-blurb{font-size:19px}.leaf3.is-cover .cv-blurb cite{font-size:10px}
-  .leaf3.is-cover .cv-author{font-size:15px;padding-top:12px}
-  /* pages */
-  .pg{background:#fffdf8;color:#1f2740;overflow:hidden}
-  .pg-r{border-radius:2px 10px 10px 2px;background:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
-  .pg-l{border-radius:10px 2px 2px 10px;background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
-  .pg-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(24px,4vh,40px) clamp(28px,3vw,48px)}
-  .pg-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(10px,2vh,18px)}
-  .pg-stars{color:#fbbc05;font-size:20px;letter-spacing:3px}
-  .pg-top .g-ic{width:22px;height:22px}
-  .pg-q{margin:0;flex:1;font-family:"Instrument Serif",Georgia,serif;font-size:clamp(19px,1.6vw,24px);line-height:1.38;color:#1a0e2e;overflow:hidden}
-  .pg-by{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid #efe6d6}
-  .pg-by .rv-av{width:42px;height:42px;font-size:16px;position:relative;overflow:hidden;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:0 0 auto}
-  .pg-by .rv-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .pg-by b{display:block;color:#0b1430;font-size:15px}
-  .pg-by small{color:#8a8296;font-size:12.5px}
-  .pg-num{position:absolute;bottom:12px;font-size:12px;color:#b3a99a;font-family:Georgia,serif}
-  .pg-r .pg-num{right:22px}.pg-l .pg-num{left:22px}
-  .pg-intro{align-items:center;justify-content:center;text-align:center;gap:14px}
-  .pg-intro small{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#c0267f}
-  .pg-intro h4{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(48px,4.4vw,68px);line-height:.95;color:#1a0e2e}
-  .pg-intro h4 i{background:linear-gradient(90deg,#f13c64,#dc2ec9);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .pg-intro p{max-width:320px;color:#5b5368;font-size:16px;line-height:1.55}
-  .pg-orn{color:#e8b04a;font-size:20px}
-  .pg-intro .pg-src{font-size:12.5px;color:#8a8296}
-}
-@media (min-width:1000px) and (prefers-reduced-motion:reduce){.fb-wrap{display:none}.greviews .book{display:block!important}.gr-pin{height:auto!important}}
-
-@media (min-width:1000px){
-  .fb-base{transform:translateZ(-2px)}
-  .pg-q{font-size:clamp(16px,1.22vw,19px)!important;line-height:1.45!important;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical}
-}
-
 /* Globe auto-rotates: no pinning */
 @media (min-width:1000px){
   .branches{height:auto!important}
@@ -1690,40 +1564,6 @@ body{padding-bottom:0!important}
   .branches .ft-br{padding:clamp(110px,17vh,190px) 0!important}
 }
 
-/* Book → rows transition: book sits over the rows area, then gives way to the scrolling rows */
-@media (min-width:1000px){
-  .gr-pin .greviews{height:auto!important;display:block!important;overflow:visible!important;padding:clamp(70px,10vh,100px) 0 clamp(60px,9vh,100px)!important}
-  .gr-pin{height:calc(var(--gh,1200px) + 150vh + 100vh)!important}
-  .gr-stage{position:relative}
-  .greviews .book{display:block!important}
-  .gr-stage .fb-wrap{position:absolute;left:0;right:0;top:0;z-index:6;pointer-events:none}
-  .gr-stage .book{opacity:var(--ro,0)}
-  .gr-stage .book.hide-rows{pointer-events:none}
-}
-
-/* Book v4: no heading at first; the book's first page is the section title, then straight into the rows */
-@media (min-width:1000px){
-  .gr-stage{position:static!important}
-  .gr-pin .greviews .fb-wrap{position:absolute;top:calc((100vh - min(54vh,520px)) / 2);left:0;right:0}
-  .pg-intro h4{font-size:clamp(40px,3.6vw,56px)!important;line-height:1.02!important;max-width:380px}
-  .pg-intro .gr-sum{display:inline-flex;margin-top:6px;transform:scale(.9)}
-}
-
-/* Book opens to a single title spread */
-@media (min-width:1000px){
-  .leaf3:not(.is-cover){display:none}
-  .fb-base-r>.pg{display:none}
-  .fb-base-r{background:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
-  .fb-base-l{background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
-  .leaf3.is-cover .back .pg{background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0) 9%),#fffdf8}
-  .fb-title{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:0 8%;transform:translateZ(12px);opacity:var(--to,0);pointer-events:none}
-  .fb-title small{font-size:13px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#c0267f}
-  .fb-title h4{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,5.4vw,84px);line-height:1;color:#1a0e2e;letter-spacing:-.01em}
-  .fb-title h4 i{background:linear-gradient(90deg,#f13c64,#dc2ec9);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-  .fb-title p{color:#5b5368;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
-  .fb-title .gr-sum{display:inline-flex;margin-top:6px}
-  .fb::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;translate:-1px 0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.12),rgba(0,0,0,.04));opacity:var(--lo,0);transform:translateZ(11px)}
-}
 </style>
 </head>
 <body>
@@ -1842,71 +1682,7 @@ body{padding-bottom:0!important}
     </div>
   </div>
   <div class="gr-stage">
-  <div class="fb-wrap" aria-hidden="true">
-    <div class="fb">
-      <div class="fb-title">
-            <small>Google Reviews</small>
-            <h4>Don’t Just Take Our Word For <i>It</i></h4>
-            <p>Hear it straight from the business owners we’ve helped grow.</p>
-            <div class="gr-sum"><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>5.0</b><span class="gr-stars" aria-hidden="true">★★★★★</span><span class="gr-based">Based on 100 Google reviews</span></div>
-          </div>
-      <div class="fb-L">
-        <div class="fb-base fb-base-l"></div>
-        <div class="leaf3 is-cover" style="--i:0"><div class="face front"><div class="cover">
-        <span class="cv-edge" aria-hidden="true"></span>
-        <div class="cv-frame">
-          <div class="cv-seal"><b>5.0</b><span>★★★★★</span><small>Google<br>Rating</small></div>
-          <p class="cv-kicker">From 100 Google reviews</p>
-          <h3 class="cv-title">Real<br><i>Results</i></h3>
-          <p class="cv-sub">True stories from the businesses we’ve helped grow</p>
-          <span class="cv-rule"></span>
-          <blockquote class="cv-blurb">“These guys are top class professionals.”<cite>— James, Google review</cite></blockquote>
-          <p class="cv-author">Digital Movement</p>
-        </div>
-      </div></div><div class="face back"><div class="pg pg-l"><div class="pg-in"></div></div></div></div><div class="leaf3" style="--i:1"><div class="face front"><div class="pg pg-r"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“Digital Movement have been amazing to work with. Dean and the team built me a great website and set up SEO and Google Ads and I started getting real leads not long after. The team is easy to talk to, quick to respond and they explain everything in plain English. I finally feel confident that my marketing is being looked after. Definitely recommend their services!”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJXpkecon07iPpNq0Eh2ZAmt2fXHoglcCCvianK6GBljUXSmA=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Beth Sorensen</b><small>Google review</small></span></div>
-            <span class="pg-num">1</span></div></div></div><div class="face back"><div class="pg pg-l"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“Marty and the team have been absolutely awesome! They set up my website and are currently working on my Google Ads and SEO. They’re always quick to respond to any questions or concerns I have, and nothing ever feels like too much trouble. I’m really excited to see how my business grows over the next six months with their help!”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#4285f4,#7c4cff)">R<img src="https://lh3.googleusercontent.com/a/ACg8ocIbQ4TRn1LlJC3S-E0D08iwMaZYK8UM2rsTkL4RhsjA-ioHXg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Ricky Sharpe</b><small>Google review</small></span></div>
-            <span class="pg-num">2</span></div></div></div></div><div class="leaf3" style="--i:2"><div class="face front"><div class="pg pg-r"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“These guys are top class professionals. They built me a website from scratch, and put together a FB and Google ads strategy that pushed our sales to the next level. Clear in their communication, and produced results over and above what I was hoping for. Highly recommended.”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#ff8a3d,#f13c64)">J<img src="https://lh3.googleusercontent.com/a/ACg8ocJEGEg6BoWXAFXjujxCqMxY2ODgw3nMRvM-JUJYKvyW0DwO=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>James</b><small>Google review</small></span></div>
-            <span class="pg-num">3</span></div></div></div><div class="face back"><div class="pg pg-l"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“A big thanks to Dean at Digital movement, he has done such a great job for us in a short time frame, at a reasonable price. I highly recommend his SEO services”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#0b9e6f,#1d79f0)">E<img src="https://lh3.googleusercontent.com/a/ACg8ocJEIumCdbFwFBfOest-_2VCdxE4ZIV5JvNeMXNQfOQG69a7Kg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Exclusive Refurb Solutions</b><small>Google review</small></span></div>
-            <span class="pg-num">4</span></div></div></div></div><div class="leaf3" style="--i:3"><div class="face front"><div class="pg pg-r"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“Martey and the team were so amazing and professional in helping me grow my business. I highly recommend them. There prices are really reasonable too , especially if your a new business starting out. Thank you team.”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)">M<img src="https://lh3.googleusercontent.com/a-/ALV-UjXSbEMN1ZDt-vt0c_rZVJrdxS_xX-271r85mPPF17JgytGg2-NKKw=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Maree Misbrener</b><small>Google review</small></span></div>
-            <span class="pg-num">5</span></div></div></div><div class="face back"><div class="pg pg-l"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“Team was great, website was fantastic and did everything they said they would do like running the google marketing for perfectly Thanks!”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#4285f4,#7c4cff)">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJfqs2GzFAN4pE-Wu3OlqO2RV46vhQO2nI6JvxAVWnRNvkDzQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>ben petersen</b><small>Google review</small></span></div>
-            <span class="pg-num">6</span></div></div></div></div><div class="leaf3" style="--i:4"><div class="face front"><div class="pg pg-r"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“I recently worked with Digital Movement on a website redesign project, and I was blown away by their attention to detail and expertise in web design and development. They took the time to understand my business needs and created a site that is not only visually stunning but also optimized for SEO. Highly recommend!”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#ff8a3d,#f13c64)">D<img src="https://lh3.googleusercontent.com/a/ACg8ocLH7kGdYZ5qNT8qRyNi31SKmHb2y3hNOmKahdYkR4iKEqiXBg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Donna Edwards</b><small>Google review</small></span></div>
-            <span class="pg-num">7</span></div></div></div><div class="face back"><div class="pg pg-l"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“The DM team made the complicated process of building a website and SEO so simple for us. We had a tight timeline &amp; they did an incredible job to work with us &amp; get it done. We love our website and are so happy to continue our relationship with them as our business grows.”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#0b9e6f,#1d79f0)">V<img src="https://lh3.googleusercontent.com/a-/ALV-UjW6vdiuif5MOwrEgdHgcp7N-Ug03JlM3YIkCl0UlBUX8j8vcwQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Victoria Wall</b><small>Google review</small></span></div>
-            <span class="pg-num">8</span></div></div></div></div>
-      </div>
-      <div class="fb-R">
-        <div class="fb-base fb-base-r"><div class="pg pg-r"><div class="pg-in">
-            <div class="pg-top"><span class="pg-stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></div>
-            <blockquote class="pg-q">“Digital Movement built my new website designed with SEO intent. I found the team to be highly supportive to adopt my suggestions, I was pleased to find the invisaged look of the overall image I was seeking was captured from the very first draft. After launching I found the support for the back end how to&#x27;s was detailed and easy to follow. -A trust worthy business!”</blockquote>
-            <div class="pg-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)">B<img src="https://lh3.googleusercontent.com/a/ACg8ocLi2-WN_bZvFFAdT3HIUzSV6bjhc7nz6d8IdoOCVwnjFP__CQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span><b>Brent Thomas</b><small>Google review</small></span></div>
-            <span class="pg-num">9</span></div></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="book flat">
+  <div class="rv-wrap">
     <div class="rv-rows" aria-label="Google reviews">
     <div class="rv-row">
       <div class="rv-track">
@@ -2029,145 +1805,6 @@ body{padding-bottom:0!important}
       </div>
     </div>
   </div>
-    <div class="leaf" aria-hidden="true">
-      <div class="leaf-front"><div class="leaf-inner">
-    <div class="rv-rows rv-clone" aria-hidden="true">
-    <div class="rv-row">
-      <div class="rv-track">
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Digital Movement have been amazing to work with. Dean and the team built me a great website and set up SEO and Google Ads and I started getting real leads not long after. The team is easy to talk to, quick to respond and they explain everything in plain English. I finally feel confident that my marketing is being looked after. Definitely recommend their services!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)" aria-hidden="true">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJXpkecon07iPpNq0Eh2ZAmt2fXHoglcCCvianK6GBljUXSmA=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Beth Sorensen</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>These guys are top class professionals. They built me a website from scratch, and put together a FB and Google ads strategy that pushed our sales to the next level. Clear in their communication, and produced results over and above what I was hoping for. Highly recommended.</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#ff8a3d,#f13c64)" aria-hidden="true">J<img src="https://lh3.googleusercontent.com/a/ACg8ocJEGEg6BoWXAFXjujxCqMxY2ODgw3nMRvM-JUJYKvyW0DwO=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>James</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Martey and the team were so amazing and professional in helping me grow my business. I highly recommend them. There prices are really reasonable too , especially if your a new business starting out. Thank you team.</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)" aria-hidden="true">M<img src="https://lh3.googleusercontent.com/a-/ALV-UjXSbEMN1ZDt-vt0c_rZVJrdxS_xX-271r85mPPF17JgytGg2-NKKw=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Maree Misbrener</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>I recently worked with Digital Movement on a website redesign project, and I was blown away by their attention to detail and expertise in web design and development. They took the time to understand my business needs and created a site that is not only visually stunning but also optimized for SEO. Highly recommend!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#ff8a3d,#f13c64)" aria-hidden="true">D<img src="https://lh3.googleusercontent.com/a/ACg8ocLH7kGdYZ5qNT8qRyNi31SKmHb2y3hNOmKahdYkR4iKEqiXBg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Donna Edwards</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Digital Movement built my new website designed with SEO intent. I found the team to be highly supportive to adopt my suggestions, I was pleased to find the invisaged look of the overall image I was seeking was captured from the very first draft. After launching I found the support for the back end how to&#x27;s was detailed and easy to follow. -A trust worthy business!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)" aria-hidden="true">B<img src="https://lh3.googleusercontent.com/a/ACg8ocLi2-WN_bZvFFAdT3HIUzSV6bjhc7nz6d8IdoOCVwnjFP__CQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Brent Thomas</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-      </div>
-      <div class="rv-track" aria-hidden="true">
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Digital Movement have been amazing to work with. Dean and the team built me a great website and set up SEO and Google Ads and I started getting real leads not long after. The team is easy to talk to, quick to respond and they explain everything in plain English. I finally feel confident that my marketing is being looked after. Definitely recommend their services!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)" aria-hidden="true">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJXpkecon07iPpNq0Eh2ZAmt2fXHoglcCCvianK6GBljUXSmA=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Beth Sorensen</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>These guys are top class professionals. They built me a website from scratch, and put together a FB and Google ads strategy that pushed our sales to the next level. Clear in their communication, and produced results over and above what I was hoping for. Highly recommended.</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#ff8a3d,#f13c64)" aria-hidden="true">J<img src="https://lh3.googleusercontent.com/a/ACg8ocJEGEg6BoWXAFXjujxCqMxY2ODgw3nMRvM-JUJYKvyW0DwO=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>James</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Martey and the team were so amazing and professional in helping me grow my business. I highly recommend them. There prices are really reasonable too , especially if your a new business starting out. Thank you team.</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)" aria-hidden="true">M<img src="https://lh3.googleusercontent.com/a-/ALV-UjXSbEMN1ZDt-vt0c_rZVJrdxS_xX-271r85mPPF17JgytGg2-NKKw=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Maree Misbrener</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>I recently worked with Digital Movement on a website redesign project, and I was blown away by their attention to detail and expertise in web design and development. They took the time to understand my business needs and created a site that is not only visually stunning but also optimized for SEO. Highly recommend!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#ff8a3d,#f13c64)" aria-hidden="true">D<img src="https://lh3.googleusercontent.com/a/ACg8ocLH7kGdYZ5qNT8qRyNi31SKmHb2y3hNOmKahdYkR4iKEqiXBg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Donna Edwards</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Digital Movement built my new website designed with SEO intent. I found the team to be highly supportive to adopt my suggestions, I was pleased to find the invisaged look of the overall image I was seeking was captured from the very first draft. After launching I found the support for the back end how to&#x27;s was detailed and easy to follow. -A trust worthy business!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#f13c64,#dc2ec9)" aria-hidden="true">B<img src="https://lh3.googleusercontent.com/a/ACg8ocLi2-WN_bZvFFAdT3HIUzSV6bjhc7nz6d8IdoOCVwnjFP__CQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Brent Thomas</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-      </div>
-    </div>
-    <div class="rv-row rv-rev">
-      <div class="rv-track">
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Marty and the team have been absolutely awesome! They set up my website and are currently working on my Google Ads and SEO. They’re always quick to respond to any questions or concerns I have, and nothing ever feels like too much trouble. I’m really excited to see how my business grows over the next six months with their help!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#4285f4,#7c4cff)" aria-hidden="true">R<img src="https://lh3.googleusercontent.com/a/ACg8ocIbQ4TRn1LlJC3S-E0D08iwMaZYK8UM2rsTkL4RhsjA-ioHXg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Ricky Sharpe</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>A big thanks to Dean at Digital movement, he has done such a great job for us in a short time frame, at a reasonable price. I highly recommend his SEO services</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#0b9e6f,#1d79f0)" aria-hidden="true">E<img src="https://lh3.googleusercontent.com/a/ACg8ocJEIumCdbFwFBfOest-_2VCdxE4ZIV5JvNeMXNQfOQG69a7Kg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Exclusive Refurb Solutions</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Team was great, website was fantastic and did everything they said they would do like running the google marketing for perfectly Thanks!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#4285f4,#7c4cff)" aria-hidden="true">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJfqs2GzFAN4pE-Wu3OlqO2RV46vhQO2nI6JvxAVWnRNvkDzQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>ben petersen</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>The DM team made the complicated process of building a website and SEO so simple for us. We had a tight timeline &amp; they did an incredible job to work with us &amp; get it done. We love our website and are so happy to continue our relationship with them as our business grows.</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#0b9e6f,#1d79f0)" aria-hidden="true">V<img src="https://lh3.googleusercontent.com/a-/ALV-UjW6vdiuif5MOwrEgdHgcp7N-Ug03JlM3YIkCl0UlBUX8j8vcwQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Victoria Wall</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-      </div>
-      <div class="rv-track" aria-hidden="true">
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Marty and the team have been absolutely awesome! They set up my website and are currently working on my Google Ads and SEO. They’re always quick to respond to any questions or concerns I have, and nothing ever feels like too much trouble. I’m really excited to see how my business grows over the next six months with their help!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#4285f4,#7c4cff)" aria-hidden="true">R<img src="https://lh3.googleusercontent.com/a/ACg8ocIbQ4TRn1LlJC3S-E0D08iwMaZYK8UM2rsTkL4RhsjA-ioHXg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Ricky Sharpe</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>A big thanks to Dean at Digital movement, he has done such a great job for us in a short time frame, at a reasonable price. I highly recommend his SEO services</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#0b9e6f,#1d79f0)" aria-hidden="true">E<img src="https://lh3.googleusercontent.com/a/ACg8ocJEIumCdbFwFBfOest-_2VCdxE4ZIV5JvNeMXNQfOQG69a7Kg=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Exclusive Refurb Solutions</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>Team was great, website was fantastic and did everything they said they would do like running the google marketing for perfectly Thanks!</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#4285f4,#7c4cff)" aria-hidden="true">B<img src="https://lh3.googleusercontent.com/a/ACg8ocJfqs2GzFAN4pE-Wu3OlqO2RV46vhQO2nI6JvxAVWnRNvkDzQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>ben petersen</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-          <figure class="rv-card">
-            <span class="rv-q" aria-hidden="true">“</span>
-            <div class="rv-stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote><p>The DM team made the complicated process of building a website and SEO so simple for us. We had a tight timeline &amp; they did an incredible job to work with us &amp; get it done. We love our website and are so happy to continue our relationship with them as our business grows.</p></blockquote>
-            <figcaption class="rv-by"><span class="rv-av" style="background:linear-gradient(135deg,#0b9e6f,#1d79f0)" aria-hidden="true">V<img src="https://lh3.googleusercontent.com/a-/ALV-UjW6vdiuif5MOwrEgdHgcp7N-Ug03JlM3YIkCl0UlBUX8j8vcwQ=s120-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rv-who"><b>Victoria Wall</b><small><svg class="g-ic" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</small></span></figcaption>
-          </figure>
-      </div>
-    </div>
-  </div>
-      </div><span class="leaf-shade"></span></div>
-      <div class="leaf-back"><div class="cover">
-        <span class="cv-edge" aria-hidden="true"></span>
-        <div class="cv-frame">
-          <div class="cv-seal"><b>5.0</b><span>★★★★★</span><small>Google<br>Rating</small></div>
-          <p class="cv-kicker">From 100 Google reviews</p>
-          <h3 class="cv-title">Real<br><i>Results</i></h3>
-          <p class="cv-sub">True stories from the businesses we’ve helped grow</p>
-          <span class="cv-rule"></span>
-          <blockquote class="cv-blurb">“These guys are top class professionals.”<cite>— James, Google review</cite></blockquote>
-          <p class="cv-author">Digital Movement</p>
-        </div>
-      </div></div>
-    </div>
-    <span class="book-spine" aria-hidden="true"></span>
   </div>
   </div>
   <div class="gr-cta"><a class="btn btn-coral" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+Level+3+480+Collins+Street+Melbourne" target="_blank" rel="noopener">See all reviews <span class="ar ar-plain">→</span></a></div>
@@ -2621,26 +2258,19 @@ $$('[data-top]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:0,behav
 $$('.rv-card').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('.rv-more'))return;const on=!c.classList.contains('zoom');$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)}));
 document.addEventListener('click',e=>{if(!e.target.closest('.rv-card'))$$('.rv-card.zoom').forEach(x=>x.classList.remove('zoom'))});
 
-// Reviews: 3D flip book → pages turn one review at a time → book gives way to the two scrolling rows → rows split as Our Branches slides over
-(()=>{const sec=$('.greviews');if(!sec)return;const pin=sec.parentElement;const fb=$('.fb',sec),fw=$('.fb-wrap',sec),old=$('.book',sec);old.classList.add('flat');old.style.setProperty('--po',1);
+// Reviews: rows split apart and heading lifts as Our Branches slides over
+(()=>{const sec=$('.greviews');if(!sec)return;const pin=sec.parentElement;
 const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const leaves=$$('.leaf3',sec),L=$('.fb-L',sec),Rr=$('.fb-R',sec),rows=$$('.rv-rows:not(.rv-clone) .rv-row',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
+const rows=$$('.rv-rows .rv-row',sec),head=$('.gr-head',sec),cta=$('.gr-cta',sec),sh=$('.gr-shade',sec);let tk=false;
 const cl=v=>Math.min(Math.max(v,0),1),ease=t=>t*t*(3-2*t);
-const clear=()=>{sec.style.top='';old.style.removeProperty('--ro');old.classList.remove('hide-rows');rows.forEach(r=>{r.style.transform='';r.style.opacity=''});[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''})};
+const clear=()=>{sec.style.top='';rows.forEach(r=>{r.style.transform=''});[head,cta].forEach(e=>{e.style.transform='';e.style.opacity=''});if(sh)sh.style.opacity=''};
 const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
- const vh=innerHeight,gh=sec.offsetHeight,P1=vh*1.5,sc=-pin.getBoundingClientRect().top,p=cl(sc/P1);
- sec.style.top=(sc<=P1||gh<=vh?0:Math.max(vh-gh,-(sc-P1)))+'px';
- const o=ease(cl((p-.08)/.3)),k=1-o;
- leaves.forEach((lf,i)=>{const t=i===0?o:0;lf.style.transform=`rotateY(${-180*t}deg) translateZ(${t>.5?-(1+i):(8-i)}px)`});
- const m=ease(cl((p-.55)/.4));
- fb.style.setProperty('--lo',o>.02?1:0);fb.style.setProperty('--to',cl((o-.75)/.25).toFixed(3));
- fb.style.transform=`translateX(${-k*25}%) rotateX(${k*18}deg) rotateY(${k*-14}deg) rotateZ(${k*2}deg) scale(${(.9+.1*o)*(1-m*.15)})`;
- L.style.transform=m?`translateX(${-m*45}%) rotate(${-m*8}deg)`:'';Rr.style.transform=m?`translateX(${m*45}%) rotate(${m*8}deg)`:'';fw.style.opacity=String(Math.max(0,1-m*1.8));fw.style.visibility=m>=.999?'hidden':'';
- old.style.setProperty('--ro',m.toFixed(3));old.classList.toggle('hide-rows',m<.95);
+ const vh=innerHeight,gh=sec.offsetHeight,sc=Math.max(0,-pin.getBoundingClientRect().top);
+ sec.style.top=(gh<=vh?0:Math.max(vh-gh,-sc))+'px';
  const nx=$('.branches');const e=ease(nx?cl((vh-nx.getBoundingClientRect().top)/vh):0);
- rows.forEach((r,i)=>{const d=i%2?1:-1;const tx=(-d*(1-m)*30)+(d*e*28);r.style.transform=`translateX(${tx}%) rotate(${d*e*3}deg)`});
- head.style.transform=`translateY(${(1-m)*40-e*70}px) scale(${1-e*.08})`;head.style.opacity=String(Math.max(0,Math.min(m,1-e*1.2)));
- cta.style.transform=`translateY(${(1-m)*30+e*40}px)`;cta.style.opacity=String(Math.max(0,Math.min(m,1-e*1.4)));if(sh)sh.style.opacity=String(e*.35)};
+ rows.forEach((r,i)=>{const d=i%2?1:-1;r.style.transform=e?`translateX(${d*e*28}%) rotate(${d*e*3}deg)`:''});
+ head.style.transform=e?`translateY(${-e*70}px) scale(${1-e*.08})`:'';head.style.opacity=String(Math.max(0,1-e*1.2));
+ cta.style.transform=e?`translateY(${e*40}px)`:'';cta.style.opacity=String(Math.max(0,1-e*1.4));if(sh)sh.style.opacity=String(e*.35)};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
