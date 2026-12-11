@@ -1661,7 +1661,7 @@ body{padding-bottom:0!important}
 .cl-track{gap:clamp(18px,2.6vw,40px)}
 @media (max-width:640px){.cl .lg,.cl .lg.dark{height:58px;min-width:90px;padding:0 10px}.cl .lg img{max-height:40px;max-width:140px}}
 
-/* Clients cinematic intro: zoomed-in logo wall pulls back, then logos fly into the rows */
+/* Clients intro: logo wall, then logos line up like train cars into the rows */
 .cl-wall{display:none}
 .cl-pin{position:relative;z-index:4}
 @media (min-width:1000px) and (prefers-reduced-motion:no-preference){
@@ -2449,7 +2449,7 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
 size();addEventListener('resize',()=>{size();upd()});document.fonts&&document.fonts.ready.then(size);setTimeout(()=>{size();upd()},1200);
 addEventListener('load',()=>{size();upd()});
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()})();
-// Clients: zoomed-in wall of every logo → camera pulls back → logos fly into the two rows → rows start scrolling
+// Clients: wall of every logo → logos peel off one by one and line up like train cars on two tracks → the rows roll off
 (()=>{const pin=$('.cl-pin');if(!pin)return;const sec=$('.cl',pin),wall=$('.cl-wall',sec),top=$('.cl-top',sec),foot=$('.cl-foot',sec);
 const mq=matchMedia('(min-width:1000px)');const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const targets=$$('.cl-row .cl-track:not([aria-hidden]) .lg img',sec);
@@ -2457,6 +2457,7 @@ const targets=$$('.cl-row .cl-track:not([aria-hidden]) .lg img',sec);
 const order=targets.map((_,i)=>i);let seed=7;for(let i=order.length-1;i>0;i--){seed=(seed*9301+49297)%233280;const j=Math.floor(seed/233280*(i+1));[order[i],order[j]]=[order[j],order[i]]}
 const items=targets.map(t=>{const im=document.createElement('img');im.src=t.src;im.alt='';im.referrerPolicy='no-referrer';im.decoding='async';if(t.closest('.lg').classList.contains('dark'))im.className='dark';wall.append(im);return im});
 let W=0,H=0,cw=0,ch=0,bw=0,bh=0,G=[],tk=false;
+const rank=(()=>{const r=[];let k=0;const rows=$$('.cl-row',sec);const per=rows.map(row=>{const ims=$$('.cl-track:not([aria-hidden]) .lg img',row);return row.classList.contains('cl-rev')?ims.slice().reverse():ims});const len=Math.max(...per.map(a=>a.length));for(let j=0;j<len;j++)per.forEach(a=>{if(a[j]){r[targets.indexOf(a[j])]=k++}});return r.map(v=>v/(k-1||1))})();
 const cl=v=>Math.min(Math.max(v,0),1),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
 const layout=()=>{W=wall.offsetWidth;H=wall.offsetHeight;const n=items.length;let cols=6;
  for(cols=6;cols<20;cols++){const w=W/cols,h=w/2.3;if(Math.ceil(n/cols)*h<=H*.96)break}
@@ -2468,19 +2469,18 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
  if(wall.offsetWidth!==W||wall.offsetHeight!==H)layout();
  const vh=innerHeight,r=pin.getBoundingClientRect(),span=pin.offsetHeight-vh,p=-r.top/span;
  const done=p>=.97;sec.classList.toggle('hold',!done);
- top.style.opacity=String(cl((p-.34)/.14));top.style.translate=`0 ${(1-cl((p-.34)/.14))*24}px`;
+ top.style.opacity='';top.style.translate='';
  foot.style.opacity=String(cl((p-.88)/.09));foot.style.translate=`0 ${(1-cl((p-.88)/.09))*16}px`;
  if(done)return;
- const z=io(cl(p/.34)),S=lerp(2.6,1,z),cx=W/2,cy=H/2,wr=wall.getBoundingClientRect(),n=items.length;
- const tr=targets.map(t=>t.getBoundingClientRect());const xs=tr.map(t=>t.left).slice().sort((a,b)=>a-b);
+ const wr=wall.getBoundingClientRect(),tr=targets.map(t=>t.getBoundingClientRect());
  items.forEach((im,i)=>{const nw=im.naturalWidth||targets[i].naturalWidth,nh=im.naturalHeight||targets[i].naturalHeight;
-  const rr=nw&&nh?Math.min(bw/nw,bh/nh):1,w0=nw?nw*rr:bw,h0=nh?nh*rr:bh;
-  const g=G[i],gx=cx+S*(g[0]-cx),gy=cy+S*(g[1]-cy);
-  const rank=xs.indexOf(tr[i].left)/n,st=.44+rank*.3,e=io(cl((p-st)/.22));
-  const tx=tr[i].left-wr.left+tr[i].width/2,ty=tr[i].top-wr.top+tr[i].height/2,ts=tr[i].width&&w0?tr[i].width/w0:1;
-  const x=lerp(gx,tx,e),y=lerp(gy,ty,e),sc=lerp(S,ts,e),rot=Math.sin(Math.PI*e)*(i%2?9:-9);
-  im.style.transform=`translate(${x-bw/2}px,${y-bh/2}px) scale(${sc}) rotate(${rot}deg)`;
-  im.style.opacity=String(Math.min(1,cl((p+.35)/.3))*(e>.98&&(tx<-60||tx>W+60)?0:1))})};
+  const rr=nw&&nh?Math.min(bw/nw,bh/nh):1,w0=nw?nw*rr:bw;
+  const g=G[i],tx=tr[i].left-wr.left+tr[i].width/2,ty=tr[i].top-wr.top+tr[i].height/2,ts=tr[i].width&&w0?tr[i].width/w0:1;
+  const k=rank[i],st=.12+k*.56,u=cl((p-st)/.26);
+  const ey=io(cl(u/.45)),ex=io(cl((u-.3)/.7));
+  const x=lerp(g[0],tx,ex),y=lerp(g[1],ty,ey),sc=lerp(1,ts,io(u));
+  im.style.transform=`translate(${x-bw/2}px,${y-bh/2}px) scale(${sc})`;
+  im.style.opacity=String(cl((p+.45)/.35)*(u>.98&&(tx<-60||tx>W+60)?0:1))})};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',()=>{W=0;upd()});addEventListener('load',()=>{W=0;upd()});upd()})();
 // Size the reviews pin to the section height
