@@ -2006,6 +2006,15 @@ body{padding-bottom:0!important}
 .ws-lap{left:9%!important;right:-12%!important}
 @media (max-width:999px){.ws-grid{grid-template-columns:1fr 1fr!important}}
 @media (max-width:600px){.ws-grid{grid-template-columns:1fr!important}}
+
+/* Showcase: auto-scrolling row, right to left, pauses on hover */
+.ws-grid{display:block!important;overflow:hidden!important;padding:10px 0 34px!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ws-track{display:flex;gap:20px;width:max-content;animation:wsMarq 70s linear infinite}
+.ws-grid:hover .ws-track,.ws-track:focus-within{animation-play-state:paused}
+@keyframes wsMarq{to{transform:translateX(calc(-50% - 10px))}}
+.ws-card{width:clamp(300px,25vw,380px)!important;height:clamp(420px,54vh,500px)!important;flex:none!important;animation:none!important}
+@media (max-width:600px){.ws-card{width:78vw!important;height:420px!important}.ws-track{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.ws-track{animation:none}.ws-grid{overflow-x:auto!important}}
 </style>
 </head>
 <body>
@@ -2501,7 +2510,7 @@ body{padding-bottom:0!important}
     <p class="ws-sub">Recent client websites, designed and built by our team to turn visitors into enquiries.</p>
   </div>
   <div class="ws-wrap">
-    <div class="ws-grid">
+    <div class="ws-grid"><div class="ws-track">
       <a class="ws-card" href="https://www.monarcbuildingco.com.au/" target="_blank" rel="noopener" style="--b1:#1c1914;--b2:#3a3226;--ac:#c8a76a;--i:0">
         <span class="ws-meta">Home renovations · Melbourne</span>
         <h3 class="ws-name">Monarc<br>Building Co</h3>
@@ -2574,6 +2583,79 @@ body{padding-bottom:0!important}
         <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
         <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/bpim.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
       </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://www.monarcbuildingco.com.au/" target="_blank" rel="noopener" style="--b1:#1c1914;--b2:#3a3226;--ac:#c8a76a;--i:0">
+        <span class="ws-meta">Home renovations · Melbourne</span>
+        <h3 class="ws-name">Monarc<br>Building Co</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/monarc.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://www.mwhomes.com.au/" target="_blank" rel="noopener" style="--b1:#14301a;--b2:#0b1f10;--ac:#6cd33a;--i:1">
+        <span class="ws-meta">Bathroom, kitchen &amp; home renovations</span>
+        <h3 class="ws-name">MW<br>Homes</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/mwhomes.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://skip2utas.com.au/" target="_blank" rel="noopener" style="--b1:#0b1fa8;--b2:#071470;--ac:#ff9a1f;--i:2">
+        <span class="ws-meta">Skip bin hire · Southern Tasmania</span>
+        <h3 class="ws-name">Skip2u<br>Tasmania</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/skip2u.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://www.narrowtech.com.au/" target="_blank" rel="noopener" style="--b1:#c8102e;--b2:#8e0b20;--ac:#ffffff;--i:3">
+        <span class="ws-meta">Mini crane hire · Central Coast, Newcastle &amp; Sydney</span>
+        <h3 class="ws-name">Narrowtech<br>Cranes</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/narrowtech.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card ws-light" href="https://alzcarpentrymelb.com.au/" target="_blank" rel="noopener" style="--b1:#f6b90f;--b2:#e3a600;--ac:#111111;--i:4">
+        <span class="ws-meta">Carpentry &amp; extensions · Melbourne</span>
+        <h3 class="ws-name">ALZ<br>Carpentry</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/alz.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://carindaledoctors.com.au/" target="_blank" rel="noopener" style="--b1:#0f9ea8;--b2:#0a737a;--ac:#ffffff;--i:5">
+        <span class="ws-meta">Family medical practice · Brisbane</span>
+        <h3 class="ws-name">Carindale<br>Doctors</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/carindale.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://ultrafinishroofing.com.au/" target="_blank" rel="noopener" style="--b1:#f26b1d;--b2:#c94f0c;--ac:#1b1b1b;--i:6">
+        <span class="ws-meta">Roof restoration · Melbourne</span>
+        <h3 class="ws-name">Ultra Finish<br>Roofing</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/ultrafinish.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://www.buildmarque.com.au/" target="_blank" rel="noopener" style="--b1:#0c2d5c;--b2:#071b38;--ac:#9cc3ff;--i:7">
+        <span class="ws-meta">Medical &amp; dental fitouts · Melbourne</span>
+        <h3 class="ws-name">Buildmarque</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/buildmarque.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://kurtspoolfencing.au/" target="_blank" rel="noopener" style="--b1:#1f7aa1;--b2:#135873;--ac:#ffffff;--i:8">
+        <span class="ws-meta">Glass pool fencing</span>
+        <h3 class="ws-name">Kurt’s Glass<br>Pool Fencing</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/kurts.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://www.precisionpaintingaus.com.au/" target="_blank" rel="noopener" style="--b1:#1f2533;--b2:#12161f;--ac:#d9b44a;--i:9">
+        <span class="ws-meta">House painters · Melbourne</span>
+        <h3 class="ws-name">Precision<br>Painting Aus</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/precision.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card" href="https://www.tastowrecovery.com.au/" target="_blank" rel="noopener" style="--b1:#0b1a6e;--b2:#06104a;--ac:#ff8a1f;--i:10">
+        <span class="ws-meta">Towing &amp; recovery · Southern Tasmania</span>
+        <h3 class="ws-name">TasTow<br>&amp; Recovery</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/tastow.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a tabindex="-1" aria-hidden="true" class="ws-card ws-light" href="https://www.buildingpropertyinspections.com.au/" target="_blank" rel="noopener" style="--b1:#f28c18;--b2:#d46f05;--ac:#0b1430;--i:11">
+        <span class="ws-meta">Building &amp; pest inspections · Melbourne</span>
+        <h3 class="ws-name">Building Property<br>Inspections</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/bpim.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+    </div>
     </div>
   </div>
 </section>
