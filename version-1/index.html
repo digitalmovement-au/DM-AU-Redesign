@@ -1979,6 +1979,26 @@ body{padding-bottom:0!important}
 .fan-c{flex:0 1 240px!important;aspect-ratio:1/1.12!important;overflow:hidden}
 .fan-n{font-size:clamp(20px,1.6vw,27px)!important;line-height:1!important;white-space:nowrap}
 .fan-d{font-size:12px!important}
+
+/* Showcase carousel (12 sites) */
+.ws-wrap{position:relative}
+.ws-grid{display:flex!important;gap:clamp(12px,1.2vw,20px)!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:30px!important;scroll-padding-inline:clamp(20px,3.6vw,72px)}
+.ws-grid::-webkit-scrollbar{display:none}
+.ws-card{flex:0 0 calc((100% - 3 * clamp(12px,1.2vw,20px)) / 4);scroll-snap-align:start}
+@media (max-width:999px){.ws-card{flex-basis:46%}}
+@media (max-width:600px){.ws-card{flex-basis:84%}}
+.ws-nav{position:absolute;top:calc(50% - 15px);z-index:3;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:0!important;cursor:pointer;font-size:18px;color:#fff!important;background:linear-gradient(90deg,#f13c64,#e6359b,#dc2ec9)!important;box-shadow:0 12px 26px -12px rgba(230,53,155,.9)!important;padding:0!important;transition:opacity .3s,transform .2s}
+.ws-nav:hover{transform:scale(1.06)}
+.ws-prev{left:clamp(8px,1.6vw,30px)}.ws-next{right:clamp(8px,1.6vw,30px)}
+.ws-nav[disabled]{opacity:0;pointer-events:none}
+@media (max-width:600px){.ws-nav{display:none}}
+/* sections after Our Clients sit above the pinned Services panel (removes the navy strip) */
+.ws,.cs,.fq2s,.branches{position:relative;z-index:5!important}
+/* hand-of-cards: transforms come from scroll-driven CSS variables */
+@media (min-width:1000px){
+  .fan-c{transform:translateX(var(--fx,0px)) translateY(calc(var(--fy,var(--y)) + var(--hy,0px))) rotate(calc(var(--fr,var(--r)) * var(--hk,1)))!important;transition:transform .14s linear,box-shadow .5s!important}
+  .fan-c:hover{--hy:-16px;--hk:0;z-index:5}
+}
 </style>
 </head>
 <body>
@@ -2471,33 +2491,85 @@ body{padding-bottom:0!important}
   <div class="ws-head">
     <span class="cl-kicker">Website showcase</span>
     <h2 id="ws-title" class="ws-title">Websites built to <span>win customers</span></h2>
-    <p class="ws-sub">A few recent client websites, designed and built by our team to turn visitors into enquiries.</p>
+    <p class="ws-sub">Recent client websites, designed and built by our team to turn visitors into enquiries.</p>
   </div>
-  <div class="ws-grid">
+  <div class="ws-wrap">
+    <button type="button" class="ws-nav ws-prev" aria-label="Previous websites">←</button>
+    <div class="ws-grid">
       <a class="ws-card" href="https://www.monarcbuildingco.com.au/" target="_blank" rel="noopener" style="--b1:#1c1914;--b2:#3a3226;--ac:#c8a76a;--i:0">
         <span class="ws-meta">Home renovations · Melbourne</span>
         <h3 class="ws-name">Monarc<br>Building Co</h3>
         <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
         <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/monarc.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
       </a>
-      <a class="ws-card" href="https://skip2utas.com.au/" target="_blank" rel="noopener" style="--b1:#0b1fa8;--b2:#071470;--ac:#ff9a1f;--i:1">
+      <a class="ws-card" href="https://www.mwhomes.com.au/" target="_blank" rel="noopener" style="--b1:#14301a;--b2:#0b1f10;--ac:#6cd33a;--i:1">
+        <span class="ws-meta">Bathroom, kitchen &amp; home renovations</span>
+        <h3 class="ws-name">MW<br>Homes</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/mwhomes.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://skip2utas.com.au/" target="_blank" rel="noopener" style="--b1:#0b1fa8;--b2:#071470;--ac:#ff9a1f;--i:2">
         <span class="ws-meta">Skip bin hire · Southern Tasmania</span>
         <h3 class="ws-name">Skip2u<br>Tasmania</h3>
         <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
         <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/skip2u.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
       </a>
-      <a class="ws-card ws-light" href="https://alzcarpentrymelb.com.au/" target="_blank" rel="noopener" style="--b1:#f6b90f;--b2:#e3a600;--ac:#111111;--i:2">
+      <a class="ws-card" href="https://www.narrowtech.com.au/" target="_blank" rel="noopener" style="--b1:#c8102e;--b2:#8e0b20;--ac:#ffffff;--i:3">
+        <span class="ws-meta">Mini crane hire · Central Coast, Newcastle &amp; Sydney</span>
+        <h3 class="ws-name">Narrowtech<br>Cranes</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/narrowtech.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card ws-light" href="https://alzcarpentrymelb.com.au/" target="_blank" rel="noopener" style="--b1:#f6b90f;--b2:#e3a600;--ac:#111111;--i:4">
         <span class="ws-meta">Carpentry &amp; extensions · Melbourne</span>
         <h3 class="ws-name">ALZ<br>Carpentry</h3>
         <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
         <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/alz.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
       </a>
-      <a class="ws-card" href="https://kurtspoolfencing.au/" target="_blank" rel="noopener" style="--b1:#1f7aa1;--b2:#135873;--ac:#ffffff;--i:3">
+      <a class="ws-card" href="https://carindaledoctors.com.au/" target="_blank" rel="noopener" style="--b1:#0f9ea8;--b2:#0a737a;--ac:#ffffff;--i:5">
+        <span class="ws-meta">Family medical practice · Brisbane</span>
+        <h3 class="ws-name">Carindale<br>Doctors</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/carindale.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://ultrafinishroofing.com.au/" target="_blank" rel="noopener" style="--b1:#f26b1d;--b2:#c94f0c;--ac:#1b1b1b;--i:6">
+        <span class="ws-meta">Roof restoration · Melbourne</span>
+        <h3 class="ws-name">Ultra Finish<br>Roofing</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/ultrafinish.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://www.buildmarque.com.au/" target="_blank" rel="noopener" style="--b1:#0c2d5c;--b2:#071b38;--ac:#9cc3ff;--i:7">
+        <span class="ws-meta">Medical &amp; dental fitouts · Melbourne</span>
+        <h3 class="ws-name">Buildmarque</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/buildmarque.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://kurtspoolfencing.au/" target="_blank" rel="noopener" style="--b1:#1f7aa1;--b2:#135873;--ac:#ffffff;--i:8">
         <span class="ws-meta">Glass pool fencing</span>
         <h3 class="ws-name">Kurt’s Glass<br>Pool Fencing</h3>
         <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
         <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/kurts.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
       </a>
+      <a class="ws-card" href="https://www.precisionpaintingaus.com.au/" target="_blank" rel="noopener" style="--b1:#1f2533;--b2:#12161f;--ac:#d9b44a;--i:9">
+        <span class="ws-meta">House painters · Melbourne</span>
+        <h3 class="ws-name">Precision<br>Painting Aus</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/precision.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card" href="https://www.tastowrecovery.com.au/" target="_blank" rel="noopener" style="--b1:#0b1a6e;--b2:#06104a;--ac:#ff8a1f;--i:10">
+        <span class="ws-meta">Towing &amp; recovery · Southern Tasmania</span>
+        <h3 class="ws-name">TasTow<br>&amp; Recovery</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/tastow.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+      <a class="ws-card ws-light" href="https://www.buildingpropertyinspections.com.au/" target="_blank" rel="noopener" style="--b1:#f28c18;--b2:#d46f05;--ac:#0b1430;--i:11">
+        <span class="ws-meta">Building &amp; pest inspections · Melbourne</span>
+        <h3 class="ws-name">Building Property<br>Inspections</h3>
+        <span class="ws-go">Visit website <span aria-hidden="true">↗</span></span>
+        <span class="ws-lap" aria-hidden="true"><span class="ws-scr"><img src="assets/showcase/bpim.jpg" alt="" loading="lazy" decoding="async"></span><span class="ws-base"></span></span>
+      </a>
+    </div>
+    <button type="button" class="ws-nav ws-next" aria-label="Next websites">→</button>
   </div>
 </section>
 
@@ -2831,9 +2903,20 @@ const go=d=>{sl[i].classList.remove('on');i=(i+d+sl.length)%sl.length;sl[i].clas
 $$('.cs-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)))})();
 // FAQ: only one answer open at a time
 (()=>{const it=$$('.fq2');it.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)it.forEach(o=>{if(o!==d)o.open=false})}))})();
-// Industries: fan the sector cards out when they scroll into view
-(()=>{const f=$('.cl-fan');if(!f||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;f.classList.add('pre');
-const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){f.classList.add('go');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('pre')));setTimeout(()=>f.classList.remove('go'),1600);io.disconnect()}},{threshold:.35});io.observe(f)})();
+// Industries: "hand of cards" — stacked in the middle, then fanned out as you scroll in (scroll-driven)
+(()=>{const f=$('.cl-fan');if(!f)return;const cards=$$('.fan-c',f);const mq=matchMedia('(min-width:1000px)');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const n=cards.length,mid=(n-1)/2,cl=v=>Math.min(Math.max(v,0),1),ease=t=>1-Math.pow(1-t,3);let off=[],tk=false;
+const measure=()=>{cards.forEach(c=>{c.style.setProperty('--fx','0px')});const fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2;off=cards.map(c=>{const r=c.getBoundingClientRect();return cx-(r.left+r.width/2)})};
+const fin=cards.map(c=>({r:parseFloat(c.style.getPropertyValue('--r')),y:parseFloat(c.style.getPropertyValue('--y'))}));
+const upd=()=>{tk=false;if(!mq.matches){cards.forEach(c=>['--fx','--fy','--fr'].forEach(v=>c.style.removeProperty(v)));return}
+ const vh=innerHeight,t=f.getBoundingClientRect().top,p=ease(cl((vh*1.05-t)/(vh*.6)));
+ cards.forEach((c,i)=>{const d=Math.abs(i-mid);const r=fin[i].r*(1+.875*(1-p))+4*(1-p);const y0=18+d*4;const lift=i===Math.floor(mid)||i===Math.ceil(mid)?-14*Math.sin(Math.PI*p):0;
+  c.style.setProperty('--fx',(off[i]||0)*(1-p)+'px');c.style.setProperty('--fr',r+'deg');c.style.setProperty('--fy',(y0+(fin[i].y-y0)*p+lift)+'px')})};
+const all=()=>{measure();upd()};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',all);addEventListener('load',all);document.fonts&&document.fonts.ready.then(all);all()})();
+// Showcase carousel arrows
+(()=>{const t=$('.ws-grid');if(!t)return;const p=$('.ws-prev'),n=$('.ws-next');const step=()=>{const c=$('.ws-card',t);return c?(c.offsetWidth+16)*2:600};
+const u=()=>{p.disabled=t.scrollLeft<8;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-8};
+p.addEventListener('click',()=>t.scrollBy({left:-step()}));n.addEventListener('click',()=>t.scrollBy({left:step()}));t.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 // Size the reviews pin to the section height
 (()=>{const w=$('.gr-pin');if(!w)return;const f=()=>w.style.setProperty('--gh',$('.greviews',w).offsetHeight+'px');f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f);setTimeout(f,1200)})();
 
