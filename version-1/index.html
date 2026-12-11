@@ -1661,22 +1661,14 @@ body{padding-bottom:0!important}
 .cl-track{gap:clamp(18px,2.6vw,40px)}
 @media (max-width:640px){.cl .lg,.cl .lg.dark{height:58px;min-width:90px;padding:0 10px}.cl .lg img{max-height:40px;max-width:140px}}
 
-/* Clients intro: logos fall like meteors and slam into their places in the rows */
+/* Clients intro (warp speed): logos shoot out from the centre and lock into the rows */
 .cl-pin{position:relative;z-index:4}
 .cl.hold .cl-rows .lg img{opacity:0}
 .cl.hold .cl-track{animation-play-state:paused!important}
-.cl.hold .cl-rows .lg.landed img,.cl .lg.landed img{opacity:1;animation:clSquash .6s cubic-bezier(.2,1.5,.4,1)}
-@keyframes clSquash{0%{transform:scale(1.3,.6)}35%{transform:scale(.9,1.14)}65%{transform:scale(1.04,.96)}100%{transform:none}}
+.cl.hold .cl-rows .lg.landed img,.cl .lg.landed img{opacity:1;animation:clPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes clPop{0%{transform:scale(1.18)}100%{transform:none}}
 .cl-fx{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
 .cl-fx>*{position:absolute;left:0;top:0}
-.cl-met{will-change:transform}
-.cl-met img{position:relative;z-index:2;display:block;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,150,70,.95)) drop-shadow(0 0 26px rgba(230,53,155,.7))}
-.cl-met img.dark{filter:invert(1) hue-rotate(180deg) saturate(1.3) drop-shadow(0 0 10px rgba(255,150,70,.95)) drop-shadow(0 0 26px rgba(230,53,155,.7))}
-.cl-trail{position:absolute;z-index:1;left:50%;top:50%;height:18px;margin-top:-9px;transform-origin:0 50%;border-radius:18px;background:linear-gradient(90deg,rgba(255,226,160,1),rgba(255,140,60,.85) 18%,rgba(241,60,100,.55) 45%,rgba(220,46,201,0));filter:blur(4px)}
-.cl-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #e6359b;box-shadow:0 0 18px rgba(230,53,155,.7),inset 0 0 14px rgba(255,150,70,.6)}
-.cl-flash{border-radius:50%;background:radial-gradient(circle,rgba(255,244,214,1),rgba(255,160,80,.75) 30%,rgba(241,60,100,.3) 55%,rgba(241,60,100,0) 70%)}
-.cl-bit{border-radius:50%}
-.cl-crack{overflow:visible}
 @media (min-width:1000px) and (prefers-reduced-motion:no-preference){
   .cl-pin{height:calc(100vh + 90vh)}
   .cl-pin .cl{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(80px,11vh,110px) 0 clamp(28px,5vh,50px)}
@@ -2456,43 +2448,37 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
 size();addEventListener('resize',()=>{size();upd()});document.fonts&&document.fonts.ready.then(size);setTimeout(()=>{size();upd()},1200);
 addEventListener('load',()=>{size();upd()});
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd()})();
-// Clients: logos fall like meteors and slam into the rows (shockwave, flash, debris, cracks, shake), then the rows roll
+// Clients (warp speed): speed lines burst from the centre, logos shoot out from that point and lock into the rows, then the rows roll
 (()=>{const pin=$('.cl-pin');if(!pin)return;const sec=$('.cl',pin),stage=$('.cl-stage',sec),top=$('.cl-top',sec);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('animate' in Element.prototype))return;
 sec.classList.add('hold');const fx=document.createElement('div');fx.className='cl-fx';fx.setAttribute('aria-hidden','true');sec.append(fx);
-let state=0;const R=(a,b)=>a+Math.random()*(b-a),add=(cls,css)=>{const d=document.createElement('div');d.className=cls;Object.assign(d.style,css);fx.append(d);return d};
+let state=0;const R=(a,b)=>a+Math.random()*(b-a);
+const add=css=>{const d=document.createElement('div');Object.assign(d.style,css);fx.append(d);return d},kill=(el,an)=>{an.onfinish=()=>el.remove();return an};
 const finish=()=>{state=2;sec.classList.remove('hold');$$('.lg.landed',sec).forEach(l=>l.classList.remove('landed'))};
-const shake=(a,big)=>{const k=[0,1,2,3,4,5].map(i=>({transform:i===5?'none':`translate(${R(-a,a)}px,${R(-a,a)*.7}px)${big&&i<2?` scale(${1.03-i*.015})`:''}`}));[stage,top].forEach(el=>el.animate(k,{duration:big?420:240,easing:'linear'}))};
-const crack=(x,y,size,big)=>{const ns='http://www.w3.org/2000/svg',W=size*2.4,Hh=size*.9,svg=document.createElementNS(ns,'svg');svg.setAttribute('class','cl-crack');svg.setAttribute('width',W);svg.setAttribute('height',Hh);svg.style.transform=`translate(${x-W/2}px,${y-Hh*.35}px)`;
- const n=big?10:6;for(let i=0;i<n;i++){const ang=(i/n)*Math.PI*2+R(-.3,.3);let px=W/2,py=Hh*.35,d=`M${px} ${py}`;const segs=4,len=R(.35,.5)*W/2;for(let j=0;j<segs;j++){px+=Math.cos(ang+R(-.5,.5))*len/segs;py+=Math.sin(ang+R(-.5,.5))*len/segs*.4;d+=` L${px.toFixed(1)} ${py.toFixed(1)}`}
-  const pth=document.createElementNS(ns,'path');pth.setAttribute('d',d);pth.setAttribute('fill','none');pth.setAttribute('stroke','rgba(11,20,48,.42)');pth.setAttribute('stroke-width',big?2.2:1.6);pth.setAttribute('stroke-linecap','round');svg.append(pth);const L=pth.getTotalLength?0:0;
-  pth.style.strokeDasharray='400';pth.style.strokeDashoffset='400';pth.animate([{strokeDashoffset:400},{strokeDashoffset:0}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})}
- fx.append(svg);svg.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:big?2200:1500,fill:'forwards'}).onfinish=()=>svg.remove()};
-const impact=(x,y,w,h,big)=>{const gy=y+h*.32;shake(big?16:6,big);
- const f=add('cl-flash',{width:w*1.9+'px',height:w*1.9+'px',transform:`translate(${x-w*.95}px,${y-w*.95}px)`});f.animate([{opacity:.95,scale:.3},{opacity:0,scale:big?2:1.3}],{duration:big?520:360,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove();
- [0,big?120:140].concat(big?[240]:[]).forEach((dl,ri)=>{const r=add('cl-ring',{transform:`translate(${x}px,${gy}px)`});const S=(w/40)*(big?4.2:2.3)*(1+ri*.25);r.animate([{opacity:1,scale:'.2 .07'},{opacity:0,scale:`${S} ${S*.3}`}],{duration:big?1000:720,delay:dl,easing:'cubic-bezier(.1,.8,.2,1)',fill:'both'}).onfinish=()=>r.remove()});
- const cols=['#e6359b','#f13c64','#ffb27a','#ffd27a','#bfb7cc','#8c86a0'];for(let i=0;i<(big?34:16);i++){const z=R(3,big?10:7),b=add('cl-bit',{width:z+'px',height:z+'px',background:cols[i%cols.length],transform:`translate(${x}px,${gy}px)`});const dx=R(-1,1)*R(40,big?320:170),dy=-R(30,big?220:130);
-  b.animate([{translate:'0 0',opacity:1},{translate:`${dx*.6}px ${dy}px`,opacity:1,offset:.42},{translate:`${dx}px ${dy*.1+R(40,90)}px`,opacity:0}],{duration:R(650,big?1300:950),easing:'cubic-bezier(.25,.7,.45,1)',fill:'forwards'}).onfinish=()=>b.remove()}
- crack(x,gy,w,big)};
-const land=(im,big)=>{const sr=sec.getBoundingClientRect(),b=im.getBoundingClientRect();if(!b.width){im.closest('.lg').classList.add('landed');return}
- const w=b.width,h=b.height,tx=b.left-sr.left,ty=b.top-sr.top,cx=tx+w/2,cy=ty+h/2;
- const side=R(0,1)<.5?-1:1,sx=cx+side*R(160,big?120+260:420),sy=-h-R(80,160);
- const met=add('cl-met',{width:w+'px',height:h+'px'});const ang=Math.atan2(sy-cy,sx-cx)*180/Math.PI,dist=Math.hypot(sx-cx,sy-cy);
- const tr=document.createElement('div');tr.className='cl-trail';tr.style.width=Math.min(dist*.7,big?420:300)+'px';tr.style.transform=`rotate(${ang}deg)`;
- const c=document.createElement('img');c.src=im.src;c.alt='';c.referrerPolicy='no-referrer';c.style.width=w+'px';c.style.height=h+'px';if(im.closest('.lg').classList.contains('dark'))c.className='dark';met.append(tr,c);
- const dur=big?760:600;
- met.animate([{transform:`translate(${sx-w/2}px,${sy-h/2}px) scale(${big?1.8:1.35})`},{transform:`translate(${tx}px,${ty}px) scale(1)`}],{duration:dur,easing:'cubic-bezier(.55,0,.95,.55)',fill:'forwards'})
-  .onfinish=()=>{met.remove();im.closest('.lg').classList.add('landed');impact(cx,cy,w,h,big)};
- c.animate([{rotate:`${side*R(300,600)}deg`},{rotate:'0deg'}],{duration:dur,easing:'cubic-bezier(.3,.2,.6,1)',fill:'forwards'});
- tr.animate([{opacity:0},{opacity:1,offset:.25},{opacity:1}],{duration:dur,fill:'forwards'})};
-const play=()=>{state=1;const sr=sec.getBoundingClientRect();
- const vis=$$('.cl-rows .lg img',sec).filter(im=>{const b=im.getBoundingClientRect();return b.width&&b.right>sr.left+30&&b.left<sr.right-30});
+const flash=(x,y,size,dur)=>{const f=add({width:size+'px',height:size+'px',borderRadius:'50%',background:'radial-gradient(circle,rgba(255,255,255,1),rgba(196,170,255,.6) 38%,rgba(196,170,255,0) 70%)',transform:`translate(${x-size/2}px,${y-size/2}px)`});kill(f,f.animate([{opacity:.95,scale:.3},{opacity:0,scale:1.4}],{duration:dur,easing:'ease-out',fill:'forwards'}))};
+const ring=(x,y,S,dur)=>{const r=add({width:'40px',height:'40px',margin:'-20px 0 0 -20px',borderRadius:'50%',border:'3px solid rgba(124,76,255,.85)',boxShadow:'0 0 16px rgba(124,76,255,.7)',transform:`translate(${x}px,${y}px)`});kill(r,r.animate([{opacity:1,scale:.2},{opacity:0,scale:S}],{duration:dur,easing:'cubic-bezier(.1,.8,.2,1)',fill:'forwards'}))};
+const box=im=>{const s=sec.getBoundingClientRect(),b=im.getBoundingClientRect();return{x:b.left-s.left,y:b.top-s.top,w:b.width,h:b.height,cx:b.left-s.left+b.width/2,cy:b.top-s.top+b.height/2}};
+let O=[0,0];
+const burst=()=>{const s=sec.getBoundingClientRect(),st=stage.getBoundingClientRect();O=[s.width/2,st.top-s.top+st.height/2];const[ox,oy]=O;
+ for(let i=0;i<70;i++){const a=R(0,360),rad=a*Math.PI/180,r0=R(10,60),r1=R(500,1200),l=add({height:'2px',width:R(80,280)+'px',borderRadius:'2px',transformOrigin:'0 50%',background:'linear-gradient(90deg,rgba(124,76,255,0),rgba(230,53,155,.85),rgba(255,255,255,0))'});
+  kill(l,l.animate([{transform:`translate(${ox+Math.cos(rad)*r0}px,${oy+Math.sin(rad)*r0}px) rotate(${a}deg) scaleX(.2)`,opacity:0},{opacity:1,offset:.3},{transform:`translate(${ox+Math.cos(rad)*r1}px,${oy+Math.sin(rad)*r1}px) rotate(${a}deg) scaleX(1.4)`,opacity:0}],{duration:R(500,900),delay:R(0,800),easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'}))}
+ flash(ox,oy,280,700)};
+const land=(im,big)=>{const li=im.closest('.lg'),b=box(im);if(!b.w){li.classList.add('landed');return}
+ const[ox,oy]=O,dur=big?560:420,ang=Math.atan2(oy-b.cy,ox-b.cx)*180/Math.PI;
+ const m=add({width:b.w+'px',height:b.h+'px'});
+ const t=document.createElement('div');Object.assign(t.style,{position:'absolute',left:'50%',top:'50%',height:'3px',marginTop:'-1.5px',width:Math.hypot(ox-b.cx,oy-b.cy)*.55+'px',transformOrigin:'0 50%',transform:`rotate(${ang}deg)`,background:'linear-gradient(90deg,rgba(255,255,255,.95),rgba(124,76,255,.55) 30%,rgba(230,53,155,0))',boxShadow:'0 0 10px rgba(124,76,255,.6)'});
+ const c=document.createElement('img');c.src=im.src;c.alt='';c.referrerPolicy='no-referrer';Object.assign(c.style,{position:'relative',display:'block',width:b.w+'px',height:b.h+'px',objectFit:'contain'});if(li.classList.contains('dark')&&!im.src.includes('tastow'))c.style.filter='invert(1) hue-rotate(180deg) saturate(1.3)';
+ m.append(t,c);t.animate([{opacity:0},{opacity:1,offset:.5},{opacity:0}],{duration:dur,fill:'forwards'});
+ m.animate([{transform:`translate(${ox-b.w/2}px,${oy-b.h/2}px) scale(.04)`,opacity:0,filter:'blur(6px)'},{opacity:1,offset:.25},{transform:`translate(${b.x}px,${b.y}px) scale(1)`,opacity:1,filter:'blur(0)'}],{duration:dur,easing:'cubic-bezier(.7,0,.85,.4)',fill:'forwards'})
+  .onfinish=()=>{m.remove();li.classList.add('landed');flash(b.cx,b.cy,b.w*(big?2.2:1.4),big?520:300);
+   if(big){ring(b.cx,b.cy,7,900);[stage,top].forEach(el=>el.animate([0,1,2,3,4,5].map(i=>({transform:i===5?'none':`translate(${R(-6,6)}px,${R(-4,4)}px)`})),{duration:260,easing:'linear'}))}}};
+const play=()=>{state=1;const s=sec.getBoundingClientRect();
+ const vis=$$('.cl-rows .lg img',sec).filter(im=>{const b=im.getBoundingClientRect();return b.width&&b.right>s.left+30&&b.left<s.right-30});
  const rows=$$('.cl-row',sec).map(r=>vis.filter(im=>r.contains(im)).sort(()=>Math.random()-.5));const seq=[];const L=Math.max(0,...rows.map(r=>r.length));for(let j=0;j<L;j++)rows.forEach(r=>{if(r[j])seq.push(r[j])});
  if(!seq.length){finish();return}
- // save the most central logo for the final, biggest slam
- let ci=0,best=1e9;seq.forEach((im,i)=>{const b=im.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-(sr.left+sr.width/2))+Math.abs(b.top-(sr.top+sr.height/2))*.3;if(d<best){best=d;ci=i}});const fin=seq.splice(ci,1)[0];
- const gap=Math.max(110,Math.min(190,2600/seq.length));seq.forEach((im,i)=>setTimeout(()=>land(im,false),i*gap));
- const tLast=seq.length*gap+380;setTimeout(()=>land(fin,true),tLast);setTimeout(finish,tLast+760+900)};
+ let ci=0,best=1e9;seq.forEach((im,i)=>{const b=im.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-(s.left+s.width/2))+Math.abs(b.top-(s.top+s.height/2))*.3;if(d<best){best=d;ci=i}});const fin=seq.splice(ci,1)[0];
+ burst();const lead=350,gap=42;seq.forEach((im,i)=>setTimeout(()=>land(im,false),lead+i*gap));
+ const tLast=lead+seq.length*gap+320;setTimeout(()=>land(fin,true),tLast);setTimeout(finish,tLast+560+900)};
 const check=()=>{if(state)return;const r=pin.getBoundingClientRect(),sr=sec.getBoundingClientRect(),vh=innerHeight;
  if(sr.bottom<0){finish();return}
  const desk=matchMedia('(min-width:1000px)').matches;const st=stage.getBoundingClientRect();
