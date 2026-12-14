@@ -358,7 +358,7 @@ def text_band(sec, kick):
 
 
 def main_for(slug, d, P, S):
-    parts = [hero(slug, d, P, S), featured(d)]
+    parts = [hero(slug, d, P, S)]
     secs = d['sections']
     if slug == 'who-we-are':
         s0, s1, s2 = secs[0], secs[1], secs[2]
