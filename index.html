@@ -2076,16 +2076,49 @@ section.cs{border-radius:0!important}
 section.cl{padding-bottom:clamp(90px,13vh,140px)!important}
 @media (max-width:640px){.cl4-brands{margin-top:56px!important}section.cl{padding-bottom:96px!important}}
 
-/* Get In Touch: brand gradient background (violet -> magenta -> pink) */
-.ft-ci{background:
-  radial-gradient(45% 65% at 85% 20%,rgba(255,106,77,.35),transparent 70%),
-  radial-gradient(50% 70% at 70% 100%,rgba(241,60,100,.55),transparent 70%),
-  radial-gradient(45% 60% at 0% 0%,rgba(124,76,255,.45),transparent 70%),
-  linear-gradient(125deg,#2a0f4a 0%,#5a1a7a 32%,#a8248f 64%,#e6359b 86%,#f13c64 100%)!important}
-.ft-ci::before{opacity:.35!important}
 .ft-ci .ci-p{color:rgba(255,255,255,.86)!important}
 .ft-ci .ci-t small{color:rgba(255,255,255,.75)!important}
 .ft-ci .ci-kick{color:#ffb3d6!important}
+
+/* Get In Touch: split background - black behind the contact details, brand gradient behind the form */
+.ft-ci{background:
+  linear-gradient(90deg,#0f0a1c 0,#0f0a1c 49%,transparent 49%),
+  radial-gradient(45% 65% at 90% 15%,rgba(255,106,77,.38),transparent 70%),
+  radial-gradient(50% 70% at 75% 100%,rgba(241,60,100,.55),transparent 70%),
+  linear-gradient(125deg,#3a1458 45%,#8a1f86 62%,#d02e9c 82%,#f13c64 100%)!important}
+.ft-ci::before{-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 45%)!important;mask-image:linear-gradient(90deg,#000 0%,transparent 45%)!important}
+@media (max-width:999px){.ft-ci{background:
+  linear-gradient(180deg,#0f0a1c 0,#0f0a1c var(--ci-split,50%),transparent var(--ci-split,50%)),
+  radial-gradient(70% 40% at 100% 100%,rgba(255,106,77,.35),transparent 70%),
+  linear-gradient(160deg,#3a1458 40%,#a8248f 70%,#f13c64 100%)!important}}
+
+/* FAQ: compact dark "Still have a question?" card */
+.fq2-card{width:fit-content;max-width:100%;padding:26px 28px!important;border:1px solid rgba(255,255,255,.08)!important;
+  background:radial-gradient(80% 120% at 100% 0%,rgba(230,53,155,.35),transparent 60%),linear-gradient(150deg,#1a1033,#0f0a1c)!important;
+  box-shadow:0 30px 60px -34px rgba(15,10,28,.7)!important}
+.fq2-card b{color:#fff!important}
+.fq2-card span{color:rgba(255,255,255,.72)!important}
+
+/* Industries: cards span the same width as the header, with larger text */
+@media (min-width:1000px){
+  .cl-fan{max-width:none!important;padding-inline:clamp(28px,3.6vw,72px)!important;gap:clamp(12px,1.2vw,20px)!important}
+  .fan-c{flex:1 1 0!important;aspect-ratio:1/1.18!important;padding:24px 22px 26px!important;border-radius:28px}
+  .fan-top{top:22px!important;left:22px!important;right:20px!important}
+  .fan-lbl{font-size:13px!important;letter-spacing:.16em!important}
+  .fan-ic{width:44px!important;height:44px!important}
+  .fan-ic svg{width:20px!important;height:20px!important}
+  .fan-n{font-size:clamp(18px,1.95vw,34px)!important}
+  .fan-d{font-size:clamp(14px,1.05vw,16px)!important;margin-top:10px!important;line-height:1.45!important}
+}
+@media (max-width:999px){.fan-n{font-size:clamp(24px,6vw,32px)!important}.fan-d{font-size:14px!important}.fan-lbl{font-size:12px!important}}
+
+/* Industries row breaks out of the heading container to match the header edges */
+@media (min-width:1000px){.cl-fan{width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;box-sizing:border-box}}
+
+/* Showcase: card height follows card width so the laptop never covers the title */
+.ws-card{--wsw:clamp(300px,25vw,380px);height:calc(var(--wsw) * .62 + 280px)!important}
+@media (max-width:600px){.ws-card{--wsw:78vw;height:calc(var(--wsw) * .62 + 300px)!important}}
+.ws-card .ws-meta,.ws-card .ws-name{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -3122,6 +3155,11 @@ addEventListener('scroll',()=>$('#hdr').classList.toggle('solid',scrollY>40),{pa
 document.querySelectorAll('a[href="#ft-form"]').forEach(a=>a.addEventListener('click',e=>{const f=document.getElementById('ft-form');if(!f)return;e.preventDefault();
   f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#ft-form');
   const first=f.querySelector('input:not([type=hidden]),select,textarea');if(first)setTimeout(()=>first.focus({preventScroll:true}),700)}));
+
+// Get In Touch (mobile): end the black panel where the form starts
+(()=>{const ci=document.querySelector('.ft-ci'),f=document.getElementById('ft-form');if(!ci||!f)return;
+const set=()=>{const a=ci.getBoundingClientRect(),b=f.getBoundingClientRect();ci.style.setProperty('--ci-split',Math.max(0,Math.round(b.top-a.top-40))+'px')};
+addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set);set()})();
 </script>
 </body>
 </html>
