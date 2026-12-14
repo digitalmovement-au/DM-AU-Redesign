@@ -5,7 +5,7 @@ A homepage concept for https://digitalmovement.com.au/, built as one self-contai
 Live preview: https://digitalmovement-au.github.io/DM-AU-Redesign/version-1/
 
 ## Content
-All copy, contact details, links, images and video come from the live site. No testimonials, logos or statistics were added.
+All copy, contact details, links and images come from the live site. No testimonials, logos or statistics were added.
 
 ## Forms
 Field names match the live Contact Form 7 forms:
@@ -15,4 +15,4 @@ Field names match the live Contact Form 7 forms:
 Submits are front-end only in this concept (validation + CF7's default success message). When integrating, point them at the existing CF7 form and keep reCAPTCHA and the honeypot fields.
 
 ## Assets
-Images and the banner video are linked from `digitalmovement.com.au/wp-content/uploads/…`. Move them into the theme when building.
+Images are linked from `digitalmovement.com.au/wp-content/uploads/…`. Move them into the theme when building.
