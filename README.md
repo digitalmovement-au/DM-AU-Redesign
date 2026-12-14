@@ -1,6 +1,17 @@
 # Digital Movement – Homepage Redesign
 
-A homepage concept for https://digitalmovement.com.au/, built as one self-contained HTML page: `index.html` at the repo root.
+A redesign of https://digitalmovement.com.au/ – homepage plus inner pages.
+
+## Pages
+- `index.html` – homepage
+- `who-we-are/`, `seo/`, `google-ads/`, `social-media-marketing/`, `web-design/`, `website-development/`, `contact-us/` – inner pages
+
+Shared styles and scripts live in `assets/css/site.css` and `assets/js/site.js`.
+
+## Editing inner pages
+Inner pages are generated: header, menu, reviews strip, footer and floating widgets are copied from `index.html`, and each page's copy comes from `tools/content/<page>.md` (taken from the live site). After changing the homepage's shared parts or any content file, run:
+
+    python3 tools/build_pages.py
 
 Live preview: https://digitalmovement-au.github.io/DM-AU-Redesign/
 
