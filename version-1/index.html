@@ -2059,6 +2059,17 @@ section.cs{border-radius:0!important}
 
 /* CTA target: keep the footer form clear of the fixed header */
 #ft-form{scroll-margin-top:clamp(90px,12vh,120px)}
+
+/* Services: four cards in one row on wide screens */
+@media (min-width:1100px){
+  .sv-in{max-width:min(1600px,100%)!important;padding-inline:clamp(28px,3.6vw,72px)!important}
+  .sv-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(16px,1.4vw,24px)!important}
+  .sv-card{padding:10px}
+  .sv-pic{aspect-ratio:4/3}
+  .sv-body{padding:22px 16px 18px!important}
+  .sv-body h3{font-size:clamp(22px,1.7vw,28px)!important}
+  .sv-body p{font-size:15px;line-height:1.55}
+}
 </style>
 </head>
 <body>
@@ -2979,7 +2990,7 @@ const upd=()=>{tk=false;if(!mq.matches||rm){clear();return}
  sec.style.top=(gh<=vh?0:Math.max(vh-gh,-sc))+'px';
  const e=ease(nx?cl((vh-nx.getBoundingClientRect().top)/vh):0);
  const cols=getComputedStyle($('.sv-grid',sec)).gridTemplateColumns.split(' ').length;
- cards.forEach((c,i)=>{const d=cols>1?(i%2?1:-1):(i%2?1:-1);c.style.translate=e?`${d*e*30}% 0`:'';c.style.rotate=e?`${d*e*4}deg`:'';c.style.opacity=e?String(Math.max(0,1-e*1.1)):''});
+ cards.forEach((c,i)=>{const d=cols>=4?(i<cols/2?-1:1):(i%2?1:-1);c.style.translate=e?`${d*e*30}% 0`:'';c.style.rotate=e?`${d*e*4}deg`:'';c.style.opacity=e?String(Math.max(0,1-e*1.1)):''});
  head.style.translate=e?`0 ${-e*70}px`:'';head.style.opacity=e?String(Math.max(0,1-e*1.3)):'';
  cta.style.translate=e?`0 ${e*40}px`:'';cta.style.opacity=e?String(Math.max(0,1-e*1.5)):'';sh.style.opacity=String(e*.45)};
 size();addEventListener('resize',()=>{size();upd()});document.fonts&&document.fonts.ready.then(size);setTimeout(()=>{size();upd()},1200);
