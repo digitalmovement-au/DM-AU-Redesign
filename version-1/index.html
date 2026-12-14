@@ -919,18 +919,17 @@ body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none
   .hero-b .lede{max-width:640px}
 }
 
-/* Hero background: smoky magenta ink on deep navy (in the style of digitalmovement.uk) */
+/* Hero background: subtle dot field that reacts to the cursor */
 .hero-b.has-video{background:#050b15!important}
 .hv{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  background:radial-gradient(45% 55% at 78% 40%,rgba(220,46,201,.28),transparent 70%),radial-gradient(40% 50% at 30% 85%,rgba(241,60,100,.2),transparent 70%),#050b15}
-.hv-fx{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
-.hv-fx.on{opacity:1}
-.hv-tint{position:absolute;inset:0;background:
-  radial-gradient(70% 80% at 20% 45%,rgba(5,11,21,.65),rgba(5,11,21,.2) 70%,transparent),
-  linear-gradient(180deg,rgba(5,11,21,.2) 0%,transparent 30%,rgba(5,11,21,.15) 75%,#050b15 100%)}
+  background:radial-gradient(50% 60% at 85% 30%,rgba(220,46,201,.10),transparent 70%),radial-gradient(45% 55% at 15% 95%,rgba(241,60,100,.07),transparent 70%),#050b15}
+.hv-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hv-glow{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(230,53,155,.16),rgba(220,46,201,.06) 55%,transparent);opacity:0;transition:opacity .6s ease;will-change:transform}
+.hv-glow.on{opacity:1}
+.hv-tint{position:absolute;inset:0;background:radial-gradient(70% 80% at 20% 45%,rgba(5,11,21,.55),transparent 75%),linear-gradient(180deg,transparent 70%,#050b15 100%)}
 .hero-b.has-video .clouds{display:none}
 .hero-b.has-video .hz-shade{z-index:6}
-@media (max-width:999px){.hv-tint{background:linear-gradient(180deg,rgba(5,11,21,.35),rgba(5,11,21,.5) 60%,#050b15)}}
 
 /* King Kong-style menu: blurred dark backdrop, one big centred list */
 .mx{background:rgba(10,12,22,.78)!important;backdrop-filter:blur(26px) saturate(1.1);-webkit-backdrop-filter:blur(26px) saturate(1.1)}
@@ -2032,6 +2031,27 @@ body{padding-bottom:0!important}
 .ws-track .ws-card:nth-child(even) .ws-meta{color:rgba(255,255,255,.85)!important}
 .ws-card .ws-go{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.28)!important;color:#fff}
 .ws-card:hover .ws-go{background:#fff!important;color:#0b1430!important}
+
+/* FAQ: keep the intro column in view while the questions scroll */
+@media (min-width:900px){.fq2-l{position:sticky!important;top:clamp(96px,14vh,140px);align-self:start}}
+
+/* Footer: larger text */
+.ft .ft-tag{font-size:18px!important}
+.ft ul{font-size:18px!important;gap:14px!important}
+.ft h5{font-size:20px!important}
+.ft .ft-bot{font-size:15px!important}
+.ci-kick{font-size:13.5px!important}
+.ci-p{font-size:clamp(17.5px,1.3vw,19px)!important}
+.ci-t small{font-size:16px!important}
+.ci-t b{font-size:clamp(18.5px,1.5vw,22px)!important}
+.ft-form h3 small{font-size:12px!important}
+.ft-form .fl input,.ft-form .fl select,.ft-form .fl textarea{font-size:16px!important}
+.ft-form .btn{font-size:14px!important}
+.ft-form .ok{font-size:16px!important}
+.ft .ft-tag{font-weight:500!important}
+.ft ul,.ft ul a,.ft ul span,.ci-p,.ci-t b{font-weight:600!important}
+.ft h5{font-weight:800!important}
+.ft .ft-bot,.ft .ft-bot a,.ft .ft-bot span{font-weight:500!important}
 </style>
 </head>
 <body>
@@ -2060,7 +2080,7 @@ body{padding-bottom:0!important}
 <main>
 
 <section class="hero hero-b has-video">
-  <div class="hv" aria-hidden="true"><canvas class="hv-fx"></canvas><span class="hv-tint"></span></div>
+  <div class="hv" aria-hidden="true"><canvas class="hv-fx"></canvas><span class="hv-glow"></span><span class="hv-tint"></span></div>
   <div class="hz-shade" aria-hidden="true"></div>
   <button type="button" class="scroll-cue" aria-label="Scroll down"><svg class="sc-arrow" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5 12l7 7 7-7"/></svg></button>
   <div class="wrap">
@@ -2867,36 +2887,26 @@ sh.style.opacity=String(e*.55);if(cl)cl.style.transform=`translateY(${e*60}px)`}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
 
 // Video banner: keep paused when not visible / reduced motion
-// Hero background: slow domain-warped smoke rendered in WebGL at reduced resolution
-(()=>{const cv=$('.hv-fx');if(!cv)return;const gl=cv.getContext('webgl',{alpha:false,antialias:false,premultipliedAlpha:false});if(!gl)return;
-const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-const fs=`precision mediump float;uniform vec2 r;uniform float t;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
-void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y*2.2;float T=t*.045;
-vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
-vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+.6*T),fbm(p+3.*q+vec2(8.3,2.8)-.4*T));
-float f=fbm(p+3.5*w);
-float smoke=smoothstep(.34,.88,f)*(.6+.5*length(w));
-float wisp=pow(smoothstep(.55,1.,fbm(p*2.+4.*w-T)),2.);
-vec3 base=vec3(.020,.043,.082);
-vec3 mag=vec3(.86,.18,.79),pink=vec3(.95,.24,.39),violet=vec3(.32,.10,.42);
-vec3 c=base+violet*smoothstep(.25,.8,f)*.9;
-c=mix(c,mix(mag,pink,clamp(q.x*1.4-.3,0.,1.)),clamp(smoke*.85,0.,.9));
-c+=vec3(1.,.55,.85)*wisp*.3;
-c*=.72+.45*smoothstep(0.,1.,uv.x);
-gl_FragColor=vec4(c,1.);}`;
-const sh=(k,src)=>{const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
-const a=sh(gl.VERTEX_SHADER,vs),b=sh(gl.FRAGMENT_SHADER,fs);if(!a||!b)return;const pr=gl.createProgram();gl.attachShader(pr,a);gl.attachShader(pr,b);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
-gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');
-const scale=.5,fit=()=>{const w=Math.max(1,Math.round(cv.clientWidth*scale)),hh=Math.max(1,Math.round(cv.clientHeight*scale));if(cv.width!==w||cv.height!==hh){cv.width=w;cv.height=hh;gl.viewport(0,0,w,hh)}gl.uniform2f(ur,cv.width,cv.height)};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now()-40000;let raf=0,vis=true;
-const draw=now=>{fit();gl.uniform1f(ut,(now-t0)/1000);gl.drawArrays(gl.TRIANGLES,0,3);if(!still&&vis)raf=requestAnimationFrame(draw)};
-draw(performance.now());cv.classList.add('on');addEventListener('resize',()=>{if(still)draw(performance.now())});
-if(!still&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>{vis=e.isIntersecting;cancelAnimationFrame(raf);if(vis)raf=requestAnimationFrame(draw)}).observe(cv);
-document.addEventListener('visibilitychange',()=>{if(still)return;cancelAnimationFrame(raf);if(!document.hidden&&vis)raf=requestAnimationFrame(draw)});})();
+// Hero background: faint dot grid; dots near the cursor ease away and light up, a soft glow trails the mouse
+(()=>{const cv=$('.hv-fx'),hero=$('.hero-b');if(!cv||!hero)return;const ctx=cv.getContext('2d');if(!ctx)return;const glow=$('.hv-glow');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,GAP=30,R=170;let W=0,H=0,dpr=1,dots=[],raf=0,vis=true;
+const m={x:-1e4,y:-1e4,tx:-1e4,ty:-1e4,in:false};
+const build=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);dots=[];
+  const ox=(W%GAP)/2,oy=(H%GAP)/2;for(let y=oy;y<=H;y+=GAP)for(let x=ox;x<=W;x+=GAP)dots.push({x,y,dx:0,dy:0,g:0})};
+const frame=t=>{const L=still?1:.12;m.x+=(m.tx-m.x)*L;m.y+=(m.ty-m.y)*L;ctx.clearRect(0,0,W,H);const T=t/1000;
+  if(glow)glow.style.transform=`translate(${m.x}px,${m.y}px)`;
+  for(const d of dots){const vx=d.x-m.x,vy=d.y-m.y,dist=Math.hypot(vx,vy);let k=m.in&&dist<R?1-dist/R:0;k=k*k*(3-2*k);
+    const push=k*14,tx=dist?vx/dist*push:0,ty=dist?vy/dist*push:0;const E=still?1:.14;d.dx+=(tx-d.dx)*E;d.dy+=(ty-d.dy)*E;d.g+=(k-d.g)*E;
+    const wave=still?0:.5+.5*Math.sin(d.x*.006+d.y*.004-T*.6);const a=.07+.05*wave+.55*d.g;
+    const r=1+.9*d.g;ctx.fillStyle=d.g>.02?`rgba(${255},${Math.round(200-120*d.g)},${Math.round(235-60*d.g)},${a})`:`rgba(200,205,235,${a})`;
+    ctx.beginPath();ctx.arc(d.x+d.dx,d.y+d.dy,r,0,6.283);ctx.fill()}
+  if(!still&&vis)raf=requestAnimationFrame(frame)};
+const kick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)};
+build();kick();addEventListener('resize',()=>{build();kick()});
+if(matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();m.tx=e.clientX-r.left;m.ty=e.clientY-r.top;if(!m.in){m.x=m.tx;m.y=m.ty;m.in=true;glow&&glow.classList.add('on')}if(still)kick()});
+  hero.addEventListener('pointerleave',()=>{m.in=false;glow&&glow.classList.remove('on');if(still)kick()})}
+if(!still&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>{vis=e.isIntersecting;vis?kick():cancelAnimationFrame(raf)}).observe(cv);
+document.addEventListener('visibilitychange',()=>{if(still)return;document.hidden?cancelAnimationFrame(raf):vis&&kick()});})();
 
 // Scroll cue
 (()=>{const c=$('.scroll-cue');if(!c)return;c.addEventListener('click',()=>{const h=c.closest('section');scrollTo({top:h.offsetTop+h.offsetHeight,behavior:'smooth'})});addEventListener('scroll',()=>c.classList.toggle('gone',scrollY>40),{passive:true})})();
