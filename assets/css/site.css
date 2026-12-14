@@ -2593,3 +2593,4 @@ body.at-bot .g-badge{opacity:0!important;pointer-events:none!important;transform
 @media (max-width:999px){.fd{grid-template-columns:1fr}.fd-ph{max-width:420px;width:100%;margin:0 auto}.fd-text{text-align:center}.fd-name{justify-content:center}.tm-grid{grid-template-columns:1fr 1fr}}
 .ws-cta{display:flex;justify-content:center;margin-top:clamp(20px,3vh,36px);padding-inline:20px}
 .cs-stage{overflow-x:clip}
+.cl-pin,.cl-pin .cl,section.cl{box-shadow:none!important}
