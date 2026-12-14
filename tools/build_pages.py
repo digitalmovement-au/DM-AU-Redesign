@@ -282,7 +282,22 @@ def main_for(slug, d, P, S):
     return '\n\n'.join(parts)
 
 
+def stamp_assets():
+    """Add ?v=<hash> to the shared CSS/JS links so browsers never use stale copies."""
+    import hashlib
+    h = hashlib.md5()
+    for f in ('assets/css/site.css', 'assets/js/site.js'):
+        h.update(open(os.path.join(ROOT, f), 'rb').read())
+    v = h.hexdigest()[:8]
+    ip = os.path.join(ROOT, 'index.html')
+    s = open(ip, encoding='utf-8').read()
+    s = re.sub(r'(assets/(?:css/site\.css|js/site\.js))(\?v=\w+)?', r'\1?v=' + v, s)
+    open(ip, 'w', encoding='utf-8').write(s)
+    return v
+
+
 def build():
+    stamp_assets()
     S = shared()
     for slug in SLUGS:
         d, P = parse(slug), PAGES[slug]

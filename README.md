@@ -13,6 +13,8 @@ Inner pages are generated: header, menu, reviews strip, footer and floating widg
 
     python3 tools/build_pages.py
 
+The build also stamps the CSS/JS links with a version number so browsers always load the latest styles.
+
 Live preview: https://digitalmovement-au.github.io/DM-AU-Redesign/
 
 (`version-1/` redirects to the homepage so older links keep working.)
