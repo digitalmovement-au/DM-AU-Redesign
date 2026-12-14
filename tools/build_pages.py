@@ -112,10 +112,15 @@ def shared():
     gj = s.index('<div class="sv-pin">')
     reviews = s[gi:gj].rstrip()
     foot = s[s.index('<footer class="ft">'):s.index('</body>')]
+    def sect(marker):
+        i = s.index(marker)
+        return s[i:s.index('</section>', i) + 10]
+    why = sect('<section class="why"')
+    team = sect('<section class="team2"')
     fi = s.index('<form class="dock rv" id="hero-form"')
     form = s[fi:s.index('</form>', fi) + 7]
     icons = re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>|<meta name="msapplication-TileImage"[^>]*>', s)
-    return dict(head_tail=head_tail, top=top, reviews=reviews, foot=foot, form=form, icons='\n'.join(icons))
+    return dict(head_tail=head_tail, top=top, reviews=reviews, foot=foot, form=form, why=why, team=team, icons='\n'.join(icons))
 
 
 def relink(chunk, slug):
@@ -141,6 +146,12 @@ def lede_for(slug, d):
     if slug == 'contact-us':
         return d['sections'][0]['paras'][0]
     return d['desc'] or ''
+
+
+def meta_desc(t, n=158):
+    """First sentence, kept under ~160 characters for search results."""
+    first = re.split(r'(?<=[.!?])\s', t)[0]
+    return first if len(first) <= n else first[:n - 1].rsplit(' ', 1)[0] + '…'
 
 
 def hero(slug, d, P, S):
@@ -467,6 +478,8 @@ def main_for(slug, d, P, S):
         parts.append(split(s0, '2025/10/who-2.png', kick='Why Digital Movement'))
         parts.append(split(s1, '2025/10/who-3.png', rev=True, tint=True, kick='Our team', drop_first=True))
         parts.append(text_band(s2, 'Who we are'))
+        parts.append(relink(S['why'], slug))
+        parts.append(relink(S['team'], slug))
         parts.append(relink(S['reviews'], slug))
         parts.append(cta_band())
     elif slug == 'contact-us':
@@ -508,7 +521,7 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {S["icons"]}
 <title>{e(d["title"])}</title>
-<meta name="description" content="{html.escape(d["desc"] or lede_for(slug, d))}">
+<meta name="description" content="{html.escape(d["desc"] or meta_desc(lede_for(slug, d)))}">
 {S["head_tail"].replace('href="assets/', 'href="../assets/')}</head>
 <body class="{body_cls}">
 
