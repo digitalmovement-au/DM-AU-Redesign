@@ -2178,9 +2178,8 @@ section.cl{padding-bottom:clamp(90px,13vh,140px)!important}
 .fq2 summary{gap:14px}
 @media (min-width:900px){.fq2-a{padding-left:4px!important}}
 
-/* Leave room under the footer so the Google badge never covers the copyright line */
-.ft .ft-bot{padding-bottom:calc(22px + 96px)!important}
-@media (max-width:640px){.ft .ft-bot{padding-bottom:170px!important}}
+/* Google badge steps aside only when the copyright row is on screen */
+body.at-bot .g-badge{opacity:0!important;pointer-events:none!important;transform:translateY(16px)!important}
 
 /* Services + Reviews headings: same style as "Industries we serve" */
 .sv-head,.gr-head{text-align:center}
@@ -3198,6 +3197,9 @@ document.querySelectorAll('a[href="#ft-form"]').forEach(a=>a.addEventListener('c
   f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#ft-form');
   const first=f.querySelector('input:not([type=hidden]),select,textarea');if(first)setTimeout(()=>first.focus({preventScroll:true}),700)}));
 
+
+// Google badge: hide while the copyright row is visible so it never covers it
+(()=>{const r=document.querySelector('.ft-bot');if(!r||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>document.body.classList.toggle('at-bot',e.isIntersecting),{threshold:0}).observe(r)})();
 </script>
 </body>
 </html>
