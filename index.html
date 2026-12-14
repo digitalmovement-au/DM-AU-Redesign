@@ -2080,17 +2080,15 @@ section.cl{padding-bottom:clamp(90px,13vh,140px)!important}
 .ft-ci .ci-t small{color:rgba(255,255,255,.75)!important}
 .ft-ci .ci-kick{color:#ffb3d6!important}
 
-/* Get In Touch: split background - black behind the contact details, brand gradient behind the form */
+/* Get In Touch: one smooth gradient - black on the left blending into brand colours on the right */
 .ft-ci{background:
-  linear-gradient(90deg,#0f0a1c 0,#0f0a1c 49%,transparent 49%),
-  radial-gradient(45% 65% at 90% 15%,rgba(255,106,77,.38),transparent 70%),
-  radial-gradient(50% 70% at 75% 100%,rgba(241,60,100,.55),transparent 70%),
-  linear-gradient(125deg,#3a1458 45%,#8a1f86 62%,#d02e9c 82%,#f13c64 100%)!important}
+  radial-gradient(40% 60% at 92% 12%,rgba(255,106,77,.32),transparent 70%),
+  radial-gradient(45% 65% at 80% 100%,rgba(241,60,100,.45),transparent 70%),
+  linear-gradient(100deg,#0f0a1c 0%,#0f0a1c 22%,#1f0f3a 40%,#4a1668 56%,#9a2290 74%,#dc2e9f 90%,#f13c64 100%)!important}
 .ft-ci::before{-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 45%)!important;mask-image:linear-gradient(90deg,#000 0%,transparent 45%)!important}
 @media (max-width:999px){.ft-ci{background:
-  linear-gradient(180deg,#0f0a1c 0,#0f0a1c var(--ci-split,50%),transparent var(--ci-split,50%)),
-  radial-gradient(70% 40% at 100% 100%,rgba(255,106,77,.35),transparent 70%),
-  linear-gradient(160deg,#3a1458 40%,#a8248f 70%,#f13c64 100%)!important}}
+  radial-gradient(70% 35% at 100% 100%,rgba(255,106,77,.32),transparent 70%),
+  linear-gradient(175deg,#0f0a1c 0%,#0f0a1c 25%,#2a0f4a 48%,#7a1c80 68%,#d02e9c 88%,#f13c64 100%)!important}}
 
 /* FAQ: compact dark "Still have a question?" card */
 .fq2-card{width:fit-content;max-width:100%;padding:26px 28px!important;border:1px solid rgba(255,255,255,.08)!important;
@@ -3156,10 +3154,6 @@ document.querySelectorAll('a[href="#ft-form"]').forEach(a=>a.addEventListener('c
   f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#ft-form');
   const first=f.querySelector('input:not([type=hidden]),select,textarea');if(first)setTimeout(()=>first.focus({preventScroll:true}),700)}));
 
-// Get In Touch (mobile): end the black panel where the form starts
-(()=>{const ci=document.querySelector('.ft-ci'),f=document.getElementById('ft-form');if(!ci||!f)return;
-const set=()=>{const a=ci.getBoundingClientRect(),b=f.getBoundingClientRect();ci.style.setProperty('--ci-split',Math.max(0,Math.round(b.top-a.top-40))+'px')};
-addEventListener('resize',set);addEventListener('load',set);document.fonts&&document.fonts.ready.then(set);set()})();
 </script>
 </body>
 </html>
