@@ -2150,6 +2150,29 @@ section.cl{padding-bottom:clamp(90px,13vh,140px)!important}
   .fq2-l .fq2-sub{margin-left:auto;margin-right:auto}
   .fq2-l .fq2-card{text-align:left}
 }
+
+/* Floating Google rating badge (bottom left) */
+.g-badge{position:fixed;left:clamp(14px,1.8vw,26px);bottom:clamp(14px,2.4vh,26px);z-index:57;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:20px;text-decoration:none;color:#0b1430;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#f13c64,#e6359b 50%,#dc2ec9) border-box;border:1.5px solid transparent;
+  box-shadow:0 18px 40px -18px rgba(11,20,48,.55),0 0 0 5px rgba(255,255,255,.35);
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s,opacity .35s;animation:gbIn .7s cubic-bezier(.2,.9,.3,1.2) .8s backwards}
+.g-badge:hover,.g-badge:focus-visible{transform:translateY(-4px);box-shadow:0 26px 50px -18px rgba(230,53,155,.55),0 0 0 5px rgba(241,60,100,.14)}
+.gb-g{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;
+  box-shadow:inset 0 0 0 1px #eee8f1}
+.gb-g::before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:3px;background:conic-gradient(#4285F4 0 25%,#34A853 0 50%,#FBBC05 0 75%,#EA4335 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.gb-g svg{width:24px;height:24px}
+.gb-tx{display:flex;flex-direction:column;gap:2px;line-height:1.1}
+.gb-top{display:flex;align-items:center;gap:7px}
+.gb-score{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.gb-stars{font-size:15px;letter-spacing:1px;background:linear-gradient(90deg,#ffb400,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gb-sub{font-size:12px;font-weight:600;color:#5d6886}.gb-sub b{color:#0b1430;font-weight:800}
+.gb-ar{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:linear-gradient(135deg,#f13c64,#dc2ec9);margin-left:2px;transition:transform .3s}
+.g-badge:hover .gb-ar{transform:rotate(45deg)}
+@keyframes gbIn{from{opacity:0;transform:translateY(20px) scale(.92)}to{opacity:1;transform:none}}
+body.at-ft .g-badge{opacity:0;pointer-events:none;transform:translateY(16px)}
+@media (max-width:640px){.g-badge{bottom:86px;left:12px;padding:8px 10px 8px 8px;gap:9px;border-radius:16px}.gb-g{width:36px;height:36px}.gb-g svg{width:20px;height:20px}.gb-score{font-size:18px}.gb-stars{font-size:13px}.gb-sub{font-size:11px}.gb-ar{display:none}}
+@media (prefers-reduced-motion:reduce){.g-badge{animation:none}}
 </style>
 </head>
 <body>
@@ -2922,7 +2945,7 @@ section.cl{padding-bottom:clamp(90px,13vh,140px)!important}
 <button type="button" class="to-top" data-top aria-label="Back to top"><svg class="tt-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="tt-track"/><circle cx="24" cy="24" r="21" class="tt-prog"/></svg><svg class="tt-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
 <div class="mbar" aria-label="Quick actions"><a href="tel:1300988161" class="btn btn-line">Call now</a><button class="btn btn-coral" data-open-modal>Get proposal</button></div>
 <button class="quote-tab" data-open-modal aria-label="Free audit – get in touch"><span class="dot">←</span><b>Need a free audit?</b><small>Get in touch</small></button>
-<div class="g-widget" aria-label="Google Rating 5.0, based on 100 reviews"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><div><div style="font-weight:700">Google Rating</div><b>5.0</b> <span class="stars">★★★★★</span><div style="color:#5d6886">Based on 100 reviews</div></div></div>
+<a class="g-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Digital+Movement+Level+3+480+Collins+Street+Melbourne" target="_blank" rel="noopener" aria-label="Google rating 5.0 out of 5, based on 100 reviews. Opens Google reviews in a new tab"><span class="gb-g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><span class="gb-tx"><span class="gb-top"><b class="gb-score">5.0</b><span class="gb-stars" aria-hidden="true">★★★★★</span></span><span class="gb-sub">Google Rating · <b>100 reviews</b></span></span><span class="gb-ar" aria-hidden="true">↗</span></a>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
   <form data-form>
@@ -2950,7 +2973,7 @@ st.innerHTML=st.textContent.split(' ').map(w=>`<span class="w${/GUARANTEES|REAL|
 const words=$$('.w',st);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const light=()=>{if(reduce){words.forEach(w=>w.classList.add('lit'));return}const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<n))};
-const onScroll=()=>{light();const past=scrollY>innerHeight*.7;$('.g-widget').classList.toggle('show',past);$('.quote-tab').classList.toggle('show',past);$('.mbar').classList.toggle('show',past)};
+const onScroll=()=>{light();const past=scrollY>innerHeight*.7;$('.quote-tab').classList.toggle('show',past);$('.mbar').classList.toggle('show',past)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // Circular video sound toggle
 const vid=$('#dmvid'),snd=$('#sound');
