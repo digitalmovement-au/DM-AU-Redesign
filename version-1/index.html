@@ -923,6 +923,17 @@ body.in-c .quote-tab,body.in-c .g-widget{opacity:0!important;pointer-events:none
 .hero-b.has-video{background:#050b15!important}
 .hv{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   background:radial-gradient(50% 60% at 85% 30%,rgba(220,46,201,.10),transparent 70%),radial-gradient(45% 55% at 15% 95%,rgba(241,60,100,.07),transparent 70%),#050b15}
+/* Brand-colour glows behind the dots: fade in on load, then drift slowly */
+.hv-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:0;will-change:transform;mix-blend-mode:screen}
+.hv-blob.b1{width:58vw;height:58vw;max-width:900px;max-height:900px;right:-12vw;top:-22vw;background:radial-gradient(closest-side,rgba(220,46,201,.55),rgba(220,46,201,0));animation:hvIn 1.8s ease .1s forwards,hvA 22s ease-in-out 1.9s infinite alternate}
+.hv-blob.b2{width:46vw;height:46vw;max-width:720px;max-height:720px;right:14vw;bottom:-20vw;background:radial-gradient(closest-side,rgba(241,60,100,.5),rgba(241,60,100,0));animation:hvIn 1.8s ease .4s forwards,hvB 26s ease-in-out 2.2s infinite alternate}
+.hv-blob.b3{width:34vw;height:34vw;max-width:520px;max-height:520px;left:-8vw;top:8vh;background:radial-gradient(closest-side,rgba(255,106,77,.28),rgba(255,106,77,0));animation:hvIn 1.8s ease .7s forwards,hvC 30s ease-in-out 2.5s infinite alternate}
+@keyframes hvIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes hvA{from{transform:none}to{transform:translate(-9vw,7vh) scale(1.12)}}
+@keyframes hvB{from{transform:none}to{transform:translate(10vw,-9vh) scale(.9)}}
+@keyframes hvC{from{transform:none}to{transform:translate(6vw,10vh) scale(1.15)}}
+@media (max-width:999px){.hv-blob.b1{width:110vw;height:110vw;right:-50vw;top:-40vw}.hv-blob.b2{width:90vw;height:90vw;right:-30vw;bottom:-30vw}.hv-blob.b3{display:none}}
+@media (prefers-reduced-motion:reduce){.hv-blob{animation:none!important;opacity:1}}
 .hv-fx{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hv-glow{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(230,53,155,.16),rgba(220,46,201,.06) 55%,transparent);opacity:0;transition:opacity .6s ease;will-change:transform}
@@ -2080,7 +2091,7 @@ body{padding-bottom:0!important}
 <main>
 
 <section class="hero hero-b has-video">
-  <div class="hv" aria-hidden="true"><canvas class="hv-fx"></canvas><span class="hv-glow"></span><span class="hv-tint"></span></div>
+  <div class="hv" aria-hidden="true"><span class="hv-blob b1"></span><span class="hv-blob b2"></span><span class="hv-blob b3"></span><canvas class="hv-fx"></canvas><span class="hv-glow"></span><span class="hv-tint"></span></div>
   <div class="hz-shade" aria-hidden="true"></div>
   <button type="button" class="scroll-cue" aria-label="Scroll down"><svg class="sc-arrow" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5 12l7 7 7-7"/></svg></button>
   <div class="wrap">
