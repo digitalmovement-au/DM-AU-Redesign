@@ -2008,10 +2008,10 @@ body{padding-bottom:0!important}
 @media (max-width:999px){.ws-grid{grid-template-columns:1fr 1fr!important}}
 @media (max-width:600px){.ws-grid{grid-template-columns:1fr!important}}
 
-/* Showcase: auto-scrolling row, right to left, pauses on hover */
+/* Showcase: auto-scrolling row, right to left; keeps moving on hover, pauses only for keyboard focus */
 .ws-grid{display:block!important;overflow:hidden!important;padding:10px 0 34px!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .ws-track{display:flex;gap:20px;width:max-content;animation:wsMarq 70s linear infinite}
-.ws-grid:hover .ws-track,.ws-track:focus-within{animation-play-state:paused}
+.ws-track:focus-within{animation-play-state:paused}
 @keyframes wsMarq{to{transform:translateX(calc(-50% - 10px))}}
 .ws-card{width:clamp(300px,25vw,380px)!important;height:clamp(420px,54vh,500px)!important;flex:none!important;animation:none!important}
 @media (max-width:600px){.ws-card{width:78vw!important;height:420px!important}.ws-track{animation-duration:55s}}
