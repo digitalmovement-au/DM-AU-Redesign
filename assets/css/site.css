@@ -2316,3 +2316,44 @@ body.at-bot .g-badge{opacity:0!important;pointer-events:none!important;transform
 .ph-lede,.ph-card p{font-weight:500!important}
 .ip-sec .btn-line{color:#0b1430!important;border-color:#d9cfe2!important;background:#fff!important}
 .ip-sec .btn-line:hover{background:#0b1430!important;color:#fff!important;border-color:#0b1430!important}
+
+/* Banner form on inner pages: same styles as the homepage banner form, scoped to .ph */
+.ph .dock{width:100%}
+@media (max-width:640px){.ph .dock{margin-top:22px}}
+.ph .dock{max-width:1040px;width:100%}
+@media (min-width:1000px){.ph .dock{display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:none;width:100%;margin:0;padding:clamp(22px,3.6vh,34px) clamp(22px,2.4vw,32px);border-radius:28px;text-align:left}}
+@media (min-width:1000px){.ph .dock h2{font-size:clamp(20px,3vh,26px);line-height:1.15;letter-spacing:-.02em;margin-bottom:6px}}
+@media (min-width:1000px){.ph .dock h2 small{font-size:11px;margin-bottom:8px}}
+@media (min-width:1000px){.ph .dock .btn{height:58px;width:100%;margin-top:4px}}
+@media (min-width:1000px){.ph .dock .fl input{padding:24px 16px 10px}}
+.ph .dock .fl input,.ph .dock .fl select,.ph .dock .fl textarea{padding:24px 14px 8px;font-size:14.5px;border-radius:14px}
+.ph .dock .fl select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2304112e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;color:var(--ink)}
+.ph .dock .fl select:invalid{color:#8a93ad}
+.ph .dock .fl textarea{resize:vertical;min-height:58px;line-height:1.4;display:block}
+.ph .dock .fl span{left:14px;top:8px;font-size:10px}
+@media (min-width:1000px){.ph .dock{gap:12px!important;padding:clamp(20px,3vh,30px) clamp(20px,2.2vw,30px)!important}}
+@media (min-width:1000px){.ph .dock .fl textarea{min-height:clamp(44px,7vh,70px)}}
+.ph .dock .fl select option{color:#0b1430;background:#fff}
+.ph .dock .fl select option[value=""]{color:#5d6886}
+.ph .dock .fl select:invalid{color:#5d6886!important}
+@media (max-width:999px){.ph .dock h2,.ph .dock h2 small{text-align:center!important}}
+.ph .dock .btn-coral:has(.ar){justify-content:center;padding-left:46px!important;gap:0}
+.ph .dock .btn-coral:has(.ar) .ar{position:absolute;right:6px;top:50%;translate:0 -50%}
+.ph .dock .btn-coral:has(.ar){padding-right:46px!important}
+
+/* Inner pages: banner form + featured client strip */
+.ph-side{max-width:540px}
+.ph-form .dock{margin:0!important;box-shadow:0 40px 80px -40px rgba(12,6,34,.8),0 0 0 8px rgba(255,255,255,.14)!important}
+.ph-form .dock h2{text-align:left}
+.ph .ph-chips{margin-top:28px;max-width:560px}
+@media (max-width:999px){.ph-side{max-width:620px;width:100%}.ph .ph-chips{margin-left:auto;margin-right:auto;text-align:left}}
+.ip-feat{position:relative;z-index:3;background:#fff;padding:clamp(28px,4vh,44px) 0 0}
+.ip-feat-card{display:grid;grid-template-columns:auto 220px minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4vw,36px);padding:18px clamp(18px,2.4vw,30px);border-radius:26px;background:#fbf5fa;border:1px solid #f1e6ef}
+.ip-feat-logo{height:64px;display:grid;place-items:center;background:#fff;border-radius:16px;padding:8px 14px;border:1px solid #f1e6ef}
+.ip-feat-logo img{max-height:48px;max-width:100%;object-fit:contain}
+.ip-feat-card p{color:#3d4763;font-size:15.5px;line-height:1.55;margin:0}
+.ip-feat-card .btn{white-space:nowrap}
+@media (max-width:899px){.ip-feat-card{grid-template-columns:1fr;text-align:center;justify-items:center}.ip-feat-logo{width:220px}}
+.ip-contact .ft-ci{display:none!important}
+.ip-contact .ft-ci + .ft-grid{border-top:0!important}
+#hero-form{scroll-margin-top:110px}

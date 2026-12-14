@@ -98,8 +98,10 @@ def shared():
     gj = s.index('<div class="sv-pin">')
     reviews = s[gi:gj].rstrip()
     foot = s[s.index('<footer class="ft">'):s.index('</body>')]
+    fi = s.index('<form class="dock rv" id="hero-form"')
+    form = s[fi:s.index('</form>', fi) + 7]
     icons = re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>|<meta name="msapplication-TileImage"[^>]*>', s)
-    return dict(head_tail=head_tail, top=top, reviews=reviews, foot=foot, icons='\n'.join(icons))
+    return dict(head_tail=head_tail, top=top, reviews=reviews, foot=foot, form=form, icons='\n'.join(icons))
 
 
 def relink(chunk, slug):
@@ -127,23 +129,16 @@ def lede_for(slug, d):
     return d['desc'] or ''
 
 
-def hero(slug, d, P):
+def hero(slug, d, P, S):
     lede = lede_for(slug, d)
-    side = ''
+    side = f'<div class="ph-form">{S["form"]}</div>'
+    chips = ''
     if slug == 'contact-us':
-        side = ('<div class="ph-chips">'
+        chips = ('<div class="ph-chips">'
                 f'<a class="ph-chip" href="tel:1300988161"><i>{ICON["phone"]}</i><span><small>Call us</small><b>1300 988 161</b></span></a>'
                 f'<a class="ph-chip" href="mailto:office@digitalmovement.com.au"><i>{ICON["mail"]}</i><span><small>Email us</small><b>office@digitalmovement.com.au</b></span></a>'
                 f'<a class="ph-chip" href="https://www.google.com/maps/search/?api=1&amp;query=Level+3%2C+480+Collins+Street+Melbourne+VIC+3000" target="_blank" rel="noopener"><i>{ICON["pin"]}</i><span><small>Visit us</small><b>Level 3, 480 Collins Street, Melbourne VIC 3000</b></span></a>'
                 '</div>')
-    elif d['featured']:
-        f = d['featured']
-        visit = (f'<a class="btn btn-coral" href="{f["url"]}" target="_blank" rel="noopener">Visit website <span class="ar">↗</span></a>' if f.get('url') else '')
-        side = (f'<div class="ph-card"><small>Featured client</small>'
-                f'<div class="ph-logo"><img src="{UP}{f["logo"]}" alt="{e(f["name"])}" loading="eager"></div>'
-                f'<p>{e(f["text"])}</p>{visit}</div>')
-    elif P.get('side_art'):
-        side = f'<div class="ph-art"><img src="{UP}{P["side_art"]}" alt="" loading="eager"></div>'
     cta = ('<a class="btn btn-coral" href="#ft-form">Get a free proposal <span class="ar">↗</span></a>'
            f'<a class="btn btn-line" href="tel:1300988161">{PHONE} Call 1300 988 161</a>')
     return f'''<section class="ph" aria-labelledby="ph-title">
@@ -154,9 +149,26 @@ def hero(slug, d, P):
       <span class="ip-kick ph-kick">{e(P["kick"])}</span>
       <h1 id="ph-title" class="ph-h1">{P["h1"]}</h1>
       <p class="ph-lede">{e(lede)}</p>
-      <div class="ph-cta">{cta}</div>
+      <div class="ph-cta">{cta}</div>{chips}
     </div>
     <div class="ph-side">{side}</div>
+  </div>
+</section>'''
+
+
+def featured(d):
+    f = d.get('featured')
+    if not f:
+        return ''
+    visit = (f'<a class="btn btn-coral" href="{f["url"]}" target="_blank" rel="noopener">Visit website <span class="ar">↗</span></a>' if f.get('url') else '')
+    return f'''<section class="ip-feat" aria-label="Featured client">
+  <div class="ip-in">
+    <div class="ip-feat-card">
+      <span class="ip-kick">Featured client</span>
+      <div class="ip-feat-logo"><img src="{UP}{f["logo"]}" alt="{e(f["name"])}" loading="lazy" decoding="async"></div>
+      <p>{e(f["text"])}</p>
+      {visit}
+    </div>
   </div>
 </section>'''
 
@@ -249,7 +261,7 @@ def text_band(sec, kick):
 
 
 def main_for(slug, d, P, S):
-    parts = [hero(slug, d, P)]
+    parts = [hero(slug, d, P, S), featured(d)]
     secs = d['sections']
     if slug == 'who-we-are':
         s0, s1, s2 = secs[0], secs[1], secs[2]
@@ -295,6 +307,8 @@ def build():
 </html>
 '''
         os.makedirs(os.path.join(ROOT, slug), exist_ok=True)
+        if slug == 'contact-us':
+            page = page.replace('href="#ft-form"', 'href="#hero-form"')
         open(os.path.join(ROOT, slug, 'index.html'), 'w', encoding='utf-8').write(page)
         print('built', slug)
 
