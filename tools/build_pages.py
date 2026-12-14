@@ -357,6 +357,108 @@ def text_band(sec, kick):
 </section>'''
 
 
+# ---------------------------------------------------------------------------
+# v3 section layouts: calmer, editorial (no numbered cards, badges or labels)
+# ---------------------------------------------------------------------------
+TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+
+
+def _more(paras, bullets=(), after=()):
+    inner = prose(list(paras)) if paras else ''
+    if bullets:
+        inner += '<ul class="ip-ticks">' + ''.join(f'<li>{e(b)}</li>' for b in bullets) + '</ul>'
+    if after:
+        inner += prose(list(after))
+    if not inner:
+        return ''
+    return (f'<details class="ip-more"><summary><span class="m-open">Read more</span><span class="m-close">Show less</span></summary>'
+            f'<div class="ip-more-body">{inner}</div></details>')
+
+
+def split(sec, img, rev=False, tint=False, kick='', drop_first=False, bullets_inline=True):
+    paras = sec['paras'][1:] if drop_first else sec['paras']
+    lead, rest = (paras[0], paras[1:]) if paras else ('', [])
+    media = f'<figure class="ip-pic"><img src="{UP}{img}" alt="" loading="lazy" decoding="async"></figure>' if img else ''
+    return f'''<section class="ip-sec ip-ed{' tint' if tint else ''}">
+  <div class="ip-in ip-ed-grid{' rev' if rev else ''}">
+    <div class="ip-ed-text">
+      <h2 class="ip-title">{split_title(sec["h"])}</h2>
+      <p class="ip-ed-lead">{e(lead)}</p>
+      {_more(rest, sec['bullets'] if bullets_inline else (), sec.get('after', []))}
+      <div class="ip-actions">{btns()}</div>
+    </div>
+    {media}
+  </div>
+</section>'''
+
+
+def benefits(sec, kick=''):
+    lead = ''.join(f'<p>{e(p)}</p>' for p in sec['paras'])
+    note = ''.join(f'<p class="ip-note">{e(t)}</p>' for t in sec.get('after', []) + ([sec['cta']] if sec.get('cta') else []))
+    items = ''.join(f'<li>{TICK}<span>{e(t)}</span></li>' for t in sec['bullets'])
+    return f'''<section class="ip-list-sec">
+  <div class="ip-in ip-list-grid">
+    <div class="ip-list-intro">
+      <h2 class="ip-title">{split_title(sec["h"])}</h2>
+      <div class="ip-list-lead">{lead}</div>
+      {note}
+      <div class="ip-actions"><a class="btn btn-coral" href="#ft-form">Get a free proposal <span class="ar">↗</span></a></div>
+      <p class="ip-rating"><b>5.0</b> <span aria-hidden="true">★★★★★</span> from 100 Google reviews</p>
+    </div>
+    <ul class="ip-list">{items}</ul>
+  </div>
+</section>'''
+
+
+def process(sec, slug):
+    lead = ''.join(f'<p class="ip-lead">{e(p)}</p>' for p in sec['paras'])
+    rows = []
+    for i, st in enumerate(sec['steps']):
+        paras = st['paras']
+        first, rest = (paras[0], paras[1:]) if paras else ('', [])
+        img = f'<figure class="ip-pic sm"><img src="{UP}{st["img"]}" alt="" loading="lazy" decoding="async"></figure>' if st['img'] else ''
+        cta = f'<a class="ip-link" href="#ft-form">{e(st["cta"])} <span aria-hidden="true">→</span></a>' if st.get('cta') else ''
+        show_list = st['bullets'] and not rest
+        visible_list = ('<ul class="ip-ticks">' + ''.join(f'<li>{e(b)}</li>' for b in st['bullets']) + '</ul>') if show_list else ''
+        rows.append(f'''<article class="ip-row{' rev' if i % 2 else ''}">
+      {img}
+      <div class="ip-row-text">
+        <h3>{e(st["h"])}</h3>
+        <p>{e(first)}</p>{visible_list}
+        {_more(rest, () if show_list else st['bullets'], st.get('after', []))}
+        {cta}
+      </div>
+    </article>''')
+    return f'''<section class="ip-sec tint ip-proc">
+  <div class="ip-in">
+    <div class="ip-head"><h2 class="ip-title">{split_title(sec["h"])}</h2>{lead}</div>
+    <div class="ip-rows">{''.join(rows)}</div>
+  </div>
+</section>'''
+
+
+def text_band(sec, kick=''):
+    paras = ''.join(f'<p>{e(p)}</p>' for p in sec['paras'])
+    return f'''<section class="ip-list-sec">
+  <div class="ip-in ip-band">
+    <h2 class="ip-title">{split_title(sec["h"])}</h2>
+    <div class="ip-band-text">{paras}<div class="ip-actions"><a class="btn btn-coral" href="#ft-form">Get a free proposal <span class="ar">↗</span></a></div></div>
+  </div>
+</section>'''
+
+
+def cta_band():
+    return f'''<section class="ip-ctaw">
+  <div class="ip-in">
+    <div class="ip-cta">
+      <h2>Ready to rapidly grow your business? <span>Book a free consultation!</span></h2>
+      <p>With the best digital marketing agency in your corner, your growth is guaranteed</p>
+      <div class="ip-actions">{btns(light=True)}</div>
+    </div>
+  </div>
+</section>'''
+
+
 def main_for(slug, d, P, S):
     parts = [hero(slug, d, P, S)]
     secs = d['sections']

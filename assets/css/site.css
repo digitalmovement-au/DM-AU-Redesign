@@ -2466,3 +2466,57 @@ body.at-bot .g-badge{opacity:0!important;pointer-events:none!important;transform
 .ip-bento-proof .st{color:#ffd36b;letter-spacing:2px;font-size:16px}
 .ip-bento-proof small{color:rgba(255,255,255,.85);font-size:13.5px;font-weight:600}
 @media (max-width:999px){.ip-bento-proof{justify-content:center}}
+
+/* ===== Inner pages v3: editorial, restrained ===== */
+.ip-title{font-size:clamp(34px,3.6vw,54px)}
+/* intro */
+.ip-ed-lead{border:0!important;border-image:none!important;padding-left:0!important;font-size:clamp(18px,1.4vw,21px);line-height:1.65;color:#1c2540;font-weight:400}
+.ip-pic{margin:0;border-radius:28px;background:#f6f1f7;padding:clamp(24px,3vw,48px);display:grid;place-items:center}
+.ip-pic img{display:block;max-width:100%;max-height:400px;height:auto;object-fit:contain}
+.ip-pic.sm img{max-height:320px}
+.ip-ed-grid.rev .ip-pic{order:-1}
+@media (max-width:899px){.ip-ed-grid.rev .ip-pic{order:0}}
+/* read more: plain text link */
+.ip-more summary{gap:6px;font-size:14px;letter-spacing:0;text-transform:none;font-weight:700;color:#c0267f;border-bottom:1px solid rgba(192,38,127,.35);padding:2px 0}
+.ip-more summary::after{content:"↓";font-size:13px;transition:transform .25s}
+.ip-more[open] summary::after{transform:rotate(180deg)}
+.ip-more summary i{display:none}
+.ip-more-body{padding-top:4px}
+/* benefits: heading + ruled checklist */
+.ip-list-sec{position:relative;padding:clamp(90px,13vh,140px) 0;background:#0b1430;color:#fff}
+.ip-list-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,6vw,120px);align-items:start}
+.ip-list-intro{position:sticky;top:110px}
+.ip-list-sec .ip-title{color:#fff}
+.ip-list-lead p{color:rgba(255,255,255,.78);font-size:clamp(16px,1.2vw,18px);line-height:1.7;margin-top:18px}
+.ip-note{margin-top:16px;color:#fff;font-weight:600}
+.ip-list-intro .ip-actions{margin-top:30px}
+.ip-rating{margin-top:22px;color:rgba(255,255,255,.7);font-size:14px}
+.ip-rating b{color:#fff;font-size:16px}
+.ip-rating span{color:#ffc542;letter-spacing:1px}
+.ip-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.ip-list li{display:flex;align-items:flex-start;gap:16px;padding:22px 4px;border-bottom:1px solid rgba(255,255,255,.14);font-size:clamp(17px,1.35vw,21px);font-weight:600;line-height:1.4}
+.ip-list li svg{flex:none;width:22px;height:22px;margin-top:3px;fill:none;stroke:#f36fb1;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:899px){.ip-list-grid{grid-template-columns:1fr}.ip-list-intro{position:static;text-align:center}.ip-list-intro .ip-actions{justify-content:center}}
+/* band text (who we are) */
+.ip-band{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,120px);align-items:start}
+.ip-band-text p{color:rgba(255,255,255,.8);font-size:clamp(16px,1.2vw,18px);line-height:1.75;margin-top:16px}
+.ip-band-text p:first-child{margin-top:0;color:#fff;font-size:clamp(18px,1.4vw,21px)}
+@media (max-width:899px){.ip-band{grid-template-columns:1fr}}
+/* process: alternating rows */
+.ip-proc .ip-head{text-align:left;max-width:none;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,6vw,120px);align-items:end;margin:0 0 clamp(50px,8vh,90px)}
+.ip-proc .ip-head .ip-lead{margin:0;max-width:none}
+.ip-rows{display:grid;gap:clamp(60px,10vh,110px)}
+.ip-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:center}
+.ip-row.rev .ip-pic{order:2}
+.ip-row-text h3{font-size:clamp(24px,2.2vw,34px);line-height:1.15;letter-spacing:-.02em;color:#0b1430}
+.ip-row-text>p{margin-top:16px;color:#3d4763;font-size:clamp(16px,1.15vw,17.5px);line-height:1.75}
+.ip-row-text .ip-more{margin-top:14px}
+.ip-row-text .ip-link{display:inline-block;margin-top:18px;font-weight:700;font-size:15px;color:#0b1430;text-decoration:none;border-bottom:2px solid #e6359b;padding-bottom:2px}
+.ip-row-text .ip-link:hover{color:#c0267f}
+.ip-proc .ip-pic{background:#fff;border:1px solid #efe6f0}
+@media (max-width:899px){.ip-proc .ip-head{grid-template-columns:1fr;text-align:center}.ip-row{grid-template-columns:1fr;gap:24px}.ip-row.rev .ip-pic{order:0}}
+/* CTA band: quieter */
+.ip-cta::before{display:none!important}
+.ip-cta{background:linear-gradient(115deg,#3a1458 0%,#8a1f86 45%,#d02e9c 80%,#f13c64 100%)!important;box-shadow:none!important}
+/* softer header on inner page buttons in light sections */
+.ip-ticks li{font-weight:500}
