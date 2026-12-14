@@ -1,8 +1,10 @@
 # Digital Movement – Homepage Redesign
 
-A homepage concept for https://digitalmovement.com.au/, built as one self-contained HTML page: `version-1/index.html`.
+A homepage concept for https://digitalmovement.com.au/, built as one self-contained HTML page: `index.html` at the repo root.
 
-Live preview: https://digitalmovement-au.github.io/DM-AU-Redesign/version-1/
+Live preview: https://digitalmovement-au.github.io/DM-AU-Redesign/
+
+(`version-1/` redirects to the homepage so older links keep working.)
 
 ## Content
 All copy, contact details, links and images come from the live site. No testimonials, logos or statistics were added.
