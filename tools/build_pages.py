@@ -39,6 +39,20 @@ ICON = {
 
 e = lambda t: html.escape(t, quote=False)
 
+_I = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>'
+BEN_ICONS = [
+    _I('<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>'),                       # trending up
+    _I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'),  # target
+    _I('<path d="M4 20h16"/><path d="M7 16V10"/><path d="M12 16V6"/><path d="M17 16v-4"/>'),  # chart
+    _I('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>'),  # star
+    _I('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),                # search
+    _I('<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/>'),  # megaphone
+    _I('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>'),  # users
+    _I('<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/>'),  # rocket
+]
+BADGE_STAR = _I('<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>')
+BADGE_SHIELD = _I('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>')
+
 
 def tidy(t):
     """Light copy-edit: the live site shouts single words in capitals; keep them but fix spacing."""
@@ -181,6 +195,38 @@ def prose(paras):
 
 
 def split(sec, img, rev=False, tint=False, kick='', drop_first=False, bullets_inline=True):
+    """Editorial block: big lead paragraph, the rest behind Read more, framed visual with badges."""
+    paras = sec['paras'][1:] if drop_first else sec['paras']
+    lead, rest = (paras[0], paras[1:]) if paras else ('', [])
+    after = sec.get('after', [])
+    bl = ''
+    if sec['bullets'] and bullets_inline:
+        bl = '<ul class="ip-ticks">' + ''.join(f'<li>{e(b)}</li>' for b in sec['bullets']) + '</ul>'
+    more_inner = prose(rest) + bl + (prose(after) if after else '')
+    more = ''
+    if rest or bl or after:
+        more = (f'<details class="ip-more"><summary><span class="m-open">Read more</span><span class="m-close">Read less</span>'
+                f'<i aria-hidden="true"></i></summary><div class="ip-more-body">{more_inner}</div></details>')
+    media = ''
+    if img:
+        media = (f'<figure class="ip-visual"><div class="ip-visual-frame"><img src="{UP}{img}" alt="" loading="lazy" decoding="async"></div>'
+                 f'<span class="ip-badge b1"><i>{BADGE_STAR}</i><b>5-star rated</b><small>agency</small></span>'
+                 f'<span class="ip-badge b2"><i>{BADGE_SHIELD}</i><b>Results</b><small>guaranteed</small></span></figure>')
+    k = f'<span class="ip-kick">{e(kick)}</span>' if kick else ''
+    return f'''<section class="ip-sec ip-ed{' tint' if tint else ''}">
+  <div class="ip-in ip-ed-grid{' rev' if rev else ''}">
+    <div class="ip-ed-text">
+      {k}<h2 class="ip-title">{split_title(sec["h"])}</h2>
+      <p class="ip-ed-lead">{e(lead)}</p>
+      {more}
+      <div class="ip-actions">{btns()}</div>
+    </div>
+    {media}
+  </div>
+</section>'''
+
+
+def _old_split(sec, img, rev=False, tint=False, kick='', drop_first=False, bullets_inline=True):
     paras = sec['paras'][1:] if drop_first else sec['paras']
     bl = ''
     if sec['bullets'] and bullets_inline:
@@ -200,6 +246,27 @@ def split(sec, img, rev=False, tint=False, kick='', drop_first=False, bullets_in
 
 
 def benefits(sec, kick='What you get'):
+    lead = ''.join(f'<p>{e(p)}</p>' for p in sec['paras'])
+    foot = ''.join(f'<p class="ip-bento-note">{e(t)}</p>' for t in sec.get('after', []) + ([sec['cta']] if sec.get('cta') else []))
+    cards = ''.join(f'<li class="ip-bcard"><i>{BEN_ICONS[i % len(BEN_ICONS)]}</i><b class="ip-bnum">{i + 1:02d}</b><span>{e(t)}</span></li>'
+                    for i, t in enumerate(sec['bullets']))
+    n = len(sec['bullets'])
+    return f'''<section class="ip-bento-sec">
+  <div class="ip-in ip-bento">
+    <div class="ip-bento-feature">
+      <span class="ip-kick">{e(kick)}</span>
+      <h2 class="ip-title">{split_title(sec["h"])}</h2>
+      <div class="ip-bento-lead">{lead}</div>
+      {foot}
+      <a class="btn btn-white" href="#ft-form">Get a free proposal <span class="ar">↗</span></a>
+      <div class="ip-bento-proof"><b>5.0</b><span class="st" aria-hidden="true">★★★★★</span><small>Rated by 100 businesses on Google</small></div>
+    </div>
+    <ul class="ip-bento-grid n{min(n, 8)}">{cards}</ul>
+  </div>
+</section>'''
+
+
+def _old_benefits(sec, kick='What you get'):
     lead = ''.join(f'<p class="ip-lead">{e(p)}</p>' for p in sec['paras'])
     tail = ''
     # a closing sentence after the list on the live site is kept as the footer line
@@ -215,6 +282,36 @@ def benefits(sec, kick='What you get'):
 
 
 def process(sec, slug):
+    lead = ''.join(f'<p class="ip-lead">{e(p)}</p>' for p in sec['paras'])
+    rows = []
+    for i, st in enumerate(sec['steps']):
+        img = f'<div class="ip-step-img"><img src="{UP}{st["img"]}" alt="" loading="lazy" decoding="async"></div>' if st['img'] else ''
+        paras = st['paras']
+        first, rest = (paras[0], paras[1:]) if paras else ('', [])
+        bl = '<ul class="ip-ticks">' + ''.join(f'<li>{e(b)}</li>' for b in st['bullets']) + '</ul>' if st['bullets'] else ''
+        extra = prose(rest) + bl + (prose(st['after']) if st.get('after') else '')
+        more = (f'<details class="ip-more sm"><summary><span class="m-open">Read more</span><span class="m-close">Read less</span><i aria-hidden="true"></i></summary>'
+                f'<div class="ip-more-body">{extra}</div></details>') if (rest or bl or st.get('after')) else ''
+        cta = f'<a class="ip-link" href="#ft-form">{e(st["cta"])} <span aria-hidden="true">→</span></a>' if st.get('cta') else ''
+        rows.append(f'''<li class="ip-step{' alt' if i % 2 else ''}">
+      <div class="ip-step-num" aria-hidden="true">{i + 1:02d}</div>
+      <div class="ip-step-card">
+        <span class="ip-step-k">Step {i + 1:02d}</span>
+        <h3>{e(st["h"])}</h3>
+        <p class="ip-step-lead">{e(first)}</p>
+        {more}{cta}
+      </div>
+      {img}
+    </li>''')
+    return f'''<section class="ip-sec tint ip-proc">
+  <div class="ip-in">
+    <div class="ip-head"><span class="ip-kick">Our process</span><h2 class="ip-title">{split_title(sec["h"])}</h2>{lead}</div>
+    <ol class="ip-timeline">{''.join(rows)}</ol>
+  </div>
+</section>'''
+
+
+def _old_process(sec, slug):
     lead = ''.join(f'<p class="ip-lead">{e(p)}</p>' for p in sec['paras'])
     tabs, panels = [], []
     for i, st in enumerate(sec['steps']):
