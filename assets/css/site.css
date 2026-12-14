@@ -2633,3 +2633,8 @@ body.at-bot .g-badge{opacity:0!important;pointer-events:none!important;transform
 }
 @media (max-width:600px){.why-grid{grid-template-columns:1fr;grid-template-areas:"r" "a" "b" "c" "d" "w"}}
 #reviews{scroll-margin-top:80px}
+/* Why us: four point cards in one row, wide card below */
+.why-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-areas:"a b c d" "w w w w"!important}
+.why-grid>li:nth-child(1){grid-area:a}.why-grid>li:nth-child(2){grid-area:b}.why-grid>li:nth-child(3){grid-area:c}.why-grid>li:nth-child(4){grid-area:d}.why-grid>li.wc-wide{grid-area:w}
+@media (max-width:1099px){.why-grid{grid-template-columns:1fr 1fr!important;grid-template-areas:"a b" "c d" "w w"!important}}
+@media (max-width:600px){.why-grid{grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d" "w"!important}}
