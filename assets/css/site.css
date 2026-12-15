@@ -3270,3 +3270,14 @@ main>section,main>div,.ft{overflow-x:clip}
 /* Pricing cards centred on every screen size */
 .pr-card{text-align:center}
 .pr-list li{justify-content:center}
+
+/* Hero form on tablets: one column so the fields use the full width */
+@media (max-width:999px){
+  #hero-form.dock{grid-template-columns:minmax(0,1fr)!important;max-width:640px;margin-inline:auto;text-align:left}
+  #hero-form .ff-grid{grid-column:1/-1;grid-template-columns:1fr 1fr!important;gap:12px}
+  #hero-form h2{text-align:center}
+}
+@media (max-width:480px){#hero-form .ff-grid{grid-template-columns:1fr!important}}
+/* full-width form buttons: halo only (the expanding ring looks like stray lines across the form) */
+.dock .btn-coral::before,.fx-submit::before{display:none!important}
+#hero-form h2 small{color:#b8137a!important}
