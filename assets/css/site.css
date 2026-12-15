@@ -2745,3 +2745,10 @@ body,.greviews,section.cl,.cl,.why,.fq2s,.branches,.ft-br,.clients{background-co
 .rv-one .rv-who b{font-size:17px!important}
 .rv-one .rv-who small{font-size:15px!important}
 .rv-one .rv-more{font-size:15px!important}
+
+/* Hero H1 = DM UK hero title size (.v2-hero__title): fluid 40px→92px, capped by column width and screen height.
+   UK caps at 12cqi of a ~44vw column, i.e. ~5.28vw */
+.hero-b h1.h1-caps,.ph-h1{font-size:clamp(40px,calc(1.2rem + 4.6vw),5.75rem)!important;white-space:normal!important}
+@media (min-width:760px) and (max-width:1079.98px){.hero-b h1.h1-caps,.ph-h1{font-size:clamp(40px,6vw,54px)!important}}
+@media (min-width:1080px){.hero-b h1.h1-caps,.ph-h1{font-size:min(clamp(40px,calc(1.2rem + 4.6vw),5.75rem),5.28vw,9.6svh)!important}}
+@media (min-width:1080px) and (max-height:820px){.hero-b h1.h1-caps,.ph-h1{font-size:min(68px,5.28vw)!important}}
