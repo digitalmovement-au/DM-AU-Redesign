@@ -3222,3 +3222,9 @@ section.cs{background:#050b15!important}
   .wc-wide .wc-chips{justify-content:center!important}
   .wc-wide::after{left:50%!important;translate:-50% 0}
 }
+
+/* Why-us cards: one plain takeaway line at the bottom instead of mini pills */
+.wc-v .wc-foot{min-height:0!important;padding-top:18px!important;flex-direction:row!important}
+.wc-take{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#0b1f3a;line-height:1.35;text-align:left}
+.wc-take::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#c41262,#9b1696);color:#fff;font-size:12px;font-weight:800}
+.wc-v .wc-foot{justify-content:center!important}.wc-take{text-align:center;justify-content:center}
