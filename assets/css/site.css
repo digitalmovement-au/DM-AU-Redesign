@@ -3195,3 +3195,16 @@ section.cs{background:#050b15!important}
 @keyframes mRing{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}72%{transform:rotate(12deg)}79%{transform:rotate(-8deg)}86%{transform:rotate(4deg)}}
 @media (max-width:360px){.m-call{padding:12px 16px;font-size:15px}.g-badge .gb-stars{display:none!important}}
 @media (prefers-reduced-motion:reduce){.m-call::before,.m-call::after,.m-call svg{animation:none!important}}
+
+/* Sector cards: readable text on the magenta cards everywhere */
+.fan-g .fan-d{color:rgba(255,255,255,.88)!important}
+.fan-g .fan-lbl{color:rgba(255,255,255,.75)!important}
+
+/* Mobile: compact sector cards (no tall empty space) */
+@media (max-width:999px){
+  .cl-fan{gap:12px!important;padding-bottom:10px!important}
+  .fan-c{aspect-ratio:auto!important;min-height:0!important;padding:18px 20px 20px!important;justify-content:flex-start!important;border-radius:22px!important}
+  .fan-top{position:static!important;margin-bottom:16px}
+  .fan-n{font-size:clamp(22px,5.6vw,26px)!important}
+  .fan-d{margin-top:6px!important}
+}
