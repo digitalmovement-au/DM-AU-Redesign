@@ -3030,3 +3030,13 @@ section.cs .cs-btn:hover{background:linear-gradient(90deg,#c41262,#b8137a,#9b169
 @keyframes ctaHaloSoft{0%,100%{opacity:.2;transform:scale(.97)}50%{opacity:.6;transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.btn-coral::before,.btn-coral::after,.btn-white::after,.pr-btn::after,.hero .hero-cta .btn-line::after,.ft .ft-call::after{animation:none!important}}
 .bs .wk-kick{color:#b8137a!important}
+
+/* Services "Explore …" buttons: the former hover look is now the resting state (gradient, white text, white arrow) */
+.sv-go{position:relative;isolation:isolate;background:linear-gradient(90deg,#c41262,#b8137a,#9b1696)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 10px 24px -10px rgba(184,19,122,.9)}
+.sv-go .sv-ar{background:#fff!important;color:#b8137a!important}
+.sv-go::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:999px;background:linear-gradient(90deg,#f45ba8,#b8137a,#9b1696);filter:blur(12px);opacity:.5;animation:ctaHalo 2s ease-in-out infinite;pointer-events:none}
+.sv-card:hover .sv-go,.sv-card:focus-visible .sv-go{transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(184,19,122,1)}
+.sv-card:hover .sv-go::after{opacity:.9}
+@media (prefers-reduced-motion:reduce){.sv-go::after{animation:none}}
+.sv-go{white-space:nowrap;letter-spacing:.08em!important;padding:12px 12px 12px 20px!important}
+@media (max-width:1250px){.sv-go{font-size:11.5px!important;letter-spacing:.05em!important;padding-left:16px!important}}
