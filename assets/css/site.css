@@ -3077,3 +3077,7 @@ section.cs{background:#050b15!important}
 .wc-v .wc-foot .wc-ok{flex-basis:auto}
 .wc-v .wc-foot>span:has(b){text-align:left}
 .wc-v .wc-foot{min-height:96px;align-content:center}
+
+/* FAQ columns run edge to edge like DM UK, lined up with the header */
+.fq2-in{max-width:none!important;padding-inline:clamp(20px,3.6vw,72px)!important}
+.fq2-cols{column-gap:clamp(28px,3.9vw,54px)!important}
