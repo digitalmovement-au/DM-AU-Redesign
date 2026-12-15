@@ -3057,3 +3057,7 @@ section.cs .cs-stat b{background:none!important;-webkit-background-clip:border-b
 .bs .bs-copy>p:not(.bs-lead){font-size:clamp(17px,1.4vw,19px)!important;line-height:1.6!important}
 .bs .bs-short{margin-top:14px}
 @media (max-width:1100px){.bs .bs-grid{grid-template-columns:1fr!important;row-gap:36px}}
+
+/* Case studies: plain dark background (no gradient) */
+section.cs{background:#050b15!important}
+@media (max-width:999px){section.cs{background:#050b15!important}}
