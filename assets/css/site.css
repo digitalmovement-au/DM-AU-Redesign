@@ -2737,3 +2737,11 @@ body,.greviews,section.cl,.cl,.why,.fq2s,.branches,.ft-br,.clients{background-co
 .gr-sectors .cl-fan{margin-bottom:0}
 .gr-sectors + .rv-rows{margin-top:clamp(20px,4vh,44px)}
 .cl4-brands{margin-top:0!important}
+
+/* Review text sized to the UK body scale (19px quotes, 17px names, 15px meta) */
+.rv-one .rv-card{width:clamp(320px,31vw,470px)!important;padding:clamp(26px,2.3vw,34px)!important}
+.rv-one .rv-card p{font-size:clamp(17px,1.4vw,19px)!important;line-height:1.5!important;-webkit-line-clamp:6!important;letter-spacing:-.003em}
+.rv-one .rv-stars{font-size:20px}
+.rv-one .rv-who b{font-size:17px!important}
+.rv-one .rv-who small{font-size:15px!important}
+.rv-one .rv-more{font-size:15px!important}
