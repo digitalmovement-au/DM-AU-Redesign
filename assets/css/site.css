@@ -3148,3 +3148,6 @@ section.cs{background:#050b15!important}
 .ft .fx-form .btn.fx-submit{font-size:17px!important;font-weight:700!important;letter-spacing:-.005em!important;text-transform:none!important}
 .ft .fx-form .fx-trust{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center}
 .ft .fx-form .fx-trust li{display:inline-flex!important;width:auto!important}
+
+/* Large screens: Services and Why-us content run to the same edges as the header (no max-width cap) */
+.sv-in,.why>.ip-in{max-width:none!important;padding-inline:clamp(20px,3.6vw,72px)!important}
