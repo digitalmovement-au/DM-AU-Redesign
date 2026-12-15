@@ -111,6 +111,8 @@ def shared():
     gi = s.index('<div class="gr-pin">')
     gj = s.index('<div class="sv-pin">')
     reviews = s[gi:gj].rstrip()
+    # the Industries block sits inside the homepage reviews; inner pages keep reviews only
+    reviews = re.sub(r'\n<!--sectors-->.*?<!--/sectors-->\n', '', reviews, flags=re.S)
     foot = s[s.index('<footer class="ft">'):s.index('</body>')]
     def sect(marker):
         i = s.index(marker)
