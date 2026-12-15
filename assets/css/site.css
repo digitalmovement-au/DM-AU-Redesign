@@ -3215,3 +3215,10 @@ section.cs{background:#050b15!important}
   .cs-slide{transform:none!important;transition:opacity .4s,visibility .4s!important}
   .cs-media{width:100%;max-width:100%;box-sizing:border-box;aspect-ratio:16/11}
 }
+
+/* "One team for every channel" centred on mobile */
+@media (max-width:760px){
+  .wc-wide{text-align:center;justify-items:center}
+  .wc-wide .wc-chips{justify-content:center!important}
+  .wc-wide::after{left:50%!important;translate:-50% 0}
+}
