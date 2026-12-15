@@ -113,6 +113,7 @@ def shared():
     reviews = s[gi:gj].rstrip()
     # the Industries block sits inside the homepage reviews; inner pages keep reviews only
     reviews = re.sub(r'\n<!--sectors-->.*?<!--/sectors-->\n', '', reviews, flags=re.S)
+    reviews = reviews.replace('aria-labelledby="cl-title"', 'aria-label="Google reviews"')
     foot = s[s.index('<footer class="ft">'):s.index('</body>')]
     def sect(marker):
         i = s.index(marker)

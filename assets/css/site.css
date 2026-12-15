@@ -2733,7 +2733,7 @@ body,.greviews,section.cl,.cl,.why,.fq2s,.branches,.ft-br,.clients{background-co
 .btn-dark{background:var(--uk-card)!important}
 
 /* ---------- Google reviews: featured three, then Industries, then one scrolling row ---------- */
-.gr-sectors{margin:clamp(70px,11vh,120px) auto clamp(10px,2vh,24px)!important;padding-top:clamp(56px,8vh,90px)!important;border-top:1px solid rgba(11,31,58,.12)}
+.gr-sectors{margin:0 auto clamp(10px,2vh,24px)!important;padding-top:0!important}
 .gr-sectors .cl-fan{margin-bottom:0}
 .gr-sectors + .rv-rows{margin-top:clamp(20px,4vh,44px)}
 .cl4-brands{margin-top:0!important}
