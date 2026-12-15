@@ -2924,3 +2924,21 @@ body,.greviews,section.cl,.cl,.why,.fq2s,.branches,.ft-br,.clients{background-co
 .why-top .why-title{white-space:nowrap}
 .why-lead{border-left:0!important;padding-left:0!important;max-width:880px;margin:18px auto 0!important;font-size:clamp(17px,1.45vw,20px)!important;line-height:1.5!important}
 @media (max-width:899px){.why-top .why-title{white-space:normal}}
+
+/* "Before they call you" on a light background */
+.bs{color:var(--uk-ink);background:radial-gradient(60% 50% at 0% 0%,rgba(244,91,168,.08),transparent 70%),#fff7ef!important;border-top:0}
+.bs .wk-kick{color:#b8137a}
+.bs .wk-title{color:#0b1f3a}
+.bs .wk-title span{color:#b8137a}
+.bs-lead{color:#0b1f3a!important}
+.bs-copy>p:not(.bs-lead){color:#3e4c60!important}
+.bs-short{background:#fff;border-color:#ebe3da;border-left-color:#b8137a;box-shadow:0 20px 40px -30px rgba(11,31,58,.35)}
+.bs-short b{color:#b8137a}
+.bs-short p{color:#0b1f3a}
+.bs-vis{color:#fff;box-shadow:0 40px 80px -40px rgba(11,31,58,.55)}
+
+/* Alternate section backgrounds so each section is distinct:
+   hero dark · reviews cream · logos white · services dark · search cream · why white · results dark · showcase cream · pricing dark · FAQ white · footer dark */
+section.cl,.cl{background:#fff!important;border-top:1px solid #ebe3da;border-bottom:1px solid #ebe3da}
+.why{background:#fff!important}
+.fq2s{background:#fff!important;border-top:1px solid #ebe3da}
