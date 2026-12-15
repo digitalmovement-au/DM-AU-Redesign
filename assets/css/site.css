@@ -3281,3 +3281,34 @@ main>section,main>div,.ft{overflow-x:clip}
 /* full-width form buttons: halo only (the expanding ring looks like stray lines across the form) */
 .dock .btn-coral::before,.fx-submit::before{display:none!important}
 #hero-form h2 small{color:#b8137a!important}
+
+/* Audit fixes */
+@media (max-width:999px){.ft-ci{grid-template-columns:minmax(0,1fr)!important}}
+.ft-ci>*,.ft-form,.fx,.fx-group{min-width:0}
+@media (max-width:360px){.fx-form{padding:22px 16px!important}.fx input,.fx textarea{padding-left:52px;padding-right:36px}.fx-l{left:52px}.fx-ic{left:10px}.ci-h{font-size:24px!important}}
+#hero-form .fl span{font-size:11.5px!important}
+@media (max-width:760px){.ft-bot{padding-bottom:88px!important}}
+
+/* ===== Audit fixes: small laptops (1000–1279px) ===== */
+@media (min-width:1000px) and (max-width:1279px){
+  /* hero badges: wrap onto two rows instead of squeezing the captions */
+  .hero-b .trust{flex-wrap:wrap!important;row-gap:14px!important;--seal:56px!important}
+  .hero-b .aw-cap{max-width:180px}
+  /* footer form fields: one per row so placeholders aren't cut off */
+  .fx-row{grid-template-columns:1fr}
+}
+/* sector cards: the fanned deck needs room — below 1200px use a tidy 3×2 grid */
+@media (min-width:1000px) and (max-width:1299px){
+  .cl-fan{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;width:auto!important;margin:clamp(28px,4vh,44px) 0 0!important;padding-inline:clamp(20px,3.6vw,72px)!important}
+  .fan-c{transform:none!important;aspect-ratio:auto!important;min-height:0!important;padding:20px 22px!important;justify-content:flex-start!important}
+  .fan-top{position:static!important;margin-bottom:16px}
+  .fan-n{font-size:24px!important}
+}
+/* footer submit: label centred, arrow pinned right */
+.fx-submit{justify-content:center!important;position:relative}
+.fx-submit .ar{position:absolute!important;right:8px;top:50%;translate:0 -50%}
+/* sector card labels never run into the icon */
+.fan-top{gap:10px}
+.fan-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fan-ic{flex:none}
+@media (min-width:1300px) and (max-width:1599px){.fan-lbl{font-size:11px!important;letter-spacing:.06em!important}.fan-top{gap:6px}}

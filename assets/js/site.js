@@ -145,7 +145,7 @@ $$('.cs-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)))})();
 // FAQ: only one answer open at a time
 (()=>{const it=$$('.fq2');it.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)it.forEach(o=>{if(o!==d)o.open=false})}))})();
 // Industries: "hand of cards" — stacked in the middle, then fanned out as you scroll in (scroll-driven)
-(()=>{const f=$('.cl-fan');if(!f)return;const cards=$$('.fan-c',f);const mq=matchMedia('(min-width:1000px)');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(()=>{const f=$('.cl-fan');if(!f)return;const cards=$$('.fan-c',f);const mq=matchMedia('(min-width:1300px)');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const n=cards.length,mid=(n-1)/2,cl=v=>Math.min(Math.max(v,0),1),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let off=[],tk=false;
 const measure=()=>{cards.forEach(c=>{c.style.setProperty('--fx','0px')});const fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2;off=cards.map(c=>{const r=c.getBoundingClientRect();return cx-(r.left+r.width/2)})};
 const fin=cards.map(c=>({r:parseFloat(c.style.getPropertyValue('--r')),y:parseFloat(c.style.getPropertyValue('--y'))}));
