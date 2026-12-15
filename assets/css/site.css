@@ -3157,3 +3157,19 @@ section.cs{background:#050b15!important}
 .wc-v .wc-pill,.wc-v .wc-pill.on{background:#fff!important;border-color:#e3d8cc!important;color:#0b1f3a!important;min-width:150px;text-align:center}
 .wc-v .wc-plus{display:none}
 .wc-v .wc-foot{min-height:150px;justify-content:center}
+
+/* Mobile: centre the content of the newer sections */
+@media (max-width:760px){
+  .bs .bs-copy,.bs .bs-head,.bs .bs-head .wk-title{text-align:center!important}
+  .bs-short{border-left-width:1px!important;border-top:4px solid #b8137a!important;text-align:center}
+  .bs-vis figcaption{text-align:center}
+  .wk-head{text-align:center}
+  .wk-step{text-align:center;align-items:center}
+  .wk-top{flex-direction:column;gap:12px}
+  .wk-link{align-self:center}
+  .wk-vis{width:100%;text-align:left}
+  .pr-card{text-align:center;align-items:stretch}
+  .pr-list li{justify-content:center;text-align:left}
+  .pr-foot{text-align:center}
+  .fq2-l{text-align:center}
+}
