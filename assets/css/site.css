@@ -2950,3 +2950,9 @@ section.cl,.cl{background:#fff!important;border-top:1px solid #ebe3da;border-bot
 .why{padding-bottom:clamp(90px,13vh,140px)!important}
 /* case studies follows another dark section: set it apart with a deeper navy and a hairline */
 .cs{background:radial-gradient(60% 50% at 0% 0%,rgba(184,19,122,.18),transparent 70%),#0f1a2e!important;border-top:1px solid rgba(255,255,255,.08)}
+
+/* Brands strip belongs to the reviews section: same cream background, no divider */
+section.cl,.cl{background:#fff7ef!important;border:0!important;box-shadow:none!important}
+.gr-pin + .cl-pin .cl,.cl-pin .cl,section.cl{padding-top:0!important}
+.greviews{padding-bottom:clamp(36px,6vh,60px)!important}
+.cl4-brands{padding-top:clamp(10px,2vh,20px)}
