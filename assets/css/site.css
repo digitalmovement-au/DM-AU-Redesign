@@ -3228,3 +3228,34 @@ section.cs{background:#050b15!important}
 .wc-take{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#0b1f3a;line-height:1.35;text-align:left}
 .wc-take::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#c41262,#9b1696);color:#fff;font-size:12px;font-weight:800}
 .wc-v .wc-foot{justify-content:center!important}.wc-take{text-align:center;justify-content:center}
+
+/* Small phones: keep "Before they call you" inside the screen */
+@media (max-width:1100px){.bs .bs-grid{grid-template-columns:minmax(0,1fr)!important}}
+.bs-vis,.bs-col,.bs-copy{min-width:0}
+@media (max-width:400px){
+  .bs-vis{padding:14px;gap:16px}
+  .bs-search{padding:10px}
+  .bs-res li{grid-template-columns:20px minmax(0,1fr) auto auto;gap:6px;padding:7px 8px}
+  .bs-res li small{display:none}
+  .bs-res li b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bs-res s{font-size:10.5px;letter-spacing:0}
+  .bs-short-l li.off small{display:none}
+  .bs-search .wk-bar span{font-size:13.5px}
+}
+@media (max-width:999px){.wk-grid{grid-template-columns:minmax(0,1fr)!important}}
+.wk-step,.wk-vis{min-width:0}
+@media (max-width:899px){.cs-slide{grid-template-columns:minmax(0,1fr)!important}.cs-slide>*{min-width:0}}
+@media (max-width:400px){
+  .wk-step{padding:22px 18px!important}
+  .wk-vis{padding:14px}
+  .wk-cal{gap:4px}
+  .wk-bar span{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cs-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .cs-stat{padding:12px 10px}
+}
+
+/* No sideways scroll on small phones: the CTA pulse ring was growing past the screen edge */
+html{overflow-x:clip}
+main>section,main>div,.ft{overflow-x:clip}
+@keyframes ctaRingSm{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.06,1.5)}}
+@media (max-width:760px){.btn-coral::before{animation-name:ctaRingSm!important}}
