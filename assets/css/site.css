@@ -3081,3 +3081,11 @@ section.cs{background:#050b15!important}
 /* FAQ columns run edge to edge like DM UK, lined up with the header */
 .fq2-in{max-width:none!important;padding-inline:clamp(20px,3.6vw,72px)!important}
 .fq2-cols{column-gap:clamp(28px,3.9vw,54px)!important}
+
+/* "Still have a question?" card: everything on one row on laptop/desktop */
+@media (min-width:900px){
+  .fq2-more .fq2-card{flex-direction:row!important;align-items:center!important;gap:24px!important;padding:16px 16px 16px 30px!important;border-radius:999px!important;text-align:left}
+  .fq2-more .fq2-ct{flex-direction:row!important;align-items:baseline;gap:10px!important;white-space:nowrap}
+  .fq2-more .fq2-card b{font-size:18px!important}
+  .fq2-more .fq2-card .fq2-ct span{font-size:16px!important}
+}
