@@ -3266,3 +3266,7 @@ main>section,main>div,.ft{overflow-x:clip}
   .cl .lg img{max-height:54px!important;max-width:190px!important}
   .cl-rows{gap:18px!important}
 }
+
+/* Pricing cards centred on every screen size */
+.pr-card{text-align:center}
+.pr-list li{justify-content:center}
