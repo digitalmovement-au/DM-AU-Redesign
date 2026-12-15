@@ -3151,3 +3151,9 @@ section.cs{background:#050b15!important}
 
 /* Large screens: Services and Why-us content run to the same edges as the header (no max-width cap) */
 .sv-in,.why>.ip-in{max-width:none!important;padding-inline:clamp(20px,3.6vw,72px)!important}
+
+/* Why-us card footers: one item per row, all pills white */
+.wc-v .wc-foot{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:8px}
+.wc-v .wc-pill,.wc-v .wc-pill.on{background:#fff!important;border-color:#e3d8cc!important;color:#0b1f3a!important;min-width:150px;text-align:center}
+.wc-v .wc-plus{display:none}
+.wc-v .wc-foot{min-height:150px;justify-content:center}
