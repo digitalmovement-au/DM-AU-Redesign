@@ -150,6 +150,7 @@ const n=cards.length,mid=(n-1)/2,cl=v=>Math.min(Math.max(v,0),1),ease=t=>t<.5?4*
 const measure=()=>{cards.forEach(c=>{c.style.setProperty('--fx','0px')});const fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2;off=cards.map(c=>{const r=c.getBoundingClientRect();return cx-(r.left+r.width/2)})};
 const fin=cards.map(c=>({r:parseFloat(c.style.getPropertyValue('--r')),y:parseFloat(c.style.getPropertyValue('--y'))}));
 const upd=()=>{tk=false;if(!mq.matches){cards.forEach(c=>['--fx','--fy','--fr'].forEach(v=>c.style.removeProperty(v)));return}
+ if(!off.length||!off.some(v=>Math.abs(v)>1))measure();
  const vh=innerHeight,t=f.getBoundingClientRect().top,p=ease(cl((vh*.92-t)/(vh*.5)));
  cards.forEach((c,i)=>{const d=Math.abs(i-mid);const r=fin[i].r*(1+.875*(1-p))+4*(1-p);const y0=18+d*4;const lift=i===Math.floor(mid)||i===Math.ceil(mid)?-14*Math.sin(Math.PI*p):0;
   c.style.setProperty('--fx',(off[i]||0)*(1-p)+'px');c.style.setProperty('--fr',r+'deg');c.style.setProperty('--fy',(y0+(fin[i].y-y0)*p+lift)+'px')})};
@@ -190,8 +191,6 @@ bars.forEach((b,i)=>{b.style.cursor='pointer';b.addEventListener('click',()=>{co
 draw(0,144.96);requestAnimationFrame(loop)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>{if(i.type==='radio'||i.type==='checkbox')i.checked=false;else i.value=''});f.dispatchEvent(new Event('input'))}));
-// Footer form: step indicator follows what has been filled in
-$$('.fx-form').forEach(f=>{const st=$$('.fx-steps li',f);const upd=()=>{const a=$$('.fx-group:first-of-type input',f).every(i=>i.value.trim()&&i.checkValidity());const b=!!f.querySelector('input[name=service]:checked');st.forEach((l,k)=>l.classList.toggle('on',k===0||(k===1&&a)||(k===2&&a&&b)));st.forEach((l,k)=>l.classList.toggle('done',(k===0&&a)||(k===1&&a&&b)))};f.addEventListener('input',upd);f.addEventListener('change',upd);upd()});
 // Modal
 const modal=$('#modal');let last;
 $$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{last=document.activeElement;modal.classList.add('open');$('input',modal).focus()}));
