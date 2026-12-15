@@ -119,7 +119,7 @@ def shared():
     def sect(marker):
         i = s.index(marker)
         return s[i:s.index('</section>', i) + 10]
-    why = sect('<section class="why"')
+    why = sect('<section class="why"') + '\n' + sect('<section class="wks"')
     team = open(os.path.join(ROOT, 'tools', 'partials', 'team.html'), encoding='utf-8').read()
     fi = s.index('<form class="dock rv" id="hero-form"')
     form = s[fi:s.index('</form>', fi) + 7]

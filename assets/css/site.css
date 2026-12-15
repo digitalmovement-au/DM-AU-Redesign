@@ -2942,3 +2942,11 @@ body,.greviews,section.cl,.cl,.why,.fq2s,.branches,.ft-br,.clients{background-co
 section.cl,.cl{background:#fff!important;border-top:1px solid #ebe3da;border-bottom:1px solid #ebe3da}
 .why{background:#fff!important}
 .fq2s{background:#fff!important;border-top:1px solid #ebe3da}
+
+/* "What it's like to work with us" as its own full-width section */
+.hero-b ~ section.wks{display:block!important}
+.wks{position:relative;z-index:4;background:radial-gradient(70% 55% at 8% 0%,rgba(230,53,155,.10),rgba(230,53,155,0) 60%),radial-gradient(60% 50% at 100% 100%,rgba(155,22,150,.10),transparent 60%),#050b15!important;padding:clamp(90px,13vh,140px) 0}
+.wks .wk{margin:0 auto;max-width:1300px;padding:0 clamp(20px,3.6vw,52px);border-radius:0;background:none}
+.why{padding-bottom:clamp(90px,13vh,140px)!important}
+/* case studies follows another dark section: set it apart with a deeper navy and a hairline */
+.cs{background:radial-gradient(60% 50% at 0% 0%,rgba(184,19,122,.18),transparent 70%),#0f1a2e!important;border-top:1px solid rgba(255,255,255,.08)}
