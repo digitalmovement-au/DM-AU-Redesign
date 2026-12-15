@@ -3089,3 +3089,62 @@ section.cs{background:#050b15!important}
   .fq2-more .fq2-card b{font-size:18px!important}
   .fq2-more .fq2-card .fq2-ct span{font-size:16px!important}
 }
+
+/* ===== Footer form v2: floating labels, icon tiles, service chips, step indicator ===== */
+.fx-form{gap:18px!important;padding:clamp(26px,2.6vw,40px)!important;border-radius:28px!important;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f45ba8,#b8137a 45%,#9b1696) border-box!important;border:2px solid transparent!important;box-shadow:0 40px 90px -40px rgba(5,11,21,.75),0 0 60px -20px rgba(244,91,168,.45)!important}
+.fx-head h3{margin-bottom:0!important}
+.fx-sub{margin-top:8px;color:#3e4c60;font-size:17px;line-height:1.5}
+.fx-steps{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:8px;counter-reset:none}
+.fx-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#9aa6b8;padding-top:10px;border-top:3px solid #ebe3da;transition:color .3s,border-color .3s}
+.fx-steps b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ebe3da;color:#566579;font-size:11.5px;transition:background .3s,color .3s}
+.fx-steps li.on{color:#0b1f3a;border-color:#f45ba8}
+.fx-steps li.on b{background:linear-gradient(135deg,#c41262,#9b1696);color:#fff}
+.fx-steps li.done{border-color:#b8137a}
+.fx-steps li.done b{font-size:0}.fx-steps li.done b::after{content:"✓";font-size:12px}
+.fx-group{border:0;margin:0;padding:0;min-width:0;display:grid;gap:12px}
+.fx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fx{position:relative;display:block}
+.fx input,.fx textarea{width:100%;font:inherit;font-size:16px;color:#0b1f3a;background:#fff7ef;border:1.5px solid #ebe3da;border-radius:16px;padding:26px 44px 10px 58px;outline:none;transition:border-color .25s,background .25s,box-shadow .25s}
+.fx textarea{min-height:110px;resize:vertical;padding-top:30px;line-height:1.5;display:block}
+.fx-l{position:absolute;left:58px;top:50%;translate:0 -50%;font-size:16px;color:#566579;pointer-events:none;transition:top .2s,font-size .2s,color .2s,translate .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 100px)}
+.fx-area .fx-l{top:26px}
+.fx input:focus+.fx-l,.fx input:not(:placeholder-shown)+.fx-l,.fx textarea:focus+.fx-l,.fx textarea:not(:placeholder-shown)+.fx-l{top:16px;translate:0 0;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#b8137a}
+.fx-area textarea:focus+.fx-l,.fx-area textarea:not(:placeholder-shown)+.fx-l{top:10px}
+.fx-ic{position:absolute;left:12px;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#fbe3f0;transition:background .25s}
+.fx-area .fx-ic{top:12px;translate:0 0}
+.fx-ic svg{width:17px;height:17px;fill:none;stroke:#b8137a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.fx:hover input,.fx:hover textarea{border-color:#e3c3d6}
+.fx input:focus,.fx textarea:focus{background:#fff;border-color:#b8137a;box-shadow:0 0 0 4px rgba(244,91,168,.16),0 12px 26px -18px rgba(184,19,122,.6)}
+.fx:focus-within .fx-ic{background:linear-gradient(135deg,#c41262,#9b1696)}
+.fx:focus-within .fx-ic svg{stroke:#fff}
+/* tick when a required field is filled correctly */
+.fx::after{content:"✓";position:absolute;right:14px;top:50%;translate:0 -50%;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#81c995;color:#fff;font-size:12px;font-weight:800;opacity:0;scale:.5;transition:opacity .25s,scale .25s}
+.fx:has(input:required:valid:not(:placeholder-shown))::after{opacity:1;scale:1}
+.fx-area::after{display:none}
+/* service chips */
+.fx-legend{padding:0;margin-bottom:10px;font-size:15px;font-weight:700;color:#0b1f3a}
+.fx-chips{display:flex;flex-wrap:wrap;gap:10px}
+.fx-chip{position:relative;cursor:pointer}
+.fx-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.fx-chip span{display:inline-flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:999px;border:1.5px solid #ebe3da;background:#fff7ef;font-size:15px;font-weight:700;color:#0b1f3a;transition:background .25s,border-color .25s,color .25s,transform .2s,box-shadow .25s}
+.fx-chip svg{width:17px;height:17px;fill:none;stroke:#b8137a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx-chip:hover span{border-color:#f45ba8;transform:translateY(-1px)}
+.fx-chip input:focus-visible+span{outline:3px solid rgba(244,91,168,.45);outline-offset:2px}
+.fx-chip input:checked+span{background:linear-gradient(90deg,#c41262,#b8137a 52%,#9b1696);border-color:transparent;color:#fff;box-shadow:0 10px 22px -10px rgba(184,19,122,.9)}
+.fx-chip input:checked+span svg{stroke:#fff}
+/* submit: DM UK form button size (17px / 700) */
+.fx-submit{width:100%;min-height:62px;font-size:17px!important;font-weight:700!important;letter-spacing:-.005em!important;justify-content:space-between!important;padding:8px 8px 8px 28px!important;margin-top:4px}
+.fx-submit .ar{width:46px!important;height:46px!important;font-size:17px}
+.fx-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}
+.fx-trust li{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#3e4c60}
+.fx-trust li::before{content:"✓";width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#fbe3f0;color:#b8137a;font-size:11px;font-weight:800}
+@media (max-width:560px){.fx-row{grid-template-columns:1fr}.fx-steps li{font-size:0;gap:0}.fx-steps li b{font-size:11.5px}}
+
+/* Showcase "Visit website": white from the start; hover turns brand magenta */
+.ws-card .ws-go,.ws-light .ws-go{background:#fff!important;border-color:#fff!important;color:#0b1f3a!important;box-shadow:0 10px 24px -12px rgba(5,11,21,.6)}
+.ws-card:hover .ws-go,.ws-card .ws-go:hover{background:linear-gradient(90deg,#c41262,#b8137a 52%,#9b1696)!important;border-color:transparent!important;color:#fff!important}
+
+/* Footer form fixes: submit uses the DM UK form button size; trust ticks on one row */
+.ft .fx-form .btn.fx-submit{font-size:17px!important;font-weight:700!important;letter-spacing:-.005em!important;text-transform:none!important}
+.ft .fx-form .fx-trust{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center}
+.ft .fx-form .fx-trust li{display:inline-flex!important;width:auto!important}

@@ -189,7 +189,9 @@ let off=0;function loop(){if(vis){const spin=rm?144.96:(140+((performance.now()-
 bars.forEach((b,i)=>{b.style.cursor='pointer';b.addEventListener('click',()=>{const now=(140+((performance.now()-t0)/1000)*36+off)%360;off+=((C[i].lo-now)%360+360)%360})});
 draw(0,144.96);requestAnimationFrame(loop)})();
 // Forms (demo). Wire to the existing Contact Form 7 endpoint on integration.
-$$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>i.value='')}));
+$$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent');$$('input:not(.hp),select,textarea',f).forEach(i=>{if(i.type==='radio'||i.type==='checkbox')i.checked=false;else i.value=''});f.dispatchEvent(new Event('input'))}));
+// Footer form: step indicator follows what has been filled in
+$$('.fx-form').forEach(f=>{const st=$$('.fx-steps li',f);const upd=()=>{const a=$$('.fx-group:first-of-type input',f).every(i=>i.value.trim()&&i.checkValidity());const b=!!f.querySelector('input[name=service]:checked');st.forEach((l,k)=>l.classList.toggle('on',k===0||(k===1&&a)||(k===2&&a&&b)));st.forEach((l,k)=>l.classList.toggle('done',(k===0&&a)||(k===1&&a&&b)))};f.addEventListener('input',upd);f.addEventListener('change',upd);upd()});
 // Modal
 const modal=$('#modal');let last;
 $$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{last=document.activeElement;modal.classList.add('open');$('input',modal).focus()}));
