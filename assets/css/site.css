@@ -3044,3 +3044,16 @@ section.wks{background:radial-gradient(60% 50% at 0% 0%,rgba(244,91,168,.10),tra
 /* why (white) → how we work (cream): hairline between the two light sections */
 section.wks{border-top:1px solid #ebe3da}
 section.cs .cs-stat b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff}
+
+/* Content edges line up with the header/nav edges (same inset as Services), full width */
+.wks .wk,.bs .bs-in,section.pr .bs-in{max-width:none!important;padding-inline:clamp(20px,3.6vw,72px)!important}
+
+/* "Before they call you" grid = DM UK: 5fr / 7fr, illustration spans the rows and is vertically centred */
+.bs .bs-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;column-gap:clamp(28px,3.6vw,56px)!important;row-gap:0;align-items:start}
+.bs .bs-vis{align-self:center}
+.bs .bs-copy{display:flex;flex-direction:column;gap:21px}
+.bs .bs-copy>p{margin:0!important}
+.bs .bs-lead{font-size:clamp(19px,1.6vw,22px)!important;font-weight:500!important;line-height:1.5!important}
+.bs .bs-copy>p:not(.bs-lead){font-size:clamp(17px,1.4vw,19px)!important;line-height:1.6!important}
+.bs .bs-short{margin-top:14px}
+@media (max-width:1100px){.bs .bs-grid{grid-template-columns:1fr!important;row-gap:36px}}
