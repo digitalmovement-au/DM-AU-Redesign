@@ -2988,3 +2988,24 @@ section.cl,.cl{background:#fff7ef!important;border:0!important;box-shadow:none!i
 .bs-head .wk-title{text-align:left}
 .bs-head .bs-lead{margin:0}
 @media (max-width:1100px){.bs-head{grid-template-columns:1fr;gap:20px}}
+
+/* Case studies on a light background (follows the dark "How we work" section) */
+section.cs{background:radial-gradient(60% 50% at 0% 0%,rgba(244,91,168,.10),transparent 70%),#fff7ef!important;color:#0b1f3a;border-top:0!important}
+section.cs .cs-title{color:#0b1f3a!important}
+section.cs .cs-title span{color:#b8137a!important}
+section.cs .cl-kicker{color:#b8137a!important}
+.cs-btn{border-color:#d9cfc3;color:#0b1f3a}
+.cs-btn:hover{color:#fff}
+.cs-count{color:#566579}.cs-count b{color:#0b1f3a}
+.cs-media{border-color:rgba(184,19,122,.35);background:linear-gradient(135deg,rgba(196,18,98,.08),rgba(244,91,168,.10)),#fff}
+.cs-ph{color:#566579}
+.cs-tag{color:#b8137a}
+.cs-name{color:#0b1f3a}
+.cs-svc li{background:#fff;border-color:#e3d8cc;color:#0b1f3a}
+.cs-text{color:#3e4c60;font-size:17px}.cs-text b{color:#0b1f3a}
+.cs-stat{background:#fff;border-color:#ebe3da;box-shadow:0 18px 36px -28px rgba(11,31,58,.35)}
+.cs-stat span{color:#566579}
+/* showcase follows: white with a hairline so the two light sections stay distinct */
+section.ws{background:#fff!important;border-top:1px solid #ebe3da}
+section.cs .cs-btn{border:1.5px solid #cdbfb1!important;color:#0b1f3a!important;background:#fff!important}
+section.cs .cs-btn:hover{background:linear-gradient(90deg,#c41262,#b8137a,#9b1696)!important;color:#fff!important;border-color:transparent!important}
