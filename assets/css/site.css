@@ -2982,3 +2982,9 @@ section.cl,.cl{background:#fff7ef!important;border:0!important;box-shadow:none!i
 .wc-ok::before{content:"✓";width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#fbe3f0;color:#b8137a;font-size:11px}
 .wc-foot .wc-ok{flex-basis:100%}
 .wc-foot .wc-pill+.wc-plus+.wc-pill+.wc-ok{margin-top:4px}
+
+/* "Before they call you": header split left (title) / right (intro), aligned to the columns below */
+.bs-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,64px);align-items:end;text-align:left}
+.bs-head .wk-title{text-align:left}
+.bs-head .bs-lead{margin:0}
+@media (max-width:1100px){.bs-head{grid-template-columns:1fr;gap:20px}}
