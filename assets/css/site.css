@@ -3917,3 +3917,20 @@ section.ph,section.ph .hv{border-radius:0!important}
 .cs3-note{margin-top:18px;text-align:center;font-size:14px;color:var(--uk-body)}
 .cs3-cta{display:flex;justify-content:center;margin-top:clamp(24px,3vh,34px)}
 @media (max-width:999px){.cs3-grid{grid-template-columns:1fr}}
+/* SEO page: centre everything on mobile */
+@media (max-width:760px){
+  .seo-pg .cs3-story,.seo-pg .cs3-quote{text-align:center}
+  .seo-pg .cs3-top{flex-direction:column;text-align:center}
+  .seo-pg .cs3-tags{justify-content:center}
+  .seo-pg .cs3-stats li{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:4px}
+  .seo-pg .cs3-stats b{grid-row:auto}
+  .seo-pg .cs3-q{right:50%;transform:translateX(50%)}
+  .seo-pg .em-head{flex-direction:column;align-items:center;text-align:center}
+  .seo-pg .em-col li{justify-content:center;text-align:center}
+  .seo-pg .bl-card{text-align:center}
+  .seo-pg .bl-card h3{justify-content:center}
+  .seo-pg .bl-card li{text-align:center;padding:14px 54px!important}
+  .seo-pg .bl-card.dark li::after{right:48px}
+  .seo-pg .fan-c{text-align:center!important;align-items:center}
+  .seo-pg .fan-top{justify-content:center!important;gap:12px}
+}
