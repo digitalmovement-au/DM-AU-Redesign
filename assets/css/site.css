@@ -3881,3 +3881,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .bl-badge svg{width:22px;height:22px;display:block;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .bl-badge.no svg{stroke:var(--uk-pink)}
 .bl-card li::before{line-height:1}
+.seo-pg .wa-one .ip-prose p{font-size:clamp(18px,1.4vw,21px)!important;line-height:1.65!important;color:#1c2540!important}
