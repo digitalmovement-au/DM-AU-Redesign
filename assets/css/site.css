@@ -3874,3 +3874,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:1099px){.tf2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.tf2-grid{grid-template-columns:1fr}}
 .fq2-cols .fq2-a{padding-right:8px!important}.fq2-a p{max-width:none!important}
+.sx-sec .wa-subhead{font-size:14px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--uk-pink)!important;margin-bottom:18px}
