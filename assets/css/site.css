@@ -4417,3 +4417,15 @@ section.ph,section.ph .hv{border-radius:0!important}
 .ms-ci small{color:var(--uk-body)!important}
 .ms-ci a:hover{background:var(--uk-pink-soft)!important}
 .ph-l .ph-cta+.ph-trust{margin-top:24px!important}
+/* ===== consistency pass ===== */
+.btn,form button[type=submit],.fx-submit,.ms-submit{font-size:16px!important}
+.ip-kick{font-size:14px!important;font-weight:700!important;letter-spacing:.14em!important}
+.wwa-pg .wa-svc p{font-size:17px!important}
+@media (max-width:760px){.fq2-a,.fq2-a p{text-align:center!important}.bs-contact p{text-align:center!important}}
+/* forms: no icons before fields */
+.fx-ic{display:none!important}
+.fx input,.fx textarea{padding-left:18px!important;padding-right:18px!important}
+.fx-l{left:18px!important}
+/* footer: less space on mobile */
+@media (max-width:760px){.ft-grid{padding-bottom:28px!important}}
+@media (max-width:760px){footer.ft .ft-in .ft-grid{padding-bottom:28px!important}}
