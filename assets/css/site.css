@@ -4455,3 +4455,10 @@ body.contact-pg .ph-l{display:flex;flex-direction:column;justify-content:space-b
 .ty-pg .ph{min-height:clamp(560px,78vh,820px);display:flex!important;align-items:center}
 .ty-pg .ph .ip-in{width:100%}
 .ty-pg .ph.ph-util{min-height:clamp(560px,80svh,820px)!important;padding-bottom:clamp(80px,12vh,130px)!important}
+/* H1 scale by screen size (inner pages incl. contact) */
+.ph .ph-h1{font-size:clamp(32px,9.6vw,44px)!important;line-height:1!important;overflow-wrap:anywhere}
+@media (min-width:600px){.ph .ph-h1{font-size:clamp(44px,7vw,56px)!important}}
+@media (min-width:1000px){.ph .ph-h1{font-size:min(clamp(48px,4.4vw,72px),8.6svh)!important}
+body.contact-pg .ph .ph-h1{font-size:min(clamp(44px,3.9vw,64px),8.2svh)!important}}
+@media (min-width:1000px) and (max-height:820px){.ph .ph-h1{font-size:min(4.4vw,64px)!important}body.contact-pg .ph .ph-h1{font-size:min(3.9vw,58px)!important}}
+@media (min-width:600px) and (max-width:999px){.ph .ph-h1{font-size:clamp(44px,6.2vw,52px)!important}}
