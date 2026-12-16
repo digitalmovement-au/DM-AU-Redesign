@@ -3934,3 +3934,44 @@ section.ph,section.ph .hv{border-radius:0!important}
   .seo-pg .fan-c{text-align:center!important;align-items:center}
   .seo-pg .fan-top{justify-content:center!important;gap:12px}
 }
+
+/* ===== Google Ads page ===== */
+.ads-camp{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:0!important}
+.ads-camp li{background:#fff!important}
+.ads-camp .tr-ic{width:52px;height:52px;border-radius:16px}
+/* search-term filter */
+.st-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.st-list li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;background:#fff7ef;border:1px solid #f1e4d6;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s,background .4s;transition-delay:calc(var(--s) * 380ms + .4s)}
+.sa-in .st-list li{opacity:1;transform:none}
+.st-q{position:relative;font-size:17px;font-weight:600;color:var(--uk-ink);justify-self:start}
+.st-why{font-size:13px;font-weight:700;color:var(--uk-body);padding:5px 11px;border-radius:999px;background:#fff;border:1px solid #efe4d8}
+.st-tag{font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;transform:scale(.4);opacity:0;transition:transform .4s cubic-bezier(.2,1.6,.4,1),opacity .3s;transition-delay:calc(var(--s) * 380ms + .75s)}
+.sa-in .st-tag{transform:none;opacity:1}
+.st-list li.k .st-tag{color:#fff;background:var(--uk-grad);box-shadow:0 8px 18px -10px rgba(184,19,122,.9)}
+.st-list li.b .st-tag{color:#6b7385;background:#ece6e0}
+.st-q::after{content:"";position:absolute;left:0;right:0;top:55%;height:2px;background:#b7b0b8;transform:scaleX(0);transform-origin:left;transition:transform .45s;transition-delay:calc(var(--s) * 380ms + .85s)}
+.sa-in .st-list li.b .st-q::after{transform:scaleX(1)}
+.sa-in .st-list li.b{background:#f6f3f0}
+.sa-in .st-list li.b .st-q{color:#9aa0ab;transition:color .3s calc(var(--s) * 380ms + .85s)}
+.st-box .bl-legend .our::before{background:var(--uk-grad)}
+/* enquiries chart */
+.rc-chart{margin:clamp(32px,5vh,48px) 0 0;padding:clamp(22px,2.6vw,34px);border-radius:24px;background:#fff;border:1px solid #efe4d8;text-align:left}
+.rc-down{font-size:14px;font-weight:600;color:var(--uk-body)}
+.rc-down strong{color:var(--uk-mag)}
+.rc-bars{position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:clamp(14px,3vw,40px);height:200px;padding:0 4%;margin-top:10px;border-bottom:1px solid #efe4d8}
+.rc-bars i{position:relative;display:block;height:var(--h);border-radius:12px 12px 4px 4px;background:var(--uk-grad);transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--b) * 220ms + .3s);box-shadow:0 14px 28px -16px rgba(184,19,122,.8)}
+.rc-bars i span{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:700;color:var(--uk-body)}
+.sa-in .rc-bars i{transform:none}
+.rc-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s ease 1.1s}
+.rc-line path{fill:none;stroke:var(--uk-ink);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.sa-in .rc-line{clip-path:inset(0 0 0 0)}
+.rc-chart .sd-ill{margin-top:34px}
+/* 5-step timing */
+.jr5 .jr-f::before,.jr5 .jr-f b,.jr5 .jr-f small{transition-delay:calc(var(--i) * 675ms + .2s)}
+@media (min-width:1100px){.ads-steps{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+.ads-steps li{transition-delay:calc(var(--i) * 675ms + .3s)!important}
+.ads-steps .sx-day{font-size:24px!important}
+@media (max-width:1099px){.ads-camp{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:640px){.ads-camp{grid-template-columns:1fr!important}.st-list li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.st-q{justify-self:center}.jr5 .jr-f small{font-size:9.5px}.jr5 .jr-f b{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.st-list li,.st-tag,.st-q::after,.rc-bars i,.rc-line{transition:none!important}}
+.sx-ws .wa-subhead{border-bottom:0;padding-bottom:0;font-size:14px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--uk-pink)!important;margin-bottom:18px}
