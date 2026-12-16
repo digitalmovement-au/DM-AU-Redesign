@@ -4251,3 +4251,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:999px){.contact-pg .ph .ip-in{grid-template-columns:1fr!important}.ms-l{text-align:center}.ms-why{justify-items:center}.ms-ci a{text-align:left}}
 @media (max-width:560px){.ms-svcs,.ms-grid{grid-template-columns:1fr}.ms-prog span{display:none}.ms-prog{display:flex;justify-content:space-between}.ms-count{display:none}}
 @media (prefers-reduced-motion:reduce){.ms-step,.ms-done{animation:none}}
+.ms-ci{max-width:440px}@media (max-width:999px){.ms-ci{margin-left:auto;margin-right:auto}}
