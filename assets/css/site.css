@@ -4370,3 +4370,14 @@ section.ph,section.ph .hv{border-radius:0!important}
 .nf-cta{justify-content:center}
 @media (max-width:999px){.lg-grid{grid-template-columns:1fr}.lg-toc{position:static}}
 .ty-pg .ft-form{display:none!important}.ty-pg .ft-ci{grid-template-columns:1fr!important}
+/* inner banners: trust badges */
+.ph-trust{--seal:clamp(70px,9vh,92px);justify-content:flex-start;gap:clamp(14px,2vw,30px);margin:22px 0 0!important}
+.ph-trust .aw{width:auto;max-width:180px}
+.ph-trust .aw-cap b{font-size:13px}
+.ph-trust .aw-cap small{font-size:11.5px}
+.ph-trust .aw:hover .aw-seal,.ph-trust .aw:focus-visible .aw-seal{transform:scale(1.5)}
+@media (max-width:999px){.ph-trust{justify-content:center}}
+@media (max-width:640px){.ph-trust{--seal:64px;gap:8px}.ph-trust .aw-cap b{font-size:11.5px}.ph-trust .aw-cap small{font-size:10px}}
+/* utility pages: single centred column */
+@media (min-width:1000px){body.util-pg .ph .ip-in{grid-template-columns:1fr!important}}
+.ph-center .ip-in{justify-items:center}
