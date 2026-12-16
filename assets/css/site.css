@@ -3742,3 +3742,35 @@ section.ph,section.ph .hv{border-radius:0!important}
   .sx-steps[data-sa] li::before{top:24px;left:-38px;margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){.sx-steps[data-sa] li,.sx-steps[data-sa]::after,.sx-steps[data-sa] li::before{transition:none!important}}
+/* 90-day calendar */
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-bottom:clamp(20px,3vh,28px)}
+.cal-m{padding:clamp(18px,1.8vw,26px);border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.cal-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.cal-h b{font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+.cal-h small{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--uk-pink)}
+.cal-wk,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-wk{margin-bottom:6px}
+.cal-wk span{text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.35)}
+.cal-g span{position:relative;display:grid;place-items:center;aspect-ratio:1/1;border-radius:9px;font-size:12px;font-weight:600;color:rgba(255,255,255,.35);background:rgba(255,255,255,.05);transition:background .35s,color .35s,transform .35s;transition-delay:calc(var(--n) * 28ms + .2s)}
+.cal.sa-in .cal-g span{background:rgba(244,91,168,.22);color:#fff}
+.cal-g .ms{color:#fff;border:1px dashed rgba(244,91,168,.6)}
+.cal.sa-in .cal-g .ms{background:var(--uk-grad);border-color:transparent;transform:scale(1.12);box-shadow:0 0 0 4px rgba(244,91,168,.2),0 10px 20px -8px rgba(244,91,168,.8);z-index:2}
+.cal-g .ms::after{content:attr(data-l);position:absolute;bottom:calc(100% + 8px);left:50%;translate:-50% 6px;white-space:nowrap;padding:5px 10px;border-radius:999px;background:#fff;color:var(--uk-ink);font-size:11.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .4s,translate .4s;transition-delay:calc(var(--n) * 28ms + .45s);box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+.cal-g span:nth-child(7n+1).ms::after{left:0;translate:0 6px}
+.cal-g span:nth-child(7n).ms::after,.cal-g span:nth-child(7n+6).ms::after{left:auto;right:0;translate:0 6px}
+.cal.sa-in .cal-g .ms::after{opacity:1;translate:-50% 0}
+.cal.sa-in .cal-g span:nth-child(7n+1).ms::after,.cal.sa-in .cal-g span:nth-child(7n).ms::after,.cal.sa-in .cal-g span:nth-child(7n+6).ms::after{translate:0 0}
+.cal-prog{display:flex;align-items:center;gap:14px;margin-bottom:clamp(30px,4vh,44px)}
+.cal-bar{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.cal-bar i{display:block;height:100%;background:var(--uk-grad);transform:scaleX(0);transform-origin:left;transition:transform 2.7s linear .2s}
+.cal-prog.sa-in .cal-bar i{transform:none}
+.cal-lbl{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--uk-on-dark)}
+/* sync step cards with the calendar (day 1, 30, 60, 90) */
+.sx-steps[data-sa] li{transition-delay:calc(var(--i) * 840ms + .3s)}
+.sx-steps[data-sa] li::before{transition-delay:calc(var(--i) * 840ms + .35s)}
+.sx-steps[data-sa]::after{transition-duration:2.7s}
+@media (max-width:999px){.cal{grid-template-columns:1fr}.cal-m{max-width:460px;width:100%;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.cal-g span,.cal-g .ms::after,.cal-bar i{transition:none!important}}
+/* SEO: tighten gap between tools note and reviews */
+.seo-pg .sx-sec{padding-bottom:clamp(28px,4vh,44px)}
+.seo-pg .greviews{padding-top:clamp(20px,3vh,32px)!important}
