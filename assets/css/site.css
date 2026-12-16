@@ -4451,3 +4451,7 @@ body.contact-pg .ph-l{display:flex;flex-direction:column;justify-content:space-b
 .ph-trust .aw{gap:10px!important;min-width:0}
 .ph-trust .aw-cap{max-width:150px!important}}
 @media (min-width:641px) and (max-width:999px){.ph-trust{justify-content:center!important}}
+/* thank-you: taller banner */
+.ty-pg .ph{min-height:clamp(560px,78vh,820px);display:flex!important;align-items:center}
+.ty-pg .ph .ip-in{width:100%}
+.ty-pg .ph.ph-util{min-height:clamp(560px,80svh,820px)!important;padding-bottom:clamp(80px,12vh,130px)!important}
