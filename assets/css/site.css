@@ -3813,3 +3813,19 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (min-width:1000px){.cl-fan4{align-items:stretch!important}}
 .sx-sec .wa-subhead{border-bottom:0;padding-bottom:0}
 .seo-pg .sx-honest{border-top:0!important;border-bottom:0!important}
+#built-to-last .wa-head,#built-to-last .bl-pair,#built-to-last .bl-chart{max-width:none!important}
+/* chart: fixed height, clip reveal (keeps strokes crisp at any width) */
+.bl-plot{position:relative}
+.bl-chart svg{height:clamp(220px,22vw,300px)!important;aspect-ratio:auto!important}
+.bl-our,.bl-cut,.bl-grid path,.bl-upd path{vector-effect:non-scaling-stroke!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important}
+.bl-upd path{stroke-dasharray:5 5!important}
+.bl-draw{clip-path:inset(0 100% 0 0);transition:clip-path 2.6s cubic-bezier(.4,0,.2,1) .3s}
+.sa-in .bl-draw{clip-path:inset(0 0 0 0)}
+.bl-upd-l{position:absolute;left:calc(37% + 10px);top:6px;font-size:14px;font-weight:800;color:#b8137a;opacity:0;transition:opacity .6s 1.3s}
+.sa-in .bl-upd-l{opacity:1}
+@media (prefers-reduced-motion:reduce){.bl-draw{transition:none}}
+/* six workstreams: standard cards */
+.seo-pg .sx-six{gap:clamp(14px,1.4vw,22px)!important;border:0!important}
+.seo-pg .sx-six li{background:#fff!important;border:1px solid #efe4d8!important;border-radius:24px!important;padding:30px 26px!important;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .3s,box-shadow .3s}
+.seo-pg .sx-six li:hover{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(5,11,21,.45)}
+.seo-pg .sx-six h3{margin-top:16px!important}
