@@ -4252,3 +4252,8 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:560px){.ms-svcs,.ms-grid{grid-template-columns:1fr}.ms-prog span{display:none}.ms-prog{display:flex;justify-content:space-between}.ms-count{display:none}}
 @media (prefers-reduced-motion:reduce){.ms-step,.ms-done{animation:none}}
 .ms-ci{max-width:440px}@media (max-width:999px){.ms-ci{margin-left:auto;margin-right:auto}}
+.ms-prog{grid-template-columns:repeat(2,1fr)!important}
+.ms-bar i{transform:scaleX(.5)}
+.ms-step[data-step="1"] .ms-q{margin-top:18px}
+.ms-step[data-step="1"]>.ms-f{margin-top:16px}
+@media (max-width:560px){.ms-prog span{display:inline!important}}
