@@ -4416,3 +4416,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .ms-ci a{background:#fff!important;border-color:#fff!important;color:var(--uk-ink)!important}
 .ms-ci small{color:var(--uk-body)!important}
 .ms-ci a:hover{background:var(--uk-pink-soft)!important}
+.ph-l .ph-cta+.ph-trust{margin-top:24px!important}
