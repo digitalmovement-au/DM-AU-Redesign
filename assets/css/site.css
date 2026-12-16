@@ -4431,3 +4431,8 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:760px){footer.ft .ft-in .ft-grid{padding-bottom:28px!important}}
 /* one submit size everywhere */
 .fx-form .btn.fx-submit,.ft .fx-form .btn.fx-submit,.ft-form .btn,.contact-pg .cf-form .btn.fx-submit,main .btn,form button[type=submit]{font-size:16px!important}
+/* contact banner: columns balanced in height */
+@media (min-width:1000px){body.contact-pg .ph .ip-in{align-items:stretch!important}
+body.contact-pg .cf-side{display:flex!important;align-self:stretch!important}
+body.contact-pg .cf-side .cf-form{flex:1;justify-content:space-between}
+body.contact-pg .ph-l{display:flex;flex-direction:column;justify-content:space-between}}
