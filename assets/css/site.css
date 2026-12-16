@@ -4158,3 +4158,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:640px){.pj-grid,.sf-pair,.at-grid{grid-template-columns:1fr!important}.wm-feats li{grid-template-columns:1fr;justify-items:center;text-align:center}.wm-feats .tr-ic{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.wm-toast,.sf-gone,.sf-win,.sf-ready,.sp-wipe,.sp-f,.sp-sent,.at-bar i,.at-tag{transition:none!important}.sf-spin{animation:none}}
 @media (max-width:760px){.wm-browser,.wm-hero{text-align:center}.wm-btns,.wm-svcs{justify-content:center}}
+#benefits.bn:not(.tint){background:#fff}#benefits.bn:not(.tint) .bn-grid li{background:#fff7ef!important}
