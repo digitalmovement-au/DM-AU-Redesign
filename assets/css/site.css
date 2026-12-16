@@ -4441,3 +4441,8 @@ body.contact-pg .ph-l{display:flex;flex-direction:column;justify-content:space-b
 .fx-chip svg{display:none!important}
 .fx-chip span{display:flex!important;justify-content:center;width:100%;padding:10px 8px!important;white-space:nowrap}
 @media (max-width:560px){.fx-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* reviews centred on mobile, bigger read-more tap area */
+@media (max-width:760px){.rv-card{text-align:center!important}.rv-card p{text-align:center!important}.rv-stars{justify-content:center!important;display:flex}.rv-by{justify-content:center!important}.rv-who{text-align:left}.rv-more{margin-inline:auto;padding:10px 6px!important;display:inline-flex!important}}
+/* thank-you: footer without contact block */
+.ty-nofc .ft-grid{border-top:0!important}
+.ty-nofc .ft-ci{display:none!important}
