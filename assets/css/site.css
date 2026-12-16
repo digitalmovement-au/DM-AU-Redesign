@@ -4436,3 +4436,8 @@ section.ph,section.ph .hv{border-radius:0!important}
 body.contact-pg .cf-side{display:flex!important;align-self:stretch!important}
 body.contact-pg .cf-side .cf-form{flex:1;justify-content:space-between}
 body.contact-pg .ph-l{display:flex;flex-direction:column;justify-content:space-between}}
+/* service chips: compact, even grid, no icons */
+.fx-chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important}
+.fx-chip svg{display:none!important}
+.fx-chip span{display:flex!important;justify-content:center;width:100%;padding:10px 8px!important;white-space:nowrap}
+@media (max-width:560px){.fx-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
