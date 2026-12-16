@@ -3527,8 +3527,6 @@ section.ph,section.ph .hv{border-radius:0!important}
 .seo-pg .sx-tools li{border-radius:0;background:none;border:0;border-top:1px solid var(--rule)}
 .seo-pg .sx-tools{gap:0 28px}
 /* FAQ as Q&A */
-.seo-pg .fq2-q::before{content:"Q.";font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.35em;color:var(--uk-mag);margin-right:10px}
-.seo-pg .fq2-a p::before{content:"A. ";font-family:var(--serif);font-style:italic;font-size:1.2em;color:var(--uk-mag)}
 @media (max-width:1099px){
   .mg-toc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
   .mg-toc li:nth-child(4){border-left:0}
