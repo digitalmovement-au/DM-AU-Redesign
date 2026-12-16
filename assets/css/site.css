@@ -4041,3 +4041,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .ads-pg .tl-grid{display:flex!important;flex-wrap:wrap;justify-content:center}
 .ads-pg .tl-grid li{flex:0 0 calc((100% - 3 * clamp(12px,1.2vw,18px)) / 4)}
 @media (max-width:999px){.ads-pg .tl-grid li{flex-basis:calc((100% - clamp(12px,1.2vw,18px)) / 2)}}
+#no-wasted-spend .wa-head,#no-wasted-spend .bl-pair,#no-wasted-spend .bl-chart,.sa-last .bl-pair,.sa-last .bl-chart{max-width:none!important}
