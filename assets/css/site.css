@@ -2683,7 +2683,7 @@ body,.greviews,section.cl,.cl,.why,.fq2s,.branches,.ft-br,.clients{background-co
 .fan-n{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:currentColor;text-transform:none!important;font-size:clamp(20px,1.85vw,25px)!important}
 
 /* Body copy sizes — UK: lead 20px, body 17px, small 15px */
-.gr-sub,.cl4-sub,.ws-sub,.ip-lead,.hero .sub{font-size:clamp(17px,1.45vw,20px)!important;line-height:1.5!important}
+.gr-sub,.cl4-sub,.ws-sub,.sv-sub,.ip-lead,.hero .sub{font-size:clamp(17px,1.45vw,20px)!important;line-height:1.5!important}
 .gr-sub,.cl4-sub{color:var(--uk-body)!important}
 .rv-card p{color:var(--uk-body)!important}
 .rv-who b,.gr-top b,.gr-by b{color:var(--uk-ink)!important}
