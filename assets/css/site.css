@@ -4038,3 +4038,6 @@ section.ph,section.ph .hv{border-radius:0!important}
 .race-row{grid-template-columns:120px 1fr 130px}
 .race-row.seo .race-bar i{background:linear-gradient(90deg,rgba(255,255,255,.35),#fff);transition:transform 3s cubic-bezier(.4,0,.2,1) .5s}
 .race-row.seo .race-v{color:#fff;transition-delay:3.3s}
+.ads-pg .tl-grid{display:flex!important;flex-wrap:wrap;justify-content:center}
+.ads-pg .tl-grid li{flex:0 0 calc((100% - 3 * clamp(12px,1.2vw,18px)) / 4)}
+@media (max-width:999px){.ads-pg .tl-grid li{flex-basis:calc((100% - clamp(12px,1.2vw,18px)) / 2)}}
