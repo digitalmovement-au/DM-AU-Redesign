@@ -4381,3 +4381,12 @@ section.ph,section.ph .hv{border-radius:0!important}
 /* utility pages: single centred column */
 @media (min-width:1000px){body.util-pg .ph .ip-in{grid-template-columns:1fr!important}}
 .ph-center .ip-in{justify-items:center}
+/* inner banner badges: same layout as homepage hero */
+.ph-trust{justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap;gap:clamp(16px,2.2vw,34px)!important;--seal:clamp(56px,8vh,76px)!important}
+.ph-trust .aw{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:12px;flex:0 1 auto!important;max-width:none!important;width:auto!important}
+.ph-trust .aw-seal{flex:0 0 auto;transform-origin:left center!important}
+.ph-trust .aw-cap{margin:0!important;align-items:flex-start!important;text-align:left!important;max-width:clamp(130px,12vw,200px)}
+.ph-trust .aw-cap b{font-size:13.5px!important;line-height:1.25;display:block}
+.ph-trust .aw-cap small{font-size:11px!important;display:block;margin-top:3px}
+@media (max-width:999px){.ph-trust{justify-content:center!important}}
+@media (max-width:640px){.ph-trust{flex-direction:column;align-items:flex-start!important;width:max-content;margin-inline:auto!important;--seal:60px!important;gap:14px!important}}
