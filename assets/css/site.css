@@ -3882,3 +3882,7 @@ section.ph,section.ph .hv{border-radius:0!important}
 .bl-badge.no svg{stroke:var(--uk-pink)}
 .bl-card li::before{line-height:1}
 .seo-pg .wa-one .ip-prose p{font-size:clamp(18px,1.4vw,21px)!important;line-height:1.65!important;color:#1c2540!important}
+/* SEO: card body text at site body size */
+.seo-pg .mx-grid p,.seo-pg .sx-six p,.seo-pg .ch-cards p,.seo-pg .tf2-grid p,.seo-pg .wa-adv p,.seo-pg .sx-steps p,.seo-pg .bl-card li,.seo-pg .em-col li{font-size:17px!important;line-height:1.6!important}
+.seo-pg .tl-grid li>span:last-child,.seo-pg .em-head p{font-size:15.5px!important}
+.seo-pg .mx-grid h3,.seo-pg .sx-six h3,.seo-pg .ch-cards h3{font-size:clamp(20px,1.6vw,23px)!important}
