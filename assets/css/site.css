@@ -4160,3 +4160,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:760px){.wm-browser,.wm-hero{text-align:center}.wm-btns,.wm-svcs{justify-content:center}}
 #benefits.bn:not(.tint){background:#fff}#benefits.bn:not(.tint) .bn-grid li{background:#fff7ef!important}
 .wa-shot{aspect-ratio:1200/670!important;background:#fff!important}.wa-shot img{object-fit:contain!important;object-position:center!important}
+.svc-pg .ws-head{max-width:none!important}
