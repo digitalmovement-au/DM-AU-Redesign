@@ -4290,3 +4290,38 @@ section.ph,section.ph .hv{border-radius:0!important}
   body:not(.contact-pg) .ph-h1{font-size:min(clamp(40px,4.6vw,76px),8.6svh)!important}
   body:not(.contact-pg) .ph-side{max-width:500px!important;justify-self:end}
 }
+/* contact: compact form */
+.ms1{padding:clamp(20px,2vw,28px)!important}
+.ms1 .ms-top h2{margin-top:8px;font-size:clamp(22px,1.9vw,28px)}
+.ms1 .ms-step{margin-top:16px}
+.ms1 .ms-step legend{font-size:16.5px;margin-bottom:10px}
+.ms1 .ms-svcs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ms1 .ms-svc:last-child{grid-column:auto}
+.ms1 .ms-svc-in{grid-template-columns:auto 1fr;padding:10px 30px 10px 10px;border-radius:12px}
+.ms1 .ms-svc-in small{display:none}
+.ms1 .ms-svc-in .tr-ic{grid-row:auto;width:32px;height:32px;border-radius:10px}
+.ms1 .ms-svc-in .tr-ic svg{width:15px;height:15px}
+.ms1 .ms-svc-in b{font-size:14px;line-height:1.2}
+.ms1 .ms-tick{width:18px;height:18px;right:8px;top:50%;margin-top:-9px}
+.ms1 .ms-q{margin-top:12px}
+.ms1 .ms-ql,.ms1 .ms-f>span{margin-bottom:5px;font-size:12.5px}
+.ms1 .ms-chip span{padding:8px 13px;font-size:13.5px}
+.ms1 .ms-step>.ms-f{margin-top:12px}
+.ms1 .ms-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ms1 .ms-f input,.ms1 .ms-f select,.ms1 .ms-f textarea{padding:10px 12px;font-size:15px;border-radius:10px}
+.ms1 .ms-nav{margin-top:16px;padding-top:14px}
+.ms1 .form-note{margin-top:10px}
+@media (max-width:760px){.ms1 .ms-svcs,.ms1 .ms-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.ms1 .ms-grid{grid-template-columns:1fr}}
+@media (min-width:1000px){body.contact-pg .ph .ip-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:clamp(28px,3.4vw,60px)!important}body.contact-pg .ph-side.ms-side{max-width:none!important;width:100%;justify-self:stretch}}
+/* contact: even more compact */
+@media (min-width:1000px){
+  .ms1 .ms-svcs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ms1 .ms-svc-in{grid-template-columns:1fr;justify-items:center;text-align:center;row-gap:6px;padding:12px 8px}
+  .ms1 .ms-tick{top:8px;right:8px;margin-top:0}
+  .ms1 .ms-gb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:14px;align-items:end}
+  .ms1 .ms-gb .ms-f{margin-top:12px}
+}
+.ms1 .ms-f textarea{min-height:46px;resize:vertical}
+@media (max-width:760px){.ms1 .ms-grid{grid-template-columns:1fr 1fr!important}.ms1 .ms-grid .ms-f:last-child{grid-column:1/-1}}
+.ms1 .ms-grid textarea{min-height:44px;height:44px}@media (max-width:760px){.ms1 .ms-grid .ms-f:nth-child(5){grid-column:auto}}
