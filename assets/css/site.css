@@ -4033,3 +4033,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .lf-points{justify-items:center}
 .lf-text .btn{margin:0 auto}
 @media (max-width:640px){.lf-points li{text-align:left}}
+@media (min-width:1000px){.lf-text{text-align:left!important}.lf-points{justify-items:start}.lf-text .btn{margin:0}}
