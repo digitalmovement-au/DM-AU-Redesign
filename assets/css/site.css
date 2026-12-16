@@ -4394,3 +4394,25 @@ section.ph,section.ph .hv{border-radius:0!important}
 .contact-pg .cf-form{display:block!important;width:100%;max-width:none}
 .contact-pg .ft .ft-form:not(.cf-form){display:none!important}
 @media (min-width:1000px){body.contact-pg .ph-side.cf-side{max-width:none!important;width:100%;justify-self:stretch}}
+/* contact banner: 50/50 + balanced form spacing */
+@media (min-width:1000px){body.contact-pg .ph .ip-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(32px,4vw,64px)!important;align-items:center!important}}
+.cf-form{display:flex!important;flex-direction:column;gap:18px!important}
+.cf-form>*{margin-top:0!important;margin-bottom:0!important}
+.cf-form .fx-head h3{margin:0!important}
+.cf-form .fx-sub{margin:8px 0 0!important}
+.cf-form .fx-group{display:flex;flex-direction:column;gap:12px;margin:0!important;padding:0;border:0}
+.cf-form .fx-row{margin:0!important;gap:12px}
+.cf-form .fx-svc legend,.cf-form .fx-svc .fx-lbl{margin:0 0 10px!important}
+.cf-form .fx-chips{margin:0!important}
+.cf-form .fx-area{margin:0!important}
+.cf-form .consent{margin:0!important}
+.cf-form .fx-submit{margin:0!important}
+.contact-pg .cf-form{display:flex!important;flex-direction:column;gap:18px!important}
+.cf-form .hp{position:absolute!important;left:-9999px!important;height:0!important;width:0!important;overflow:hidden}
+/* banners: no transparent CTA backgrounds */
+.ph .btn-line,.hero .btn-line,.hero-b .btn-line{background:#fff!important;color:var(--uk-ink)!important;border-color:#fff!important;box-shadow:0 14px 28px -16px rgba(5,11,21,.6)}
+.ph .btn-line:hover,.hero .btn-line:hover,.hero-b .btn-line:hover{background:var(--uk-pink-soft)!important;color:var(--uk-ink)!important;border-color:var(--uk-pink-soft)!important}
+.ph .btn-line svg,.hero .btn-line svg{stroke:currentColor}
+.ms-ci a{background:#fff!important;border-color:#fff!important;color:var(--uk-ink)!important}
+.ms-ci small{color:var(--uk-body)!important}
+.ms-ci a:hover{background:var(--uk-pink-soft)!important}
