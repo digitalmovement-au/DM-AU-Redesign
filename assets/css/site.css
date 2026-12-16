@@ -3454,3 +3454,7 @@ section.ph,section.ph .hv{border-radius:0!important}
 .sx-cta-list li::before{content:"";position:absolute;left:4px;top:6px;width:12px;height:7px;border-left:2.5px solid #fbe3f0;border-bottom:2.5px solid #fbe3f0;transform:rotate(-45deg)}
 @media (max-width:1099px){.sx-six,.sx-get,.sx-tools{grid-template-columns:1fr 1fr}.sx-steps,.sx-ind{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.sx-six,.sx-get,.sx-tools,.sx-steps,.sx-ind{grid-template-columns:1fr}.sx-tr{grid-template-columns:1fr;gap:6px}.sx-th{display:none}}
+/* Single-column intro with read more */
+.wa-one{max-width:900px}
+.wa-one .wa-lead{margin-top:20px;font-size:clamp(18px,1.4vw,21px);line-height:1.65;color:#1c2540}
+.wa-one .ip-prose p{margin-top:14px;font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:var(--uk-body)}
