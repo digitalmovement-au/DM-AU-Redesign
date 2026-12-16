@@ -3551,3 +3551,13 @@ section.ph,section.ph .hv{border-radius:0!important}
   .seo-pg .sx-six li:first-child,.seo-pg .sx-ind li:first-child{border-top:0!important}
   .mg-pq blockquote::before{font-size:80px}
 }
+/* SEO trust strip */
+.tr-wrap{background:#fff7ef;padding:clamp(28px,4vh,44px) 0;border-bottom:1px solid #efe4d8}
+.tr-strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.2vw,18px)}
+.tr-strip li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 18px;border-radius:22px;background:#fff;border:1px solid #efe4d8;box-shadow:0 20px 40px -32px rgba(5,11,21,.35)}
+.tr-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--uk-grad);margin-bottom:6px}
+.tr-ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tr-strip b{font-size:16px;line-height:1.25;color:var(--uk-ink);letter-spacing:-.01em}
+.tr-strip span{font-size:14px;line-height:1.45;color:var(--uk-body)}
+@media (max-width:1099px){.tr-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.tr-strip{grid-template-columns:1fr 1fr}.tr-strip li:last-child{grid-column:1/-1}}
