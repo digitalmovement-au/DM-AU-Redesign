@@ -3792,9 +3792,8 @@ section.ph,section.ph .hv{border-radius:0!important}
 .jr.sa-in .jr-f b{color:#fff}
 .jr.sa-in .jr-f small{color:var(--uk-pink)}
 /* staircase cards; hide the old line + dots */
-.sx-steps.jr-steps{padding-top:0;align-items:start}
+.sx-steps.jr-steps{padding-top:0;align-items:stretch}
 .sx-steps.jr-steps::before,.sx-steps.jr-steps::after,.sx-steps.jr-steps li::before{display:none!important}
-@media (min-width:1100px){.sx-steps.jr-steps li:nth-child(1){margin-top:96px}.sx-steps.jr-steps li:nth-child(2){margin-top:64px}.sx-steps.jr-steps li:nth-child(3){margin-top:32px}}
 .sx-steps.jr-steps li{transition-delay:calc(var(--i) * 900ms + .3s)}
 .sx-steps.jr-steps li::after{transition-delay:calc(var(--i) * 900ms + .6s)}
 @media (max-width:1099px){.sx-steps.jr-steps{padding-left:0}}
