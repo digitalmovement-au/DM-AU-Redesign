@@ -3458,3 +3458,17 @@ section.ph,section.ph .hv{border-radius:0!important}
 .wa-one{max-width:900px}
 .wa-one .wa-lead{margin-top:20px;font-size:clamp(18px,1.4vw,21px);line-height:1.65;color:#1c2540}
 .wa-one .ip-prose p{margin-top:14px;font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:var(--uk-body)}
+/* SEO page: centred content (hero unchanged) */
+.seo-pg .wa-one,.seo-pg .wa-head{margin-left:auto;margin-right:auto;text-align:center}
+.seo-pg .wa-head .wa-sub{margin-left:auto;margin-right:auto}
+.seo-pg .wa-adv li,.seo-pg .sx-six li,.seo-pg .sx-steps li,.seo-pg .sx-ind li,.seo-pg .sx-tools li,.seo-pg .sx-get>div{text-align:center}
+.seo-pg .sx-tools li{align-items:center}
+.seo-pg .wa-subhead,.seo-pg .sx-note,.seo-pg .sx-honest{text-align:center}
+.seo-pg .sx-get ul{display:inline-block;text-align:left}
+.seo-pg .fq2-l{text-align:center}
+.seo-pg .wa-one .ip-more{text-align:center}
+/* Homepage sectors: 4 cards with longer descriptions */
+.cl-fan4 .fan-n{white-space:normal!important}
+@media (min-width:1000px){.cl-fan4 .fan-c{aspect-ratio:auto!important;min-height:clamp(340px,26vw,400px)}.cl-fan4 .fan-n{font-size:clamp(20px,1.7vw,28px)!important}.cl-fan4 .fan-d{font-size:clamp(14px,1vw,15.5px)!important}}
+@media (min-width:1300px){.cl-fan4{justify-content:center}.cl-fan4 .fan-c{flex:0 1 290px!important}}
+@media (min-width:700px) and (max-width:1299.98px){.cl-fan4{display:grid!important;grid-template-columns:1fr 1fr!important;max-width:880px;margin-left:auto;margin-right:auto}}
