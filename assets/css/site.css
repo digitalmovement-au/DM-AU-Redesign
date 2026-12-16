@@ -3490,7 +3490,6 @@ section.ph,section.ph .hv{border-radius:0!important}
 /* section numbers + serif accents in headlines */
 .mg-no{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(40px,4vw,62px);line-height:1;color:var(--uk-mag);margin-bottom:10px}
 .sx-90 .mg-no,.ip-list-sec .mg-no{color:var(--uk-pink)}
-.seo-pg .ip-title span,.seo-pg .fq2-title span{font-family:var(--serif)!important;font-style:italic;font-weight:400!important;text-transform:none!important;letter-spacing:-.01em!important;font-size:1.12em}
 .seo-pg .wa-one,.seo-pg .wa-head{position:relative;padding-top:6px}
 /* read-more bodies as newspaper columns with a drop cap */
 .seo-pg .wa-one .ip-prose{columns:2;column-gap:52px;column-rule:1px solid var(--rule);text-align:left;margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
