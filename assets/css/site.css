@@ -4283,3 +4283,10 @@ section.ph,section.ph .hv{border-radius:0!important}
 .ms .ok{display:none!important}
 .ms1 .ms-step+.ms-step{border-top:0!important;padding-top:0!important}@media (max-width:760px){.wwa-pg .wa-fd-cols{text-align:center}}
 .wwa-pg .mg-pq{background:#fff7ef!important}
+/* Inner-page banner: fill the gap between text and form */
+@media (min-width:1000px){
+  body:not(.contact-pg) .ph .ip-in{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)!important;gap:clamp(28px,3vw,56px)!important}
+  body:not(.contact-pg) .ph-lede{max-width:none!important}
+  body:not(.contact-pg) .ph-h1{font-size:min(clamp(40px,4.6vw,76px),8.6svh)!important}
+  body:not(.contact-pg) .ph-side{max-width:500px!important;justify-self:end}
+}
