@@ -3802,3 +3802,5 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (prefers-reduced-motion:reduce){.jr-fill,.jr-f::before,.jr-f b,.jr-f small{transition:none!important}}
 .wa-adv-k{margin-top:0}
 .sx-six h3{margin-top:0}
+.jr{grid-template-columns:1fr}
+.jr-track{margin:0 clamp(36px,5vw,70px)}
