@@ -4325,3 +4325,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .ms1 .ms-f textarea{min-height:46px;resize:vertical}
 @media (max-width:760px){.ms1 .ms-grid{grid-template-columns:1fr 1fr!important}.ms1 .ms-grid .ms-f:last-child{grid-column:1/-1}}
 .ms1 .ms-grid textarea{min-height:44px;height:44px}@media (max-width:760px){.ms1 .ms-grid .ms-f:nth-child(5){grid-column:auto}}
+.ms1 .ms-gb{display:block!important}
