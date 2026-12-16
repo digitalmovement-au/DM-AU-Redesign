@@ -3876,3 +3876,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .fq2-cols .fq2-a{padding-right:8px!important}.fq2-a p{max-width:none!important}
 .sx-sec .wa-subhead{font-size:14px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--uk-pink)!important;margin-bottom:18px}
 .mg-pq{padding:0 0 clamp(80px,12vh,130px)!important}
+.em-foot span:first-child{background:none!important;border-color:rgba(255,255,255,.16)!important}
