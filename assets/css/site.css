@@ -4159,3 +4159,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (prefers-reduced-motion:reduce){.wm-toast,.sf-gone,.sf-win,.sf-ready,.sp-wipe,.sp-f,.sp-sent,.at-bar i,.at-tag{transition:none!important}.sf-spin{animation:none}}
 @media (max-width:760px){.wm-browser,.wm-hero{text-align:center}.wm-btns,.wm-svcs{justify-content:center}}
 #benefits.bn:not(.tint){background:#fff}#benefits.bn:not(.tint) .bn-grid li{background:#fff7ef!important}
+.wa-shot{aspect-ratio:1200/670!important;background:#fff!important}.wa-shot img{object-fit:contain!important;object-position:center!important}
