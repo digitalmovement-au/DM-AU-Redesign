@@ -4034,3 +4034,7 @@ section.ph,section.ph .hv{border-radius:0!important}
 .lf-text .btn{margin:0 auto}
 @media (max-width:640px){.lf-points li{text-align:left}}
 @media (min-width:1000px){.lf-text{text-align:left!important}.lf-points{justify-items:start}.lf-text .btn{margin:0}}
+/* race: SEO shown as steady long-term growth, not "slow" */
+.race-row{grid-template-columns:120px 1fr 130px}
+.race-row.seo .race-bar i{background:linear-gradient(90deg,rgba(255,255,255,.35),#fff);transition:transform 3s cubic-bezier(.4,0,.2,1) .5s}
+.race-row.seo .race-v{color:#fff;transition-delay:3.3s}
