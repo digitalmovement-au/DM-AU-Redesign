@@ -3886,3 +3886,6 @@ section.ph,section.ph .hv{border-radius:0!important}
 .seo-pg .mx-grid p,.seo-pg .sx-six p,.seo-pg .ch-cards p,.seo-pg .tf2-grid p,.seo-pg .wa-adv p,.seo-pg .sx-steps p,.seo-pg .bl-card li,.seo-pg .em-col li{font-size:17px!important;line-height:1.6!important}
 .seo-pg .tl-grid li>span:last-child,.seo-pg .em-head p{font-size:15.5px!important}
 .seo-pg .mx-grid h3,.seo-pg .sx-six h3,.seo-pg .ch-cards h3{font-size:clamp(20px,1.6vw,23px)!important}
+/* pull quote: no white patch behind the quote mark; top rule drawn with a gap */
+.mg-pq blockquote{border-top:0!important;background:linear-gradient(to right,var(--uk-ink) 0,var(--uk-ink) calc(50% - 46px),transparent calc(50% - 46px),transparent calc(50% + 46px),var(--uk-ink) calc(50% + 46px)) top/100% 1px no-repeat}
+.mg-pq blockquote::before,.seo-pg .mg-pq blockquote::before{background:none!important;padding:0!important}
