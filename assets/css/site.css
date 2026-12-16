@@ -3975,3 +3975,61 @@ section.ph,section.ph .hv{border-radius:0!important}
 @media (max-width:640px){.ads-camp{grid-template-columns:1fr!important}.st-list li{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px}.st-q{justify-self:center}.jr5 .jr-f small{font-size:9.5px}.jr5 .jr-f b{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.st-list li,.st-tag,.st-q::after,.rc-bars i,.rc-line{transition:none!important}}
 .sx-ws .wa-subhead{border-bottom:0;padding-bottom:0;font-size:14px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--uk-pink)!important;margin-bottom:18px}
+/* Google Ads: day-one live feed */
+.lf{background:#fff}
+.lf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lf-text{text-align:left}
+.lf-text .wa-lead{margin-top:20px;font-size:clamp(18px,1.4vw,21px);line-height:1.65;color:#1c2540}
+.lf-points{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:10px}
+.lf-points li{position:relative;padding-left:34px;font-size:17px;font-weight:600;color:var(--uk-ink)}
+.lf-points li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--uk-grad) center/12px no-repeat}
+.lf-points li::after{content:"";position:absolute;left:7px;top:6px;width:8px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg)}
+.lf-feed{padding:clamp(22px,2.4vw,32px);border-radius:28px;background:radial-gradient(80% 60% at 100% 0%,rgba(184,19,122,.3),transparent 65%),linear-gradient(160deg,#1a1033,#050b15);box-shadow:0 40px 80px -45px rgba(5,11,21,.8);text-align:left}
+.lf-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.lf-head b{color:#fff;font-size:17px}
+.lf-live{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(244,91,168,.15);border:1px solid rgba(244,91,168,.4);color:var(--uk-pink);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.lf-live i{width:8px;height:8px;border-radius:50%;background:var(--uk-pink);animation:lfPulse 1.4s ease-in-out infinite}
+@keyframes lfPulse{50%{opacity:.25}}
+.lf-feed ol{list-style:none;margin:0;padding:0;position:relative}
+.lf-feed ol::before{content:"";position:absolute;left:79px;top:14px;bottom:14px;width:2px;background:rgba(255,255,255,.1)}
+.lf-feed li{position:relative;display:grid;grid-template-columns:64px 30px 1fr;align-items:center;padding:6px 0;opacity:0;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.1);transition-delay:calc(var(--f) * 550ms + .3s)}
+.sa-in.lf-feed li{opacity:1;transform:none}
+.lf-feed time{font-size:13px;font-weight:700;color:var(--uk-on-dark);text-align:right;padding-right:12px}
+.lf-dot{justify-self:center;width:12px;height:12px;border-radius:50%;background:var(--uk-pink);box-shadow:0 0 0 4px rgba(244,91,168,.2);z-index:1}
+.lf-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.lf-card .tr-ic{width:38px;height:38px;border-radius:12px;margin:0;flex:none}
+.lf-card .tr-ic svg{width:18px;height:18px}
+.lf-card b{display:block;color:#fff;font-size:16px}
+.lf-card small{font-size:14px;color:var(--uk-on-dark)}
+.lf-feed li:nth-child(4) .lf-card{border-color:rgba(244,91,168,.5);background:rgba(244,91,168,.12)}
+.lf-feed .sd-ill{color:rgba(255,255,255,.4)}
+/* benefits + race */
+.bn-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:0!important}
+.bn-grid li{background:#fff!important}
+.bn-grid .tr-ic{width:52px;height:52px;border-radius:16px}
+.race{margin:clamp(28px,4vh,44px) auto 0;padding:clamp(22px,2.6vw,34px);border-radius:24px;background:#050b15;color:#fff}
+.race-k{display:block;text-align:center;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--uk-pink);margin-bottom:18px}
+.race-row{display:grid;grid-template-columns:120px 1fr 80px;align-items:center;gap:16px;padding:10px 0}
+.race-l{font-weight:800;font-size:16px;text-align:right}
+.race-bar{height:14px;border-radius:14px;background:rgba(255,255,255,.08);overflow:hidden}
+.race-bar i{display:block;height:100%;border-radius:14px;transform:scaleX(0);transform-origin:left}
+.race-row.ads .race-bar i{background:var(--uk-grad);box-shadow:0 0 18px rgba(244,91,168,.7);transition:transform .8s cubic-bezier(.2,.8,.2,1) .3s}
+.race-row.seo .race-bar i{background:rgba(255,255,255,.45);transition:transform 4.5s cubic-bezier(.5,0,.2,1) .3s}
+.sa-in .race-bar i{transform:none}
+.race-v{font-weight:800;font-size:15px;opacity:0;transition:opacity .4s}
+.race-row.ads .race-v{color:var(--uk-pink);transition-delay:1s}
+.race-row.seo .race-v{color:var(--uk-on-dark);transition-delay:4.6s}
+.sa-in .race-v{opacity:1}
+.race-note{margin-top:14px;text-align:center;font-size:16px;color:var(--uk-on-dark)}
+@media (max-width:1099px){.bn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:999px){.lf-grid{grid-template-columns:1fr}.lf-text{text-align:center}.lf-points{justify-items:center}.lf-text .btn{margin:0 auto}}
+@media (max-width:640px){.bn-grid{grid-template-columns:1fr!important}.race-row{grid-template-columns:1fr;text-align:center;gap:6px}.race-l{text-align:center}.lf-feed li{grid-template-columns:54px 24px 1fr}.lf-feed ol::before{left:65px}.lf-feed time{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.lf-feed li,.race-bar i,.race-v{transition:none!important}.lf-live i{animation:none}}
+.lf-points li{padding-left:0!important;display:flex;align-items:center;gap:12px}
+.lf-points li::before,.lf-points li::after{display:none!important}
+.lf-chk{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--uk-grad)}
+.lf-chk svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lf-text{text-align:center!important}
+.lf-points{justify-items:center}
+.lf-text .btn{margin:0 auto}
+@media (max-width:640px){.lf-points li{text-align:left}}
