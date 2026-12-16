@@ -3803,3 +3803,4 @@ section.ph,section.ph .hv{border-radius:0!important}
 .sx-six h3{margin-top:0}
 .jr{grid-template-columns:1fr}
 .jr-track{margin:0 clamp(36px,5vw,70px)}
+#first-90-days .wa-head,#first-90-days .wa-head .ip-title,#first-90-days .wa-head .wa-sub{max-width:none!important}
