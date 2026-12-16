@@ -3398,3 +3398,19 @@ section.ph,section.ph .hv{border-radius:0!important}
   .wa-values{grid-template-columns:1fr 1fr}
 }
 @media (max-width:480px){.wa-values,.wa-nums{grid-template-columns:1fr}.wa-nums li{border-left:0;padding-left:0}}
+/* Who We Are: note from the team + advantages */
+.wa-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}
+.wa-note-l{position:sticky;top:110px}
+.wa-note-r .wa-lead{margin-top:0}
+.wa-note-r p{margin-top:18px;font-size:clamp(17px,1.3vw,19px);line-height:1.7;color:var(--uk-body)}
+.wa-note-r .wa-lead{color:#1c2540;font-size:clamp(19px,1.5vw,22px)}
+.wa-sign{font-weight:700;color:var(--uk-mag)!important;font-size:16px!important}
+.wa-adv{list-style:none;margin:clamp(50px,7vh,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,22px)}
+.wa-adv li{position:relative;overflow:hidden;border-radius:28px;padding:clamp(28px,2.6vw,40px);color:#fff;background:radial-gradient(70% 60% at 100% 0%,rgba(196,18,98,.35),transparent 70%),linear-gradient(160deg,#1a1033,#050b15);box-shadow:0 40px 70px -45px rgba(5,11,21,.8);border-top:3px solid var(--uk-mag)}
+.wa-adv .wa-n{display:block;color:rgba(255,255,255,.55)}
+.wa-adv-k{display:block;margin-top:22px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--uk-pink)}
+.wa-adv h3{margin-top:10px;font-size:clamp(21px,1.8vw,26px);line-height:1.2;letter-spacing:-.025em}
+.wa-adv p{margin-top:12px;color:var(--uk-on-dark);font-size:15.5px;line-height:1.6}
+@media (max-width:999px){.wa-note{grid-template-columns:1fr}.wa-note-l{position:static}.wa-adv{grid-template-columns:1fr}}
+.wa-nums{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:760px){.wa-nums{grid-template-columns:1fr!important}.wa-nums li{border-left:0!important;padding-left:0!important}}
