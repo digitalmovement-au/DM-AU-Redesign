@@ -5,6 +5,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,rm?0:ms));
 const type=async(el,txt,sp)=>{if(rm){el.textContent=txt;return}for(let i=1;i<=txt.length;i++){el.textContent=txt.slice(0,i);await wait(sp)}};
 const erase=async el=>{while(el.textContent.length){el.textContent=el.textContent.slice(0,-1);await wait(18)}};
 const run={
+ jr:el=>{const n=el.querySelector('.jr-n');if(rm){n.textContent='90';return}const t0=performance.now()+200,D=2700;const f=t=>{const k=Math.min(Math.max((t-t0)/D,0),1);n.textContent=Math.max(1,Math.round(1+89*k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},
  serp:async el=>{const s=el.querySelector('.sd-type');await wait(250);await type(s,s.dataset.text,70);await wait(350);
   const you=el.querySelector('.sd-you'),items=[...el.querySelectorAll('.sd-list li')];let p=4;
   while(p>0){await wait(520);const o=items.find(li=>li!==you&&+li.style.getPropertyValue('--p')===p-1);if(o)o.style.setProperty('--p',p);p--;you.style.setProperty('--p',p)}
@@ -14,5 +15,5 @@ const run={
 };
 const show=el=>{el.classList.add('sa-in');const f=run[el.dataset.sa];if(f)f(el)};
 if(!('IntersectionObserver' in window)){els.forEach(show);return}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);show(e.target)}}),{threshold:.3,rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);show(e.target)}}),{threshold:0,rootMargin:'0px 0px -18% 0px'});
 els.forEach(el=>io.observe(el))})();

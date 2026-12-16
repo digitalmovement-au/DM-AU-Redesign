@@ -3774,3 +3774,31 @@ section.ph,section.ph .hv{border-radius:0!important}
 /* SEO: tighten gap between tools note and reviews */
 .seo-pg .sx-sec{padding-bottom:clamp(28px,4vh,44px)}
 .seo-pg .greviews{padding-top:clamp(20px,3vh,32px)!important}
+/* 90 days v2: day counter + milestone track + rising staircase */
+.jr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,4vw,64px);margin-bottom:clamp(40px,6vh,64px);padding:clamp(22px,2.4vw,34px) clamp(24px,3vw,44px);border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.jr-count{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-align:left}
+.jr-count span{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--uk-pink)}
+.jr-n{font-size:clamp(64px,7vw,110px);font-weight:900;letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums;min-width:2ch;margin:4px 0}
+.jr-count small{font-size:14px;color:var(--uk-on-dark)}
+.jr-track{position:relative;height:96px;margin:0 clamp(30px,4vw,56px)}
+.jr-rail{position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.jr-fill{display:block;height:100%;background:var(--uk-grad);transform:scaleX(0);transform-origin:left;transition:transform 2.7s linear .2s;box-shadow:0 0 18px rgba(244,91,168,.7)}
+.jr.sa-in .jr-fill{transform:none}
+.jr-f{position:absolute;top:50%;left:calc(var(--x) * 1%);display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);padding-top:56px;text-align:center;white-space:nowrap}
+.jr-f::before{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#16233a;border:3px solid rgba(255,255,255,.25);transition:all .35s;transition-delay:calc(var(--i) * 900ms + .2s)}
+.jr-f b{position:absolute;bottom:calc(50% + 18px);font-size:13px;font-weight:900;color:rgba(255,255,255,.45);transition:color .35s;transition-delay:calc(var(--i) * 900ms + .2s)}
+.jr-f small{margin-top:8px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.35);transition:color .35s;transition-delay:calc(var(--i) * 900ms + .2s)}
+.jr.sa-in .jr-f::before{background:#fff;border-color:var(--uk-pink);box-shadow:0 0 0 7px rgba(244,91,168,.22)}
+.jr.sa-in .jr-f b{color:#fff}
+.jr.sa-in .jr-f small{color:var(--uk-pink)}
+/* staircase cards; hide the old line + dots */
+.sx-steps.jr-steps{padding-top:0;align-items:start}
+.sx-steps.jr-steps::before,.sx-steps.jr-steps::after,.sx-steps.jr-steps li::before{display:none!important}
+@media (min-width:1100px){.sx-steps.jr-steps li:nth-child(1){margin-top:96px}.sx-steps.jr-steps li:nth-child(2){margin-top:64px}.sx-steps.jr-steps li:nth-child(3){margin-top:32px}}
+.sx-steps.jr-steps li{transition-delay:calc(var(--i) * 900ms + .3s)}
+.sx-steps.jr-steps li::after{transition-delay:calc(var(--i) * 900ms + .6s)}
+@media (max-width:1099px){.sx-steps.jr-steps{padding-left:0}}
+@media (max-width:760px){.jr{grid-template-columns:1fr;text-align:center}.jr-count{align-items:center}.jr-track{margin:0 28px}.jr-f small{font-size:10.5px;letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){.jr-fill,.jr-f::before,.jr-f b,.jr-f small{transition:none!important}}
+.wa-adv-k{margin-top:0}
+.sx-six h3{margin-top:0}
