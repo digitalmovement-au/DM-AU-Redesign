@@ -3312,3 +3312,6 @@ main>section,main>div,.ft{overflow-x:clip}
 .fan-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fan-ic{flex:none}
 @media (min-width:1300px) and (max-width:1599px){.fan-lbl{font-size:11px!important;letter-spacing:.06em!important}.fan-top{gap:6px}}
+
+/* Inner-page banner: square corners (overrides .ph placeholder radius) */
+section.ph,section.ph .hv{border-radius:0!important}
