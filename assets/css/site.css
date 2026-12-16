@@ -3877,3 +3877,7 @@ section.ph,section.ph .hv{border-radius:0!important}
 .sx-sec .wa-subhead{font-size:14px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--uk-pink)!important;margin-bottom:18px}
 .mg-pq{padding:0 0 clamp(80px,12vh,130px)!important}
 .em-foot span:first-child{background:none!important;border-color:rgba(255,255,255,.16)!important}
+.bl-badge{display:grid!important;place-items:center!important;line-height:0;flex:none}
+.bl-badge svg{width:22px;height:22px;display:block;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bl-badge.no svg{stroke:var(--uk-pink)}
+.bl-card li::before{line-height:1}
