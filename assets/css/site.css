@@ -4469,3 +4469,6 @@ body.contact-pg .ph .ph-h1{font-size:min(clamp(44px,3.9vw,64px),8.2svh)!importan
 .fx:hover input,.fx:hover textarea{border-color:#b8137a!important}
 .fx input:focus,.fx textarea:focus{box-shadow:0 0 0 4px rgba(244,91,168,.18),0 12px 26px -18px rgba(184,19,122,.6)!important}
 .fx-chip span{background:#fff!important;border-color:#b8137a!important}.fx-chip input:checked+span{background:linear-gradient(90deg,#c41262,#b8137a 52%,#9b1696)!important;border-color:transparent!important}
+/* service chips: tick when selected */
+.fx-chip span::before{content:"";width:0;height:16px;flex:0 0 auto;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8137a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat;opacity:0;transform:scale(.4);margin-right:-8px;transition:width .2s,opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1),margin .2s}
+.fx-chip input:checked+span::before{width:16px;opacity:1;transform:scale(1);margin-right:0}
