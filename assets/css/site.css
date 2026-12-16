@@ -4446,3 +4446,8 @@ body.contact-pg .ph-l{display:flex;flex-direction:column;justify-content:space-b
 /* thank-you: footer without contact block */
 .ty-nofc .ft-grid{border-top:0!important}
 .ty-nofc .ft-ci{display:none!important}
+/* inner banner badges: one aligned row of three */
+@media (min-width:641px){.ph-trust{display:grid!important;grid-template-columns:repeat(3,minmax(0,max-content));gap:clamp(14px,1.8vw,28px)!important;--seal:clamp(52px,6.5vh,64px)!important}
+.ph-trust .aw{gap:10px!important;min-width:0}
+.ph-trust .aw-cap{max-width:150px!important}}
+@media (min-width:641px) and (max-width:999px){.ph-trust{justify-content:center!important}}
