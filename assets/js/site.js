@@ -140,7 +140,7 @@ const check=()=>{if(state)return;const r=pin.getBoundingClientRect(),sr=sec.getB
 addEventListener('scroll',check,{passive:true});addEventListener('load',check);check()})();
 // Case studies: slider
 (()=>{const st=$('.cs-stage');if(!st)return;const sl=$$('.cs-slide',st),cnt=$('.cs-count b');let i=0;
-const go=d=>{sl[i].classList.remove('on');i=(i+d+sl.length)%sl.length;sl[i].classList.add('on');cnt.textContent=String(i+1).padStart(2,'0')};
+const go=d=>{sl[i].classList.remove('on');i=(i+d+sl.length)%sl.length;sl[i].classList.add('on');cnt.textContent=String(i+1).toString()};
 $$('.cs-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.d)))})();
 // FAQ: only one answer open at a time
 (()=>{const it=$$('.fq2');it.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)it.forEach(o=>{if(o!==d)o.open=false})}))})();
