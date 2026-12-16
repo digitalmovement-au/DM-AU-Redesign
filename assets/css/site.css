@@ -3808,3 +3808,6 @@ section.ph,section.ph .hv{border-radius:0!important}
 .mx-ic{width:52px;height:52px;border-radius:16px;margin:0;transform:scale(.4) rotate(-12deg);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.5),opacity .3s;transition-delay:calc(var(--d) * 120ms + .25s)}
 .mx-ic svg{width:24px;height:24px}
 .sa-in .mx-ic{transform:none;opacity:1}
+/* sector cards: no empty gap under the label */
+@media (min-width:1000px){.cl-fan4 .fan-c{min-height:0!important;aspect-ratio:auto!important;justify-content:flex-start!important;padding-top:88px!important;padding-bottom:30px!important}}
+@media (min-width:1000px){.cl-fan4{align-items:stretch!important}}
